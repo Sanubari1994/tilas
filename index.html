@@ -8,23 +8,38 @@ body{line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimize
 .balance,.change,.amt,.addr,input,select,#quote{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 :root{--cream:#f7ead7;--paper:#fff8ec;--brown:#5b3423;--red:#c8102e;--line:#e7d2b2}
 body{background:var(--cream);color:var(--brown);min-height:100vh;overflow-x:hidden}
-main{max-width:460px;margin:0 auto;padding:18px 16px 96px}
+main{max-width:460px;margin:0 auto;padding:18px 16px 28px}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-header img{height:34px;width:auto;display:block}
+header img{height:34px;width:auto;display:block}.logobtn{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}.settingsbtn{display:flex;align-items:center;gap:7px;padding:9px 14px;font-size:13px}.settingsbtn svg{width:16px;height:16px;display:block}.chev{width:12px;height:12px;display:block}
 button{border:2px solid var(--brown);background:var(--paper);color:var(--brown);border-radius:999px;padding:13px 8px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--brown)}
 button:active{background:var(--cream)}.primary:active{background:#a50d26}
 .primary{background:var(--red);color:#fff}
-.chainwrap{position:relative}
-.chainbtn{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;font-size:13px}
+.chainwrap{position:relative;flex:0 0 auto}.cardtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.cardtop .grow{min-width:0}.cardtop .addr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acctwrap{position:relative;max-width:100%}
+.acctbtn{display:flex;align-items:center;gap:8px;max-width:100%;padding:6px 11px 6px 7px;font-size:12px;box-shadow:0 2px 0 var(--brown)}
+.acctbtn .avatar{width:26px;height:26px;flex:0 0 26px;border:2px solid var(--brown);border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:950}
+.acctbtn .addr{opacity:1}
+.acctmenu{position:absolute;left:0;top:calc(100% + 10px);z-index:6;width:min(272px,calc(100vw - 72px));background:var(--paper);border:2px solid var(--brown);border-radius:22px;box-shadow:0 4px 0 var(--brown);padding:8px;display:none}
+.acctmenu.open{display:block}
+.acctmenu h3{font-size:11px;letter-spacing:1.6px;padding:8px 10px 6px;opacity:.65}
+.acctopt{width:100%;display:flex;align-items:center;gap:10px;border:0;box-shadow:none;background:transparent;text-align:left;padding:9px 10px;font-size:14px;border-radius:16px}
+.acctopt .avatar{width:32px;height:32px;flex:0 0 32px;border:2px solid var(--brown);border-radius:50%;background:var(--cream);color:#5b3423;display:grid;place-items:center;font-weight:950}
+.acctopt.on{background:var(--brown);color:var(--cream)}
+.acctopt small{display:block;font-size:11px;opacity:.7;font-weight:700}
+.acctopt .grow{flex:1;min-width:0}.acctopt .check{font-weight:950}
+.acctsep{border-top:1.5px solid var(--line);margin:7px 4px}
+.acctact{width:100%;display:flex;align-items:center;gap:10px;border:0;box-shadow:none;background:transparent;text-align:left;padding:10px;font-size:14px;border-radius:16px}
+.acctact span{width:32px;text-align:center;font-size:17px}
+.chainbtn{display:flex;align-items:center;gap:7px;padding:6px 11px 6px 7px;font-size:12px;white-space:nowrap}
 .chainbtn .cicon,.chainopt .cicon{width:28px;height:28px;border-radius:50%;overflow:hidden;border:2px solid var(--brown);display:block;flex:0 0 28px;background:#fff}
 .cicon svg{width:100%;height:100%;display:block}
 .chainmenu{position:absolute;right:0;top:calc(100% + 10px);z-index:5;width:210px;background:var(--paper);border:2px solid var(--brown);border-radius:22px;box-shadow:0 4px 0 var(--brown);padding:8px;display:none}
 .chainmenu.open{display:block}
 .chainopt{width:100%;display:flex;align-items:center;gap:10px;border:0;box-shadow:none;background:transparent;text-align:left;padding:9px 10px;font-size:14px}
 .chainopt.on{background:var(--brown);color:var(--cream)}
-.card{background:var(--paper);border:2px solid var(--brown);border-radius:28px;padding:22px;box-shadow:0 4px 0 var(--brown)}
-.addr{font-size:13px;font-weight:800;opacity:.75}
-.balance{font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:8px 0 4px}
+.card{position:relative;background:var(--paper);border:2px solid var(--brown);border-radius:28px;padding:22px;box-shadow:0 4px 0 var(--brown)}
+.addr{font-size:12px;font-weight:800;opacity:.75}
+.balance{font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:8px 0 4px}
 .change{font-size:13px;font-weight:900;color:#178a4c}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
 .actions button{border-radius:22px;padding:15px 4px}.actions span{display:block;font-size:20px;margin-bottom:3px}
@@ -45,7 +60,7 @@ h2{font-size:15px;letter-spacing:2px;margin:24px 2px 8px}
 .amt{text-align:right}.amt b{display:block}.amt small{opacity:.7;font-weight:700}
 .view{display:none}.view.on{display:block}
 .panel{background:var(--paper);border:2px solid var(--brown);border-radius:28px;padding:20px;box-shadow:0 4px 0 var(--brown)}
-.panel h1{font-size:26px;margin-bottom:16px}
+.panel h1{font-size:26px;margin-bottom:16px}.back{padding:8px 14px;margin-bottom:14px;font-size:13px}
 label{font-size:12px;font-weight:900;letter-spacing:1.5px;display:block;margin:14px 0 7px}
 input,select{width:100%;border:2px solid var(--brown);border-radius:16px;background:#fff;padding:14px;font-size:16px;font-weight:800;color:var(--brown);outline:none}
 .wide{width:100%;margin-top:20px;padding:16px}
@@ -62,22 +77,21 @@ input,select{width:100%;border:2px solid var(--brown);border-radius:16px;backgro
 .toggle{width:56px;height:32px;border-radius:999px;padding:3px;box-shadow:none}
 .toggle i{display:block;width:22px;height:22px;border-radius:50%;background:var(--brown);transition:.2s}
 .toggle.on{background:var(--red)}.toggle.on i{transform:translateX(24px);background:#fff}
-nav{position:fixed;z-index:2;border-radius:32px;left:50%;transform:translateX(-50%);bottom:16px;width:min(430px,calc(100% - 32px));display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--paper);border:2px solid var(--brown);border-radius:32px;padding:8px;box-shadow:0 4px 0 var(--brown)}
-nav button{border:0;border-radius:24px;box-shadow:none;background:transparent;padding:9px 4px;font-size:13px}
-nav button.on{background:var(--brown);color:var(--cream)}
-.toast{position:fixed;z-index:3;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--brown);color:var(--cream);border-radius:999px;padding:10px 16px;font-weight:900;opacity:0;pointer-events:none;transition:.2s}
+.toast{position:fixed;z-index:3;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--brown);color:var(--cream);border-radius:999px;padding:10px 16px;font-weight:900;opacity:0;pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;background:#fff;overflow:hidden}summary{padding:14px;font-weight:950;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right}details[open] summary:after{content:"–"}.setbody{border-top:1.5px solid var(--line);padding:2px 14px 14px}.setbody .row{gap:12px}.setbody select{width:128px;padding:9px}.setbody input{padding:11px}.mini{padding:9px 12px;font-size:13px}.listrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1.5px solid var(--line);font-weight:800;word-break:break-all}.note{font-size:12px;font-weight:700;opacity:.7;padding-top:10px}body.dark{--cream:#2b1a12;--paper:#3a2418;--brown:#f7ead7;--line:#6b4630}body.dark input,body.dark select,body.dark details{background:#24150e;color:#f7ead7}body.dark .chainopt.on,body.dark .tabs button.on,body.dark nav button.on{background:#f7ead7;color:#2b1a12}
+details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;background:#fff;overflow:hidden}summary{padding:14px;font-weight:950;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right}details[open] summary:after{content:"–"}.setbody{border-top:1.5px solid var(--line);padding:2px 14px 14px}.setbody .row{gap:12px}.setbody select{width:128px;padding:9px}.setbody input{padding:11px}.mini{padding:9px 12px;font-size:13px}.listrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1.5px solid var(--line);font-weight:800;word-break:break-all}.note{font-size:12px;font-weight:700;opacity:.7;padding-top:10px}body.dark{--cream:#2b1a12;--paper:#3a2418;--brown:#f7ead7;--line:#6b4630}body.dark input,body.dark select,body.dark details{background:#24150e;color:#f7ead7}body.dark .chainopt.on,body.dark .tabs button.on{background:#f7ead7;color:#2b1a12}
 @media(min-width:760px){main{max-width:520px;padding-top:34px}.balance{font-size:56px}}
 </style></head><body>
 <main>
-<header><img src="assets/tilas-logo.png" alt="TILAS"><div class="chainwrap"><button class="chainbtn" id="chainBtn" aria-haspopup="true" aria-expanded="false"></button><div class="chainmenu" id="chainMenu" role="menu"></div></div></header>
+<header><button class="logobtn" data-go="home" aria-label="TILAS home"><img src="assets/tilas-logo.png" alt="TILAS"></button><button class="settingsbtn" data-go="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><b data-i18n="settings">Settings</b></button></header>
 
 <section class="view on" id="home">
  <div class="card">
-  <div class="addr" id="addr">sanubari.up · 0x8a0b…9fa27e</div>
-  <div class="balance" id="balance">$0</div>
-  <div class="change" id="change">▲ 2.4% today</div>
+  <div class="cardtop"><div class="grow">
+   <div class="acctwrap"><button class="acctbtn" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select wallet"></button><div class="acctmenu" id="acctMenu" role="menu"></div></div>
+   <div class="balance" id="balance">$0</div>
+   <div class="change" id="change">▲ 2.4% today</div>
+  </div><div class="chainwrap"><button class="chainbtn" id="chainBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select chain"></button><div class="chainmenu" id="chainMenu" role="menu"></div></div></div>
   <div class="actions">
    <button data-go="send"><span>↑</span><b data-i18n="send">Send</b></button>
    <button data-go="receive"><span>↓</span><b data-i18n="receive">Receive</b></button>
@@ -93,17 +107,17 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
  </div>
 </section>
 
-<section class="view" id="send"><div class="panel"><h1>Send</h1>
+<section class="view" id="send"><div class="panel"><button class="back" data-go="home">← Home</button><h1>Send</h1>
  <label>CHAIN</label><select id="sendChain"></select>
  <label>TO</label><input placeholder="0x… / name.up.id">
  <label>AMOUNT</label><input inputmode="decimal" placeholder="0.00">
  <button class="wide primary" data-toast="Demo only">Send</button></div></section>
 
-<section class="view" id="receive"><div class="panel"><h1>Receive</h1>
+<section class="view" id="receive"><div class="panel"><button class="back" data-go="home">← Home</button><h1>Receive</h1>
  <div class="qr"></div><div class="center" id="recvAddr">0x8a0b027d178129476fecc38f0293caf92c9fa27e</div>
  <button class="wide primary" id="copy">Copy</button></div></section>
 
-<section class="view" id="swap"><div class="panel"><h1>Market</h1>
+<section class="view" id="swap"><div class="panel"><button class="back" data-go="home">← Home</button><h1>Market</h1>
  <label>CHAIN</label><select id="swapChain"></select>
  <div class="swapbox"><div><label>FROM</label><select id="fromTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div>
  <button class="flip" id="flip">↔</button>
@@ -112,7 +126,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
  <div class="row"><span>Receive</span><span id="quote">—</span></div>
  <button class="wide primary" data-toast="Demo only">Market</button></div></section>
 
-<section class="view" id="settings"><div class="panel"><h1 data-i18n="settings">Settings</h1>
+<section class="view" id="settings"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="settings">Settings</h1>
 <details open><summary>General</summary><div class="setbody">
  <div class="row"><span>Language</span><select id="language"><option value="en">English</option><option value="id">Indonesia</option><option value="ko">한국어</option></select></div>
  <div class="row"><span>Currency</span><select id="currency"><option>USD</option><option>KRW</option><option>IDR</option></select></div>
@@ -120,7 +134,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
  <div class="row"><span>Theme</span><select id="theme"><option value="cream">Cream</option><option value="brown">Brown</option></select></div>
  <div class="row"><span>Analytics</span><button class="toggle" data-set="analytics" aria-label="Analytics"><i></i></button></div>
 </div></details>
-<details><summary>Wallets</summary><div class="setbody">
+<details id="walletsDetails"><summary>Wallets</summary><div class="setbody">
  <label>Wallet name</label><input id="walletName" value="TILAS Wallet">
  <div class="row"><span>Backup</span><button class="mini" data-demo="Demo backup">Check</button></div>
  <div class="row"><span>Create / Import</span><button class="mini" data-demo="Demo only">Open</button></div>
@@ -157,11 +171,10 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 <details><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>Version</span><b>0.4.4 demo</b></div>
+ <div class="row"><span>Version</span><b>0.4.6 demo</b></div>
 </div></details>
 </div></section>
 </main>
-<nav><button class="on" data-go="home">⌂<br><span data-i18n="home">Home</span></button><button data-go="swap">↔<br><span data-i18n="market">Market</span></button><button data-go="settings">⚙<br><span data-i18n="settings">Settings</span></button></nav>
 <div class="toast" id="toast"></div>
 <script>
 const CHAINS=[
@@ -185,26 +198,39 @@ base:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" f
 arbitrum:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#213147"/><path d="M16 5 27 27h-6l-5-11-5 11H5Z" fill="#fff"/><path d="m16 16 3 7h-6Z" fill="#28a0f0"/></svg>',
 solana:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#111"/><path d="M9 7h17l-4 5H5Z" fill="#14f195"/><path d="M9 14h17l-4 5H5Z" fill="#7c5cff"/><path d="M9 21h17l-4 5H5Z" fill="#00c2ff"/></svg>',
 giwa:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#c8102e"/><path d="M4 14Q10 7 16 13Q22 7 28 14L25 17Q21 12 16 17Q11 12 7 17Z" fill="#fff"/><rect x="14" y="17" width="4" height="9" fill="#fff"/></svg>'};
-let chain="all",hide=false,currency="USD";
+const ACCOUNTS=[
+ {id:"tilas",name:"TILAS Wallet",label:"sanubari.up",addr:"sanubari.up · 0x8a0b…9fa27e",initial:"S",scale:1},
+ {id:"wallet1",name:"Wallet 1",label:"0x8432…11ff",addr:"0x8432…11ff",initial:"1",scale:.42},
+ {id:"wallet2",name:"Wallet 2",label:"0x3304…060a",addr:"0x3304…060a",initial:"2",scale:.18},
+ {id:"solana",name:"Solana Wallet",label:"5GoU…ZE6NS",addr:"5GoU…ZE6NS",initial:"◎",scale:.15}];
+let chain="all",hide=false,currency="USD",account="tilas";
 let saved={};try{saved=JSON.parse(localStorage.getItem("tilas")||"{}")}catch(e){}
-hide=!!saved.hide;currency=saved.currency||"USD";
-function saveSet(){try{const o={...saved,hide,currency};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));saved=o;localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
+hide=!!saved.hide;currency=saved.currency||"USD";account=saved.account||"tilas";if(!ACCOUNTS.find(a=>a.id===account))account="tilas";
+function saveSet(){try{const o={...saved,hide,currency,account};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));saved=o;localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
 const RATES={USD:["$",1],KRW:["₩",1380],IDR:["Rp",16200]};
 const $=id=>document.getElementById(id);
 function money(v){const[s,r]=RATES[currency];return hide?"••••••":s+Math.round(v*r).toLocaleString("en-US")}
 function render(){
- const c=CHAINS.find(x=>x.id===chain);
- $("chainBtn").innerHTML=`<span class="cicon">${CHAIN_ICONS[c.id]||CHAIN_ICONS.all}</span><span>${c.name}</span><span aria-hidden="true">⌄</span>`;
+ const c=CHAINS.find(x=>x.id===chain),ac=ACCOUNTS.find(a=>a.id===account);
+ $("acctBtn").innerHTML=`<span class="avatar">${ac.initial}</span><span class="addr">${ac.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
+ $("acctMenu").innerHTML=`<h3>MY ACCOUNTS</h3>`+ACCOUNTS.map(a=>`<button class="acctopt ${a.id===account?"on":""}" data-account="${a.id}" aria-pressed="${a.id===account}"><span class="avatar">${a.initial}</span><span class="grow"><b>${a.name}</b><small>${a.label}</small></span><span>${money(2846.20*a.scale)}</span>${a.id===account?'<span class="check">✓</span>':''}</button>`).join("")+
+ `<div class="acctsep"></div>
+  <button class="acctact" data-acct-action="add"><span>＋</span><b>Add account</b></button>
+  <button class="acctact" data-acct-action="import"><span>↓</span><b>Import wallet</b></button>
+  <button class="acctact" data-acct-action="watch"><span>◎</span><b>Watch address</b></button>
+  <button class="acctact" data-acct-action="manage"><span>⚙</span><b>Manage wallets</b></button>`;
+ document.querySelectorAll("[data-account]").forEach(b=>b.onclick=()=>{account=b.dataset.account;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");saveSet();render()});
+ document.querySelectorAll("[data-acct-action]").forEach(b=>b.onclick=()=>{const act=b.dataset.acctAction;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");go("settings");$("walletsDetails").open=true;if(act==="watch")setTimeout(()=>$("watchInput").focus(),80);toast(act==="add"?"Add account · demo":act==="import"?"Import wallet · demo":act==="watch"?"Watch address":"Manage wallets")});
+ $("chainBtn").innerHTML=`<span class="cicon">${CHAIN_ICONS[c.id]||CHAIN_ICONS.all}</span><span>${c.name}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
  $("chainMenu").innerHTML=CHAINS.map(x=>`<button class="chainopt ${x.id===chain?"on":""}" data-chain="${x.id}" aria-pressed="${x.id===chain}"><span class="cicon">${CHAIN_ICONS[x.id]||CHAIN_ICONS.all}</span><span>${x.name}</span></button>`).join("");
- $("addr").textContent=c.addr;$("balance").textContent=money(c.bal);$("change").textContent=c.chg;
+ $("balance").textContent=money(c.bal*ac.scale);$("change").textContent=c.chg;
  $("change").style.color=c.chg.startsWith("▼")?"#c8102e":"#178a4c";
  const list=ASSETS.filter(a=>chain==="all"||a.chain===chain);
- $("assets").innerHTML=list.map(a=>`<div class="asset"><div class="coin ${a.cls}">${a.icon}</div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div><div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd)}</small></div></div>`).join("");
+ $("assets").innerHTML=list.map(a=>`<div class="asset"><div class="coin ${a.cls}">${a.icon}</div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div><div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd*ac.scale)}</small></div></div>`).join("");
  document.querySelectorAll("[data-chain]").forEach(b=>b.onclick=()=>{chain=b.dataset.chain;$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false");render()});
 }
 function go(id){
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===id||(id==="send"&&b.dataset.go==="home")||(id==="receive"&&b.dataset.go==="home")));
  window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -240,8 +266,9 @@ function renderNets(){$("activeNetwork").innerHTML=CHAINS.slice(1).map(c=>`<opti
 $("activeNetwork").onchange=e=>{chain=e.target.value;render();toast("Saved")};
 $("netAdd").onclick=()=>{const name=$("netName").value.trim(),rpc=$("netRpc").value.trim(),chainId=$("netChain").value.trim(),symbol=$("netSymbol").value.trim()||"ETH";if(!name||!rpc||!chainId)return toast("Fill network");const n={id:"custom-"+Date.now(),name,rpc,chainId,symbol};customNets.push(n);CHAINS.push({id:n.id,name,addr:symbol+" · chain "+chainId,bal:0,chg:"▲ 0% today"});saved.customNets=customNets;saveSet();renderNets();render();toast("Saved")};
 renderNets();render();
-$("chainBtn").onclick=e=>{e.stopPropagation();const m=$("chainMenu");m.classList.toggle("open");$("chainBtn").setAttribute("aria-expanded",m.classList.contains("open"))};
-document.addEventListener("click",e=>{if(!$("chainMenu").contains(e.target)){$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false")}});
+$("chainBtn").onclick=e=>{e.stopPropagation();const m=$("chainMenu");m.classList.toggle("open");$("chainBtn").setAttribute("aria-expanded",m.classList.contains("open"));$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false")};
+$("acctBtn").onclick=e=>{e.stopPropagation();const m=$("acctMenu");m.classList.toggle("open");$("acctBtn").setAttribute("aria-expanded",m.classList.contains("open"));$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false")};
+document.addEventListener("click",e=>{if(!$("chainMenu").contains(e.target)){$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false")}if(!$("acctMenu").contains(e.target)){$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false")}});
 let sites=saved.sites||["app.uniswap.org","opensea.io","giwa.io"];
 function renderSites(){$("siteList").innerHTML=sites.length?sites.map((x,i)=>`<div class="listrow"><span>${x}</span><button class="mini" data-site-del="${i}">Disconnect</button></div>`).join(""):'<div class="note">No connected sites</div>';document.querySelectorAll("[data-site-del]").forEach(b=>b.onclick=()=>{sites.splice(+b.dataset.siteDel,1);saved.sites=sites;saveSet();renderSites();toast("Disconnected")})}
 renderSites();
