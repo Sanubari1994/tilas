@@ -1,7 +1,7 @@
 {
-  "version": "0.8.0",
-  "versionCode": 41,
+  "version": "0.8.1",
+  "versionCode": 42,
   "apkUrl": "https://sanubari1994.github.io/tilas/tilas.apk",
-  "notes": "All-chain realtime wallet, OKX-style network catalog with built-in RPC, native dApp browser, owned assets only.",
-  "sha256": "c499a40e4425aa302caaa9a4812f1f2cbfdca527e8c088b05102e5d854718cf1"
+  "notes": "Splash now uses the patent TILAS logo letters scattering then uniting. All-chain realtime wallet, native dApp browser, owned assets only.",
+  "sha256": "9020e362e95ddd065c033b0b0129e8ec421e0009ab32cd2f0936cecb1800ff34"
 }
