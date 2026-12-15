@@ -1,7 +1,7 @@
 {
-  "version": "0.7.9",
-  "versionCode": 40,
+  "version": "0.8.0",
+  "versionCode": 41,
   "apkUrl": "https://sanubari1994.github.io/tilas/tilas.apk",
-  "notes": "Onchain balances/activity/send/receive. Swap/Bridge disabled.",
-  "sha256": "b51a15278633838101534960c1405118932e71c2a6f90e17f37f6128fdbf6f79"
+  "notes": "All-chain realtime wallet, OKX-style network catalog with built-in RPC, native dApp browser, owned assets only.",
+  "sha256": "c499a40e4425aa302caaa9a4812f1f2cbfdca527e8c088b05102e5d854718cf1"
 }

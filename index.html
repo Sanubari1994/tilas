@@ -143,7 +143,28 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 .sheet h2{margin:0 0 4px;letter-spacing:0}.sheet .note{padding-top:2px}
 @media(min-width:760px){main{max-width:520px;padding-top:24px}.balance{font-size:44px}}
 .asset{padding-top:7px;padding-bottom:7px}.asset b{font-size:15px}.asset small{font-size:12px}.asset .coin{width:30px;height:30px}.avatar,.wicon{border-radius:50%!important;overflow:hidden!important}.avatar img,.wicon img{border-radius:50%!important}
-</style></head><body>
+
+/* v0.8 revisions */
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 18% 22%,rgba(91,52,35,.16) 0 7px,transparent 8px),radial-gradient(circle at 82% 18%,rgba(91,52,35,.12) 0 5px,transparent 6px),radial-gradient(circle at 72% 78%,rgba(200,16,46,.10) 0 6px,transparent 7px),radial-gradient(circle at 24% 84%,rgba(91,52,35,.13) 0 4px,transparent 5px),var(--cream);background-size:92px 92px,118px 118px,104px 104px,76px 76px,auto;transition:opacity .35s,visibility .35s}
+#splash.done{opacity:0;visibility:hidden}.splashword{display:flex;align-items:center;font-size:64px;font-weight:1000;letter-spacing:2px;color:var(--brown)}
+.splashword span{display:inline-block;animation:splashJoin 1.05s cubic-bezier(.2,.9,.25,1.25) both}
+.splashword span:nth-child(1){--x:-90px;--y:-70px;--r:-38deg}.splashword span:nth-child(2){--x:70px;--y:-95px;--r:28deg}.splashword span:nth-child(3){--x:-65px;--y:85px;--r:24deg}.splashword span:nth-child(4){--x:95px;--y:65px;--r:-30deg}.splashword span:nth-child(5){--x:0px;--y:-120px;--r:16deg}
+@keyframes splashJoin{0%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.55);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
+.asset .amt b{font-size:16px!important;line-height:1.15}.asset .amt small{font-size:11px}
+.toast{font-size:12px;padding:7px 11px;bottom:18px;z-index:60;white-space:nowrap}
+.chainmenu{max-height:min(430px,62dvh);overflow-y:auto;width:238px}.chainsearch{position:sticky;top:0;z-index:2;background:var(--paper);padding-bottom:7px}.chainsearch input{height:38px;padding:8px 11px;font-size:13px}.chaingroup{font-size:10px;letter-spacing:1.4px;font-weight:1000;opacity:.6;padding:8px 9px 3px}
+.ownedline{font-size:11px;font-weight:900;opacity:.72;margin:5px 2px 0;text-align:right}
+.pctrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:8px}.pctrow input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0;box-shadow:none;background:transparent}.pctbtns{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.pctbtns button{padding:5px 8px;font-size:11px;box-shadow:none;border-radius:999px}.pctbtns button.on{background:var(--brown);color:var(--cream)}
+.slipgrid{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line);font-weight:900}.slipgrid small{display:block;opacity:.68;font-size:11px}.slipgrid input[type=range]{width:118px;accent-color:var(--red)}
+#trendWrapMarket{margin-top:8px}.trending{max-height:238px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--brown) transparent}.trendchain{font-size:10px;letter-spacing:1.3px;font-weight:1000;opacity:.62;padding:8px 0 2px}
+#browser.on{display:flex;flex-direction:column;overflow:hidden}.browserpanel{flex:1;min-height:0;display:flex;flex-direction:column;background:transparent;border:0;box-shadow:none;padding:2px 0 0;position:relative}
+.browserTop{display:grid;grid-template-columns:42px 1fr 42px 42px;gap:7px;align-items:center}.browserTop button{height:42px;padding:0;border-radius:15px;font-size:19px}.browserTop input{height:42px;min-width:0;padding:9px 13px;font-size:13px}
+.browserMenu{position:absolute;right:0;top:88px;z-index:8;width:220px;background:var(--paper);border:1.5px solid var(--brown);border-radius:20px;box-shadow:0 2px 0 var(--brown);padding:8px;display:none}.browserMenu.open{display:block}.browserMenu button{width:100%;border:0;box-shadow:none;background:transparent;text-align:left;padding:10px;font-size:13px;border-radius:14px}
+#browser .browsertabs{padding:8px 1px 7px}.framewrap{flex:1;min-height:0;position:relative;background:rgba(255,248,236,.72)}#browserFrame{width:100%;height:100%;border:0;display:block;background:#fff}.browserStart{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:transparent}.browserStart h2{font-size:28px}.browserStart p{font-weight:800;opacity:.65;margin-top:6px}.browsernote{margin:6px 2px 0;font-size:11px}
+.accountpage .panel{min-height:100%}.walletrow{display:flex;gap:10px;align-items:center;padding:13px 0;border-bottom:1.5px solid var(--line)}.walletrow .grow{flex:1;min-width:0}.walletrow small{display:block;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pullHint{transition:transform .12s,opacity .12s}
+@media(prefers-reduced-motion:reduce){#splash{display:none}}
+</style></head><body><div id="splash" aria-hidden="true"><div class="splashword"><span>T</span><span>I</span><span>L</span><span>A</span><span>S</span></div></div>
 <main>
 <header><button class="logobtn" data-go="home" aria-label="TILAS home"><img id="brandLogo" src="assets/tilas-logo.png" data-dark-logo="assets/tilas-logo.png" data-light-logo="assets/tilas-logo-light.png" alt="TILAS"></button><div class="netwrap"><button class="netbtn" id="netBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select network"></button><div class="netmenu" id="netMenu" role="menu"></div></div><button class="connectbtn" id="settingsBtn" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button><button class="connectbtn" id="connectBtn" data-go="connect" style="display:none" aria-label="Connect Wallet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg><b id="connectLabel" data-i18n="connect">Connect Wallet</b></button></header>
 
@@ -189,7 +210,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
  <div class="swapbox"><div><label>FROM</label><div class="selectwrap"><span class="toklogo" id="fromTokLogo"></span><select id="fromTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div></div></div>
  <button class="flip" id="flip">↔</button>
  <div><label>TO</label><div class="selectwrap"><span class="toklogo" id="toTokLogo"></span><select id="toTok"><option>USDC</option><option>ETH</option><option>SOL</option><option>mKRW</option></select></div></div>
- <label>AMOUNT</label><input id="swapAmt" inputmode="decimal" value="0.01">
+ <label>AMOUNT</label><input id="swapAmt" inputmode="decimal" value="0.01"><div class="ownedline" id="swapOwned"></div><div class="pctrow"><input type="range" id="swapPct" min="0" max="100" step="10" value="0" aria-label="Swap amount percent"><b id="swapPctLabel">0%</b></div><div class="pctbtns" data-pct-for="swap"></div><div class="slipgrid"><span>Slippage realtime<small id="swapSlipNote">estimated price impact</small></span><span><b id="swapSlipVal">0.50%</b><br><input type="range" id="swapSlip" min="0.1" max="5" step="0.1" value="0.5" aria-label="Swap slippage"></span></div>
  <div class="row"><span>Receive</span><span class="tok"><span class="toklogo" id="quoteLogo"></span><span id="quote">—</span></span></div>
  <button class="wide primary" disabled aria-disabled="true">Swap · disabled</button></div>
  <div id="bridgePanel" style="display:none">
@@ -197,33 +218,25 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
  <button class="flip" id="bridgeFlip" aria-label="Flip chains">↔</button>
  <div><label>TO CHAIN</label><div class="selectwrap"><span class="toklogo" id="bridgeToLogo"></span><select id="bridgeTo"></select></div></div></div>
  <label>TOKEN</label><div class="selectwrap"><span class="toklogo" id="bridgeTokLogo"></span><select id="bridgeTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div>
- <label>AMOUNT</label><input id="bridgeAmt" inputmode="decimal" value="0.01">
+ <label>AMOUNT</label><input id="bridgeAmt" inputmode="decimal" value="0.01"><div class="ownedline" id="bridgeOwned"></div><div class="pctrow"><input type="range" id="bridgePct" min="0" max="100" step="10" value="0" aria-label="Bridge amount percent"><b id="bridgePctLabel">0%</b></div><div class="pctbtns" data-pct-for="bridge"></div><div class="slipgrid"><span>Slippage realtime<small id="bridgeSlipNote">estimated bridge impact</small></span><span><b id="bridgeSlipVal">0.50%</b><br><input type="range" id="bridgeSlip" min="0.1" max="5" step="0.1" value="0.5" aria-label="Bridge slippage"></span></div>
  <div class="row"><span>Receive</span><span class="tok"><span class="toklogo" id="bridgeQuoteLogo"></span><span id="bridgeQuote">—</span></span></div>
  <div class="row"><span>Fee · Time</span><span id="bridgeFee">—</span></div>
  <button class="wide primary" id="bridgeBtn" disabled aria-disabled="true">Bridge · disabled</button></div></div>
  <div id="trendWrapMarket"><div class="trendhead"><b id="trendTitleMarket">🔥 TRENDING</b><span id="trendLiveMarket">LIVE</span></div><div class="trending" id="trendingMarket"></div></div></section>
 
-<section class="view" id="browser"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="browser">Browser</h1>
+<section class="view" id="browser"><div class="panel browserpanel">
+ <form class="browserTop" id="browserForm"><button type="button" id="browserBack" aria-label="Back">‹</button><input id="browserAddr" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Search or enter URL" aria-label="Search or enter URL"><button type="button" id="browserAddTab" aria-label="New tab" title="New tab">+</button><button type="button" id="browserMenuBtn" aria-label="Browser menu" aria-expanded="false">☰</button></form>
  <div class="browsertabs" id="browserTabs" role="tablist" aria-label="Browser tabs"></div>
- <form class="browserbar" id="browserForm">
-  <button type="button" id="browserBack" aria-label="Back">‹</button>
-  <button type="button" id="browserForward" aria-label="Forward">›</button>
-  <button type="button" id="browserReload" aria-label="Reload">↻</button>
-  <input id="browserAddr" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Search or enter URL" aria-label="Search or enter URL">
-  <button class="primary" type="submit" aria-label="Go">Go</button>
-  <button type="button" id="browserAddTab" aria-label="New page" title="New page">+</button>
- </form>
- <div class="browsertools">
-  <button type="button" id="browserHome">⌂ Start</button>
-  <button type="button" id="browserStar">☆ Bookmark</button>
-  <button type="button" id="browserConnect">Connect</button>
-  <button type="button" id="browserExternal">Open external ↗</button>
- </div>
- <div class="favrow" id="browserFavs"></div>
- <div class="framewrap"><iframe id="browserFrame" title="TILAS Browser" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe></div>
- <div class="browsernote" id="browserNote">Demo browser. Some sites block in-app frames — use Open external if the page stays blank. Never enter a seed phrase.</div>
+ <div class="browserMenu" id="browserMenu"><button type="button" id="browserForward">Forward ›</button><button type="button" id="browserReload">Reload ↻</button><button type="button" id="browserHome">Start page</button><button type="button" id="browserStar">☆ Bookmark</button><button type="button" id="browserConnect">Connect TILAS Wallet</button><button type="button" id="browserExternal">Open external ↗</button><div id="browserFavs"></div></div>
+ <div class="framewrap" id="browserFrameWrap"><iframe id="browserFrame" title="TILAS Browser" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe><div class="browserStart" id="browserStart"><div><h2>TILAS Browser</h2><p>Search or enter URL above</p></div></div></div>
+ <div class="browsernote" id="browserNote">TILAS provider ready · never enter a seed phrase.</div>
 </div></section>
 
+
+<section class="view accountpage" id="addAccount"><div class="panel"><button class="back" data-go="home" aria-label="Back">‹</button><h1>Add account</h1><label>NETWORK TYPE</label><select id="newAcctKind"><option value="evm">EVM</option><option value="solana">Solana</option><option value="bitcoin">Bitcoin</option><option value="substrate">Substrate / Polkadot</option><option value="cosmos">Cosmos</option><option value="tron">Tron</option><option value="xrp">XRP</option><option value="near">NEAR</option><option value="sui">Sui</option><option value="aptos">Aptos</option><option value="ton">TON</option><option value="cardano">Cardano</option></select><label>NAME</label><input id="newAcctName" placeholder="My wallet"><label>ADDRESS</label><input id="newAcctAddr" placeholder="Public address only"><div class="note">Watch account · public address only. Never paste seed phrase or private key.</div><button class="wide primary" id="newAcctSave">Add account</button></div></section>
+<section class="view accountpage" id="importWallet"><div class="panel"><button class="back" data-go="home" aria-label="Back">‹</button><h1>Import wallet</h1><label>NETWORK TYPE</label><select id="impAcctKind"><option value="evm">EVM</option><option value="solana">Solana</option><option value="bitcoin">Bitcoin</option><option value="substrate">Substrate / Polkadot</option><option value="cosmos">Cosmos</option><option value="tron">Tron</option><option value="xrp">XRP</option><option value="near">NEAR</option><option value="sui">Sui</option><option value="aptos">Aptos</option><option value="ton">TON</option><option value="cardano">Cardano</option></select><label>NAME</label><input id="impAcctName" placeholder="Imported wallet"><label>PUBLIC ADDRESS</label><input id="impAcctAddr" placeholder="Public address only"><div class="note">Secure import uses public address/watch mode in this build. Seed phrase and private key are never requested.</div><button class="wide primary" id="impAcctSave">Import wallet</button></div></section>
+<section class="view accountpage" id="watchWallet"><div class="panel"><button class="back" data-go="home" aria-label="Back">‹</button><h1>Watch address</h1><label>NETWORK TYPE</label><select id="watchKind"><option value="evm">EVM</option><option value="solana">Solana</option><option value="bitcoin">Bitcoin</option><option value="substrate">Substrate / Polkadot</option><option value="cosmos">Cosmos</option><option value="tron">Tron</option><option value="xrp">XRP</option><option value="near">NEAR</option><option value="sui">Sui</option><option value="aptos">Aptos</option><option value="ton">TON</option><option value="cardano">Cardano</option></select><label>NAME</label><input id="watchName" placeholder="Watch wallet"><label>ADDRESS</label><input id="watchAddr" placeholder="Public address"><button class="wide primary" id="watchSave">Add watch</button></div></section>
+<section class="view accountpage" id="manageWallets"><div class="panel"><button class="back" data-go="home" aria-label="Back">‹</button><h1>Manage wallets</h1><div id="manageList"></div><button class="wide" data-go="addAccount">＋ Add account</button></div></section>
 <section class="view" id="connect"><div class="panel"><button class="back" data-go="swap">← Market</button><h1>My TILAS Wallets</h1>
  <div class="note" id="connectStatus" style="padding-top:0">Choose your wallet for Market.</div>
  <div id="walletOptions"></div>
@@ -279,7 +292,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 <details open><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>APK Version</span><b id="appVersion">0.7.9</b></div>
+ <div class="row"><span>APK Version</span><b id="appVersion">0.8.0</b></div>
  <div class="row"><span>Auto update</span><button class="toggle on" data-set="autoUpdate" aria-label="Auto update"><i></i></button></div>
  <button class="wide primary" id="checkUpdate">Check for update</button>
  <div class="note" id="updateStatus">Auto-check on open · GitHub Pages</div>
@@ -292,10 +305,11 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 <button class="wide" id="updateLater">Later</button>
 </div></div>
 <div class="modal" id="addTokenModal" role="dialog" aria-modal="true" aria-label="Add Token"><div class="sheet">
-<h2>Add Token</h2><div class="note">Custom token · verified onchain</div>
-<label for="addSym">SYMBOL</label><input id="addSym" maxlength="10" placeholder="e.g. DAI" autocomplete="off">
-<label for="addName">NAME / NETWORK</label><input id="addName" maxlength="28" placeholder="e.g. Dai · Ethereum" autocomplete="off">
-<label for="addAddr">CONTRACT / MINT ADDRESS</label><input id="addAddr" maxlength="64" placeholder="0x… / Solana mint" autocomplete="off">
+<h2>Add Token</h2><div class="note" id="addTokenNote">Paste contract · chain + symbol auto-detected</div>
+<label for="addAddr">CONTRACT / MINT ADDRESS</label><input id="addAddr" maxlength="96" placeholder="Paste 0x… / Solana mint" autocomplete="off">
+<label for="addChainSel">CHAIN</label><select id="addChainSel"></select>
+<label for="addSym">SYMBOL</label><input id="addSym" maxlength="16" placeholder="Auto / manual" autocomplete="off">
+<label for="addName">NAME</label><input id="addName" maxlength="48" placeholder="Auto / manual" autocomplete="off">
 <button class="wide primary" id="addTokenSave">Add Token</button>
 <button class="wide" id="addTokenCancel">Cancel</button>
 </div></div>
@@ -313,9 +327,9 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 <script>
 const CHAINS=[
  {id:"all",net:"both",name:"All chains",addr:"sanubari.up · 0x8a0b…9fa27e",bal:2846.20,chg:"▲ 2.4% today"},
- {id:"ethereum",net:"mainnet",name:"Ethereum",chainId:1,rpc:"https://ethereum-rpc.publicnode.com",rpcs:["https://eth.drpc.org","https://ethereum-rpc.publicnode.com","https://cloudflare-eth.com"],explorer:"https://etherscan.io/tx/",native:"ETH",chg:"▲ 1.8% today"},
- {id:"base",net:"mainnet",name:"Base",chainId:8453,rpc:"https://mainnet.base.org",rpcs:["https://base.drpc.org","https://mainnet.base.org","https://base-rpc.publicnode.com"],explorer:"https://basescan.org/tx/",native:"ETH",chg:"▲ 3.1% today"},
- {id:"arbitrum",net:"mainnet",name:"Arbitrum",chainId:42161,rpc:"https://arb1.arbitrum.io/rpc",rpcs:["https://arbitrum.drpc.org","https://arb1.arbitrum.io/rpc"],explorer:"https://arbiscan.io/tx/",native:"ETH",chg:"▼ 0.6% today"},
+ {id:"ethereum",net:"mainnet",name:"Ethereum",chainId:1,rpc:"https://ethereum-rpc.publicnode.com",rpcs:["https://eth.llamarpc.com","https://eth.drpc.org","https://cloudflare-eth.com"],explorer:"https://etherscan.io/tx/",native:"ETH",chg:"▲ 1.8% today"},
+ {id:"base",net:"mainnet",name:"Base",chainId:8453,rpc:"https://mainnet.base.org",rpcs:["https://base.llamarpc.com","https://base.drpc.org","https://mainnet.base.org"],explorer:"https://basescan.org/tx/",native:"ETH",chg:"▲ 3.1% today"},
+ {id:"arbitrum",net:"mainnet",name:"Arbitrum",chainId:42161,rpc:"https://arb1.arbitrum.io/rpc",rpcs:["https://arbitrum.llamarpc.com","https://arbitrum.drpc.org","https://arb1.arbitrum.io/rpc"],explorer:"https://arbiscan.io/tx/",native:"ETH",chg:"▼ 0.6% today"},
  {id:"solana",net:"mainnet",name:"Solana",rpc:"https://solana-rpc.publicnode.com",rpcs:["https://solana-rpc.publicnode.com","https://api.mainnet-beta.solana.com"],explorer:"https://solscan.io/tx/",native:"SOL",chg:"▲ 4.2% today"},
  {id:"giwa",net:"testnet",name:"GIWA",chainId:91342,rpc:"https://sepolia-rpc.giwa.io",explorer:"https://sepolia-explorer.giwa.io/tx/",native:"ETH",chg:"▲ 0.9% today"}];
 const ASSETS=[
@@ -344,7 +358,7 @@ let customAssets=Array.isArray(saved.customAssets)?saved.customAssets:[];
 hide=!!saved.hide;currency=saved.currency||"USD";account=saved.account||"tilas";networkMode=saved.networkMode==="testnet"?"testnet":"mainnet";if(!ACCOUNTS.find(a=>a.id===account))account="tilas";
 function saveSet(){try{const o={...saved,hide,currency,account,networkMode,customAssets};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));o.hide=hide;saved=o;localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
 const RATES={USD:["$",1],KRW:["₩",1380],IDR:["Rp",16200]};
-function visibleChains(){const ac=ACCOUNTS.find(a=>a.id===account);return CHAINS.filter(c=>c.id==="all"||((c.net||"mainnet")===networkMode&&(acctKind(ac)!=="solana"||c.id==="solana")))}
+function visibleChains(){const ac=ACCOUNTS.find(a=>a.id===account);return CHAINS.filter(c=>c.id==="all"||((c.net||"mainnet")===networkMode&&(!enabledChains||enabledChains.has(c.id))))}
 function setNetworkMode(mode){networkMode=mode==="testnet"?"testnet":"mainnet";chain="all";marketChain=networkMode==="testnet"?"giwa":(marketChain==="giwa"?"ethereum":marketChain);["netMenu","chainMenu","acctMenu"].forEach(id=>{const m=$(id);if(m)m.classList.remove("open")});["netBtn","chainBtn","acctBtn"].forEach(id=>{const b=$(id);if(b)b.setAttribute("aria-expanded","false")});const tg=document.querySelector('[data-set="testnet"]');if(tg)tg.classList.toggle("on",networkMode==="testnet");saveSet();render()}
 const $=id=>document.getElementById(id);const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setLogo(id,html){const e=$(id);if(e)e.innerHTML=html||""}
@@ -362,15 +376,15 @@ const EYE_CLOSED='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke
 function renderEye(){const b=$("eyeBtn");if(!b)return;b.innerHTML=hide?EYE_CLOSED:EYE_OPEN;b.setAttribute("aria-pressed",String(hide));b.setAttribute("aria-label",hide?"Show balances":"Hide balances");b.title=hide?"Show balances":"Hide balances";document.body.classList.toggle("hidebal",hide);const tg=document.querySelector('[data-set="hide"]');if(tg)tg.classList.toggle("on",hide)}
 
 const EXPLORERS={ethereum:"https://etherscan.io/tx/",base:"https://basescan.org/tx/",arbitrum:"https://arbiscan.io/tx/",solana:"https://solscan.io/tx/",giwa:"https://sepolia-explorer.giwa.io/tx/"};
-let liveActivity=[];const LIVE={balances:{},prices:{ETH:0,SOL:0,USDC:1,DAI:1},status:"Onchain · connecting RPC…"}
-function acctKind(a){return a&&a.kind==="solana"?"solana":"evm"}
+let liveActivity=[],liveLoaded=false,enabledChains=null;const LIVE={balances:{},prices:{ETH:0,SOL:0,USDC:1,DAI:1},status:"Onchain · connecting RPC…"}
+function acctKind(a){return a?.kind||"evm"}
 function assetKey(a,x){return a.id+"|"+x.chain+"|"+x.sym+"|"+(x.contract||x.mint||x.addr||"native")}
 function accountAssets(a,mode=networkMode,chainFilter="all"){
- return ASSETS.concat(customAssets).filter(x=>x.net===mode&&(chainFilter==="all"||x.chain===chainFilter)&&(acctKind(a)!=="solana"||x.chain==="solana")).map(x=>{const q=LIVE.balances[assetKey(a,x)];const price=LIVE.prices[x.sym]||(x.sym==="mKRW"?0.00067:0);return {...x,qty:q,amt:q==null?"— "+x.sym:fmtQty(q)+" "+x.sym,usd:q==null?0:q*price}});
+ return ASSETS.concat(customAssets).filter(x=>x.net===mode&&(chainFilter==="all"||x.chain===chainFilter)&&supportsChain(a,CHAINS.find(c=>c.id===x.chain)||{id:x.chain,family:x.chain==="solana"?"solana":"evm"})).map(x=>{const q=LIVE.balances[assetKey(a,x)];const price=LIVE.prices[x.sym]||(x.sym==="mKRW"?0.00067:0);return {...x,qty:q,amt:q==null?"— "+x.sym:fmtQty(q)+" "+x.sym,usd:q==null?0:q*price}}).filter(x=>typeof x.qty==="number"&&x.qty>0).sort((x,y)=>y.usd-x.usd);
 }
 function fmtQty(q){return q===0?"0":q<0.000001?q.toExponential(2):q.toLocaleString("en-US",{maximumFractionDigits:q<1?6:4})}
 function accountTotal(a,mode=networkMode){return accountAssets(a,mode).reduce((s,x)=>s+x.usd,0)}
-function walletLogo(a){return acctKind(a)==="solana"?SOL_SVG:ETH_SVG}
+function walletLogo(a){const k=acctKind(a);if(k==="solana")return SOL_SVG;if(k==="evm")return ETH_SVG;const c=CHAINS.find(x=>chainFamily(x)===k);return c?CHAIN_ICONS[c.id]:ETH_SVG}
 let shownBalance=null,balanceFrame=0;
 function animateBalance(rawUsd){
  const el=$("balance");cancelAnimationFrame(balanceFrame);
@@ -404,15 +418,15 @@ function render(){
   <div class="acctsep"></div>
   <button class="acctact" data-acct-action="settings"><span>⚙</span><b data-i18n="settings">Settings</b></button>`;
  document.querySelectorAll("[data-account]").forEach(b=>b.onclick=()=>{account=b.dataset.account;chain="all";marketChain=acctKind(ACCOUNTS.find(a=>a.id===account))==="solana"?"solana":(marketChain==="solana"?"ethereum":marketChain);$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");saveSet();render();if(window.renderConnect)renderConnect()});
- document.querySelectorAll("[data-acct-action]").forEach(b=>b.onclick=()=>{const act=b.dataset.acctAction;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");go("settings");if(act!=="settings")$("walletsDetails").open=true;if(act==="watch")setTimeout(()=>$("watchInput").focus(),80);toast(act==="add"?"Add account · demo":act==="import"?"Import wallet · demo":act==="watch"?"Watch address":act==="settings"?"Settings":"Manage wallets")});
+ document.querySelectorAll("[data-acct-action]").forEach(b=>b.onclick=()=>{const act=b.dataset.acctAction;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");go(act==="add"?"addAccount":act==="import"?"importWallet":act==="watch"?"watchWallet":act==="manage"?"manageWallets":"settings")});
  $("chainBtn").innerHTML=`<span class="cicon">${CHAIN_ICONS[c.id]||CHAIN_ICONS.all}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
  $("chainBtn").setAttribute("aria-label","Select chain · "+c.name);$("chainBtn").title=c.name;
- $("chainMenu").innerHTML=visibleChains().map(x=>`<button class="chainopt ${x.id===chain?"on":""}" data-chain="${x.id}" aria-pressed="${x.id===chain}"><span class="cicon">${CHAIN_ICONS[x.id]||CHAIN_ICONS.all}</span><span>${esc(x.name)}</span></button>`).join("")+`<button class="chainopt addchain" id="addChainRow" aria-label="Add Chain"><span>＋</span><span>Add Chain</span></button>`;
+ {const q=(window.chainQuery||"").toLowerCase(),vc=visibleChains().filter(x=>!q||x.name.toLowerCase().includes(q)||(x.native||"").toLowerCase().includes(q));const groups={};vc.forEach(x=>{const g=x.id==="all"?"ALL":chainFamily(x).toUpperCase();(groups[g]=groups[g]||[]).push(x)});$("chainMenu").innerHTML=`<div class="chainsearch"><input id="chainSearch" placeholder="Search chain" value="${esc(window.chainQuery||"")}" aria-label="Search chain"></div>`+Object.entries(groups).map(([g,list])=>`<div class="chaingroup">${g}</div>`+list.map(x=>`<button class="chainopt ${x.id===chain?"on":""}" data-chain="${x.id}" aria-pressed="${x.id===chain}"><span class="cicon">${CHAIN_ICONS[x.id]||CHAIN_ICONS.all}</span><span>${esc(x.name)}</span></button>`).join("")).join("")+`<button class="chainopt addchain" id="addChainRow" aria-label="Add Chain"><span>＋</span><span>Add Chain</span></button>`;const cs=$("chainSearch");cs.oninput=e=>{window.chainQuery=e.target.value;const pos=cs.selectionStart;render();const n=$("chainSearch");n.focus();n.setSelectionRange(pos,pos);$("chainMenu").classList.add("open")};cs.onclick=e=>e.stopPropagation()}
  const acr=$("addChainRow");if(acr)acr.onclick=e=>{e.stopPropagation();$("chainMenu").classList.remove("open");$("addChainNote").textContent=(networkMode==="testnet"?"Testnet":"Mainnet")+" · custom network";$("addChainModal").classList.add("open");setTimeout(()=>$("acName").focus(),60)};
- {const _ra=acctKind(ac)==="solana"||chain==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":ac.full;$("recvQr").src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data="+encodeURIComponent(_ra)}$("recvAddr").textContent=acctKind(ac)==="solana"||chain==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":ac.full;{const rs=acctKind(ac)==="solana"||chain==="solana"?"SOL":(chain==="giwa"||(chain==="all"&&networkMode==="testnet"))?"mKRW":"ETH";$("recvTokSym").textContent=rs;setLogo("recvTokLogo",TOKEN_ICONS[rs])}const list=accountAssets(ac,networkMode,chain);animateBalance(list.reduce((s,a)=>s+a.usd,0));renderActivity();const chg=(chain==="all"&&networkMode==="testnet")?"▲ 0.9% today":c.chg;$("change").textContent=chg;
+ {const rc=CHAINS.find(x=>x.id===(chain==="all"?(networkMode==="testnet"?"giwa":"ethereum"):chain))||CHAINS[1];const _ra=accountAddress(ac,rc)||ac.full;$("recvQr").src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data="+encodeURIComponent(_ra);$("recvAddr").textContent=_ra;$("recvTokSym").textContent=rc.native||"ETH";setLogo("recvTokLogo",TOKEN_ICONS[rc.native]||CHAIN_ICONS[rc.id])}const list=accountAssets(ac,networkMode,chain);document.documentElement.dataset.owned=list.map(a=>a.chain+":"+a.sym+":"+a.qty+":"+a.usd).join(",");animateBalance(list.reduce((s,a)=>s+a.usd,0));renderActivity();const chg=(chain==="all"&&networkMode==="testnet")?"▲ 0.9% today":c.chg;$("change").textContent=chg;
  $("change").style.color=chg.startsWith("▼")?"#c8102e":"#178a4c";
- $("assets").innerHTML=(list.length?list.map((a,i)=>`<div class="asset" style="animation-delay:${i*35}ms" data-asset="${a.sym}" data-asset-chain="${a.chain}" role="button" tabindex="0" aria-label="Market ${a.sym} on ${a.name}"><div class="assetleft"><div class="coinwrap"><div class="coin logo">${TOKEN_ICONS[a.sym]||`<span class="trendinit">${esc(a.sym.slice(0,2))}</span>`}</div><span class="cbadge" title="${a.name}">${CHAIN_ICONS[a.chain]||""}</span></div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div></div>${spark(a.pts,a.chg)}<div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd)}</small></div></div>`).join(""):'<div class="asset"><div class="grow"><b>No assets</b><small>This wallet · this network</small></div></div>')+`<button class="addtoken" id="addTokenRow" aria-label="Add Token"><span class="plus">+</span><b>Add Token</b></button>`;
- const at=$("addTokenRow");if(at)at.onclick=()=>{$("addTokenModal").classList.add("open");setTimeout(()=>$("addSym").focus(),60)};
+ $("assets").innerHTML=(list.length?list.map((a,i)=>`<div class="asset" style="animation-delay:${i*35}ms" data-asset="${a.sym}" data-asset-chain="${a.chain}" role="button" tabindex="0" aria-label="Market ${a.sym} on ${a.name}"><div class="assetleft"><div class="coinwrap"><div class="coin logo">${TOKEN_ICONS[a.sym]||`<span class="trendinit">${esc(a.sym.slice(0,2))}</span>`}</div><span class="cbadge" title="${a.name}">${CHAIN_ICONS[a.chain]||""}</span></div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div></div>${spark(a.pts,a.chg)}<div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd)}</small></div></div>`).join(""):(liveLoaded?'<div class="asset"><div class="grow"><b>No owned assets</b><small>Zero balances hidden</small></div></div>':'<div class="asset"><div class="grow"><b>Loading balances…</b><small>Realtime RPC</small></div></div>'))+`<button class="addtoken" id="addTokenRow" aria-label="Add Token"><span class="plus">+</span><b>Add Token</b></button>`;
+ const at=$("addTokenRow");if(at)at.onclick=()=>{fillAddChains();$("addTokenModal").classList.add("open");setTimeout(()=>$("addAddr").focus(),60)};
  document.querySelectorAll("[data-asset]").forEach(el=>{const open=()=>{const sym=el.dataset.asset;marketChain=el.dataset.assetChain||marketChain;if(PRICES[sym]){$("fromTok").value=sym;$("toTok").value=sym==="USDC"?"ETH":"USDC";quote()}go("swap")};el.onclick=open;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}});
  document.querySelectorAll("[data-chain]").forEach(b=>b.onclick=()=>{chain=b.dataset.chain;$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false");render()});
 }
@@ -693,45 +707,48 @@ $("addChainSave").onclick=async()=>{
  $("addChainModal").classList.remove("open");renderNets();render();toast(name+" added · "+(networkMode==="testnet"?"Testnet":"Mainnet"));
 };
 // ---- Real onchain (read RPC + user-wallet signing only; no keys in app) ----
-async function rpcCall(url,method,params){const r=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:Date.now(),method,params}),signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error("RPC "+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message||"RPC error");return j.result}
+async function nativeJson(url,body){try{if(window.TILASNative&&window.TILASNative.fetchText){const t=window.TILASNative.fetchText(url,body||"");if(t)return JSON.parse(t)}}catch(e){}return null}
+async function rpcCall(url,method,params){const payload=JSON.stringify({jsonrpc:"2.0",id:Date.now(),method,params});const nj=await nativeJson(url,payload);if(nj){if(nj.error)throw new Error(nj.error.message||"RPC error");return nj.result}const r=await fetch(url,{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify({jsonrpc:"2.0",id:Date.now(),method,params}),signal:AbortSignal.timeout(2500)});if(!r.ok)throw new Error("RPC "+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message||"RPC error");return j.result}
 async function rpcBatch(url,calls){const urls=Array.isArray(url)?url:[url];const out=new Array(calls.length).fill(null);
  for(let s=0;s<calls.length;s+=6){const part=calls.slice(s,s+6);
-  let done=false;for(const u of urls){try{const r=await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(part.map((c,i)=>({jsonrpc:"2.0",id:i,method:c[0],params:c[1]}))),signal:AbortSignal.timeout(8000)});
+  let done=false;for(const u of urls){try{const payload=JSON.stringify(part.map((c,i)=>({jsonrpc:"2.0",id:i,method:c[0],params:c[1]})));const nj=await nativeJson(u,payload);if(nj){(Array.isArray(nj)?nj:[nj]).forEach(x=>{if(!x.error)out[s+x.id]=x.result});done=true;break}const r=await fetch(u,{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify(part.map((c,i)=>({jsonrpc:"2.0",id:i,method:c[0],params:c[1]}))),signal:AbortSignal.timeout(2500)});
    if(!r.ok)throw new Error("RPC "+r.status);const j=await r.json();(Array.isArray(j)?j:[j]).forEach(x=>{if(!x.error)out[s+x.id]=x.result});done=true;break}catch(e){}}if(!done){for(let i=0;i<part.length;i++){for(const u of urls){try{out[s+i]=await rpcCall(u,part[i][0],part[i][1]);break}catch(_){}}}}
  }
- for(let i=0;i<calls.length;i++){if(out[i]==null){for(const u of urls){try{out[i]=await rpcCall(u,calls[i][0],calls[i][1]);break}catch(_){}}}}
  return out}
 async function rpcCallAny(urls,method,params){let e;for(const u of urls){try{return await rpcCall(u,method,params)}catch(x){e=x}}throw e}
 const padAddr=a=>a.toLowerCase().replace(/^0x/,"").padStart(64,"0");
 function units(v,dec){if(v==null)return null;try{return Number(BigInt(v))/10**dec}catch(e){return null}}
 async function fetchBalances(){
  const jobs=[];
- for(const c of CHAINS.filter(x=>x.rpc&&x.id!=="solana")){
-  const accts=ACCOUNTS.filter(a=>acctKind(a)==="evm");
+ for(const c of CHAINS.filter(x=>x.rpc&&chainFamily(x)==="evm"&&(!enabledChains||enabledChains.has(x.id)))){
+  const accts=ACCOUNTS.filter(a=>(a.id===account||a.id==="tilas")&&accountAddress(a,c));
   const toks=ASSETS.concat(customAssets).filter(x=>x.chain===c.id&&(x.native||x.contract||x.addr));
   const calls=[],meta=[];
-  for(const a of accts)for(const t of toks){meta.push([a,t]);calls.push(t.native?["eth_getBalance",[a.full,"latest"]]:["eth_call",[{to:t.contract||t.addr,data:"0x70a08231"+padAddr(a.full)},"latest"]])}
-  if(calls.length)jobs.push(async()=>{const res=await rpcBatch(c.rpcs||c.rpc,calls);res.forEach((v,i)=>{const[a,t]=meta[i];const q=units(v,t.decimals??18);if(q!=null)LIVE.balances[assetKey(a,t)]=q});render()});
+  for(const a of accts)for(const t of toks){meta.push([a,t]);calls.push(t.native?["eth_getBalance",[accountAddress(a,c),"latest"]]:["eth_call",[{to:t.contract||t.addr,data:"0x70a08231"+padAddr(accountAddress(a,c))},"latest"]])}
+  if(calls.length)jobs.push({id:c.id,fn:async()=>{const res=await rpcBatch(c.rpcs||[c.rpc],calls);res.forEach((v,i)=>{const[a,t]=meta[i];const q=units(v,t.decimals??18);if(q!=null)LIVE.balances[assetKey(a,t)]=q});scheduleBalanceRender()}});
  }
- const sol=CHAINS.find(x=>x.id==="solana"),sa=ACCOUNTS.find(a=>acctKind(a)==="solana");
- if(sol&&sa){jobs.push((async()=>{try{
-   const bal=await rpcCallAny(sol.rpcs||[sol.rpc],"getBalance",[sa.full]);LIVE.balances[assetKey(sa,ASSETS.find(x=>x.chain==="solana"&&x.native))]=bal.value/1e9;render();let toks={value:[]};try{toks=await rpcCallAny(sol.rpcs||[sol.rpc],"getTokenAccountsByOwner",[sa.full,{programId:"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"},{encoding:"jsonParsed"}])}catch(e){}
+ const sol=CHAINS.find(x=>x.id===(networkMode==="testnet"?"solana-devnet":"solana")),sa=ACCOUNTS.find(a=>accountAddress(a,sol));
+ if(sol&&sa){jobs.push({id:sol.id,fn:async()=>{try{
+   const bal=await rpcCallAny(sol.rpcs||[sol.rpc],"getBalance",[accountAddress(sa,sol)]);LIVE.balances[assetKey(sa,ASSETS.find(x=>x.chain==="solana"&&x.native))]=bal.value/1e9;let toks={value:[]};try{toks=await rpcCallAny(sol.rpcs||[sol.rpc],"getTokenAccountsByOwner",[accountAddress(sa,sol),{programId:"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"},{encoding:"jsonParsed"}])}catch(e){}
    const byMint={};(toks.value||[]).forEach(x=>{const i=x.account.data.parsed.info;byMint[i.mint]=(byMint[i.mint]||0)+Number(i.tokenAmount.uiAmount||0)});
-   ASSETS.concat(customAssets).filter(x=>x.chain==="solana"&&x.mint).forEach(t=>LIVE.balances[assetKey(sa,t)]=byMint[t.mint]||0);
- }catch(e){}})())}
- for(const j of jobs){try{await j()}catch(e){}}
+   ASSETS.concat(customAssets).filter(x=>x.chain===sol.id&&x.mint).forEach(t=>LIVE.balances[assetKey(sa,t)]=byMint[t.mint]||0);
+ }catch(e){}}})}
+ const coreIds=["ethereum","base","arbitrum","polygon","bsc","avalanche","optimism","solana","giwa","sepolia","base-sepolia","solana-devnet"];
+ const runJobs=async(list)=>{let ji=0;await Promise.allSettled(Array.from({length:Math.min(6,list.length)},async()=>{while(ji<list.length){const j=list[ji++];try{await j.fn()}catch(e){}}}))};
+ await runJobs(jobs.filter(j=>coreIds.includes(j.id)));
+ runJobs(jobs.filter(j=>!coreIds.includes(j.id))).then(()=>scheduleBalanceRender()).catch(()=>{});
 }
 async function fetchActivity(){
  const ac=ACCOUNTS.find(a=>a.id===account),rows=[];
  try{
-  if(acctKind(ac)==="solana"){
-   const c=CHAINS.find(x=>x.id==="solana"),sigs=await rpcCallAny(c.rpcs||[c.rpc],"getSignaturesForAddress",[ac.full,{limit:12}]);
-   (sigs||[]).forEach(x=>rows.push({type:x.err?"Failed":"Transaction",chain:"solana",net:"mainnet",when:x.blockTime?new Date(x.blockTime*1000).toLocaleDateString():"recent",sym:"SOL",amt:"SOL",chg:0,pts:[1,1,1,1,1,1,1],ok:!x.err,hash:x.signature}));
+  if(chain==="solana"||chain==="solana-devnet"||acctKind(ac)==="solana"){
+   const c=CHAINS.find(x=>x.id===(networkMode==="testnet"?"solana-devnet":"solana")),sigs=await rpcCallAny(c.rpcs||[c.rpc],"getSignaturesForAddress",[accountAddress(ac,c),{limit:12}]);
+   (sigs||[]).forEach(x=>rows.push({type:x.err?"Failed":"Transaction",chain:c.id,net:c.net,when:x.blockTime?new Date(x.blockTime*1000).toLocaleDateString():"recent",sym:"SOL",amt:"SOL",chg:0,pts:[1,1,1,1,1,1,1],ok:!x.err,hash:x.signature}));
   }else{
-   for(const c of CHAINS.filter(x=>x.rpc&&x.id!=="solana"&&(x.net===networkMode))){
+   for(const c of CHAINS.filter(x=>x.rpc&&chainFamily(x)==="evm"&&(x.net===networkMode)&&accountAddress(ac,c)&&(chain!=="all"?x.id===chain:["ethereum","base","arbitrum","polygon","bsc","avalanche","optimism","giwa","sepolia","base-sepolia"].includes(x.id)))){
     try{const head=Number(BigInt(await rpcCall(c.rpc,"eth_blockNumber",[])));const from="0x"+Math.max(0,head-8000).toString(16);
      const topic="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
-     const logs=await rpcCall(c.rpc,"eth_getLogs",[{fromBlock:from,toBlock:"latest",topics:[topic,null,"0x"+padAddr(ac.full)]}]);
+     const logs=await rpcCall(c.rpc,"eth_getLogs",[{fromBlock:from,toBlock:"latest",topics:[topic,null,"0x"+padAddr(accountAddress(ac,c))]}]);
      (logs||[]).slice(-8).reverse().forEach(l=>rows.push({type:"Receive",chain:c.id,net:c.net,when:"block "+Number(BigInt(l.blockNumber)).toLocaleString(),sym:c.native||"ETH",amt:"Token",chg:0,pts:[1,1,1,1,1,1,1],ok:true,hash:l.transactionHash}));
     }catch(e){}
    }
@@ -800,12 +817,9 @@ async function refreshWallet(manual=false){
  finally{refreshing=false}
 }
 
-setInterval(()=>{if($("home").classList.contains("on")&&!document.hidden)refreshWallet(false)},30000);
-let pullY=null;
-$("home").addEventListener("touchstart",e=>{if($("assets").scrollTop<=0&&$("activity").scrollTop<=0)pullY=e.touches[0].clientY},{passive:true});
-$("home").addEventListener("touchmove",e=>{if(pullY==null)return;const d=e.touches[0].clientY-pullY;$("pullHint").classList.toggle("show",d>55)},{passive:true});
-$("home").addEventListener("touchend",e=>{const show=$("pullHint").classList.contains("show");$("pullHint").classList.remove("show");pullY=null;if(show)refreshWallet(true)},{passive:true});
-const APP_VERSION="0.7.9",APP_CODE=40,UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";
+setInterval(()=>{if(!document.hidden)refreshWallet(false)},15000);
+
+const APP_VERSION="0.8.0",APP_CODE=41,UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";
 let pendingUpdate=null;
 $("appVersion").textContent=APP_VERSION+" ("+APP_CODE+")";
 async function checkUpdate(manual=false){
@@ -835,6 +849,487 @@ $("updateDownload").onclick=()=>{
  const w=window.open(pendingUpdate.apkUrl,"_blank");
  if(!w)location.href=pendingUpdate.apkUrl;
 };
-render();quote();refreshWallet(false);
+
+document.documentElement.dataset.enhStage="start";
+// ---- v0.8 all-chain realtime + native browser enhancement ----
+enabledChains=Array.isArray(saved.enabledChains)?new Set(saved.enabledChains):new Set(["ethereum","base","arbitrum","solana","polygon","bsc","avalanche","optimism","linea","scroll","zksync","mantle","blast","sonic","celo","gnosis","moonbeam","cronos","kava","aurora","metis","mode","zora","taiko","berachain","unichain","worldchain","ink","soneium","abstract","bitcoin","polkadot","kusama","flop","cosmos","tron","xrp","near","sui","aptos","ton","cardano","tezos","algorand","stellar","hedera","filecoin","dogecoin","litecoin","giwa","sepolia","base-sepolia","arbitrum-sepolia","polygon-amoy","bnb-testnet","solana-devnet","bitcoin-testnet"]);let chainQuery="",currentView="home",viewStack=["home"],lastAssetSig="",lastActivitySig="";
+const CHAIN_EXTRA=[
+{id:"polygon",family:"evm",net:"mainnet",name:"Polygon",chainId:137,rpc:"https://polygon-rpc.com",rpcs:["https://polygon.llamarpc.com","https://polygon.drpc.org","https://polygon-rpc.com"],explorer:"https://polygonscan.com/tx/",native:"POL",priceId:"polygon-ecosystem-token",gt:"polygon_pos"},
+{id:"bsc",family:"evm",net:"mainnet",name:"BNB Chain",chainId:56,rpc:"https://bsc-dataseed.binance.org",rpcs:["https://binance.llamarpc.com","https://bsc.drpc.org","https://bsc-dataseed.binance.org"],explorer:"https://bscscan.com/tx/",native:"BNB",priceId:"binancecoin",gt:"bsc"},
+{id:"avalanche",family:"evm",net:"mainnet",name:"Avalanche",chainId:43114,rpc:"https://api.avax.network/ext/bc/C/rpc",rpcs:["https://avalanche.llamarpc.com","https://avalanche.drpc.org","https://api.avax.network/ext/bc/C/rpc"],explorer:"https://snowtrace.io/tx/",native:"AVAX",priceId:"avalanche-2",gt:"avax"},
+{id:"optimism",family:"evm",net:"mainnet",name:"Optimism",chainId:10,rpc:"https://mainnet.optimism.io",rpcs:["https://optimism.llamarpc.com","https://optimism.drpc.org","https://mainnet.optimism.io"],explorer:"https://optimistic.etherscan.io/tx/",native:"ETH",priceId:"ethereum",gt:"optimism"},
+{id:"linea",family:"evm",net:"mainnet",name:"Linea",chainId:59144,rpc:"https://rpc.linea.build",explorer:"https://lineascan.build/tx/",native:"ETH",priceId:"ethereum",gt:"linea"},
+{id:"scroll",family:"evm",net:"mainnet",name:"Scroll",chainId:534352,rpc:"https://rpc.scroll.io",explorer:"https://scrollscan.com/tx/",native:"ETH",priceId:"ethereum",gt:"scroll"},
+{id:"zksync",family:"evm",net:"mainnet",name:"zkSync Era",chainId:324,rpc:"https://mainnet.era.zksync.io",explorer:"https://era.zksync.network/tx/",native:"ETH",priceId:"ethereum",gt:"zksync"},
+{id:"mantle",family:"evm",net:"mainnet",name:"Mantle",chainId:5000,rpc:"https://rpc.mantle.xyz",explorer:"https://mantlescan.xyz/tx/",native:"MNT",priceId:"mantle",gt:"mantle"},
+{id:"blast",family:"evm",net:"mainnet",name:"Blast",chainId:81457,rpc:"https://rpc.blast.io",explorer:"https://blastscan.io/tx/",native:"ETH",priceId:"ethereum",gt:"blast"},
+{id:"sonic",family:"evm",net:"mainnet",name:"Sonic",chainId:146,rpc:"https://rpc.soniclabs.com",explorer:"https://sonicscan.org/tx/",native:"S",priceId:"sonic-3",gt:"sonic"},
+{id:"celo",family:"evm",net:"mainnet",name:"Celo",chainId:42220,rpc:"https://forno.celo.org",explorer:"https://celoscan.io/tx/",native:"CELO",priceId:"celo",gt:"celo"},
+{id:"gnosis",family:"evm",net:"mainnet",name:"Gnosis",chainId:100,rpc:"https://rpc.gnosischain.com",explorer:"https://gnosisscan.io/tx/",native:"xDAI",priceId:"xdai",gt:"xdai"},
+{id:"moonbeam",family:"evm",net:"mainnet",name:"Moonbeam",chainId:1284,rpc:"https://rpc.api.moonbeam.network",explorer:"https://moonbeam.moonscan.io/tx/",native:"GLMR",priceId:"moonbeam",gt:"moonbeam"},
+{id:"cronos",family:"evm",net:"mainnet",name:"Cronos",chainId:25,rpc:"https://evm.cronos.org",explorer:"https://cronoscan.com/tx/",native:"CRO",priceId:"crypto-com-chain",gt:"cronos"},
+{id:"kava",family:"evm",net:"mainnet",name:"Kava EVM",chainId:2222,rpc:"https://evm.kava.io",explorer:"https://kavascan.com/tx/",native:"KAVA",priceId:"kava",gt:"kava"},
+{id:"aurora",family:"evm",net:"mainnet",name:"Aurora",chainId:1313161554,rpc:"https://mainnet.aurora.dev",explorer:"https://aurorascan.dev/tx/",native:"ETH",priceId:"ethereum",gt:"aurora"},
+{id:"metis",family:"evm",net:"mainnet",name:"Metis",chainId:1088,rpc:"https://andromeda.metis.io/?owner=1088",explorer:"https://andromeda-explorer.metis.io/tx/",native:"METIS",priceId:"metis-token",gt:"metis"},
+{id:"mode",family:"evm",net:"mainnet",name:"Mode",chainId:34443,rpc:"https://mainnet.mode.network",explorer:"https://modescan.io/tx/",native:"ETH",priceId:"ethereum",gt:"mode"},
+{id:"zora",family:"evm",net:"mainnet",name:"Zora",chainId:7777777,rpc:"https://rpc.zora.energy",explorer:"https://explorer.zora.energy/tx/",native:"ETH",priceId:"ethereum",gt:"zora"},
+{id:"taiko",family:"evm",net:"mainnet",name:"Taiko",chainId:167000,rpc:"https://rpc.mainnet.taiko.xyz",explorer:"https://taikoscan.io/tx/",native:"ETH",priceId:"ethereum",gt:"taiko"},
+{id:"berachain",family:"evm",net:"mainnet",name:"Berachain",chainId:80094,rpc:"https://rpc.berachain.com",explorer:"https://berascan.com/tx/",native:"BERA",priceId:"berachain-bera",gt:"berachain"},
+{id:"unichain",family:"evm",net:"mainnet",name:"Unichain",chainId:130,rpc:"https://mainnet.unichain.org",explorer:"https://uniscan.xyz/tx/",native:"ETH",priceId:"ethereum",gt:"unichain"},
+{id:"worldchain",family:"evm",net:"mainnet",name:"World Chain",chainId:480,rpc:"https://worldchain-mainnet.g.alchemy.com/public",explorer:"https://worldscan.org/tx/",native:"ETH",priceId:"ethereum",gt:"world-chain"},
+{id:"ink",family:"evm",net:"mainnet",name:"Ink",chainId:57073,rpc:"https://rpc-gel.inkonchain.com",explorer:"https://explorer.inkonchain.com/tx/",native:"ETH",priceId:"ethereum",gt:"ink"},
+{id:"soneium",family:"evm",net:"mainnet",name:"Soneium",chainId:1868,rpc:"https://rpc.soneium.org",explorer:"https://soneium.blockscout.com/tx/",native:"ETH",priceId:"ethereum",gt:"soneium"},
+{id:"abstract",family:"evm",net:"mainnet",name:"Abstract",chainId:2741,rpc:"https://api.mainnet.abs.xyz",explorer:"https://abscan.org/tx/",native:"ETH",priceId:"ethereum",gt:"abstract"},
+{id:"bitcoin",family:"bitcoin",net:"mainnet",name:"Bitcoin",explorer:"https://mempool.space/tx/",native:"BTC",decimals:8,priceId:"bitcoin"},
+{id:"polkadot",family:"substrate",net:"mainnet",name:"Polkadot",explorer:"https://polkadot.subscan.io/extrinsic/",native:"DOT",decimals:10,priceId:"polkadot"},
+{id:"kusama",family:"substrate",net:"mainnet",name:"Kusama",explorer:"https://kusama.subscan.io/extrinsic/",native:"KSM",decimals:12,priceId:"kusama"},
+{id:"flop",family:"substrate",net:"mainnet",name:"Flop Network",explorer:"",native:"FLOP",decimals:12,priceId:""},
+{id:"cosmos",family:"cosmos",net:"mainnet",name:"Cosmos Hub",explorer:"https://www.mintscan.io/cosmos/tx/",native:"ATOM",decimals:6,priceId:"cosmos"},
+{id:"tron",family:"tron",net:"mainnet",name:"Tron",explorer:"https://tronscan.org/#/transaction/",native:"TRX",decimals:6,priceId:"tron"},
+{id:"xrp",family:"xrp",net:"mainnet",name:"XRP Ledger",explorer:"https://xrpscan.com/tx/",native:"XRP",decimals:6,priceId:"ripple"},
+{id:"near",family:"near",net:"mainnet",name:"NEAR",explorer:"https://nearblocks.io/txns/",native:"NEAR",decimals:24,priceId:"near"},
+{id:"sui",family:"sui",net:"mainnet",name:"Sui",explorer:"https://suiscan.xyz/mainnet/tx/",native:"SUI",decimals:9,priceId:"sui"},
+{id:"aptos",family:"aptos",net:"mainnet",name:"Aptos",explorer:"https://explorer.aptoslabs.com/txn/",native:"APT",decimals:8,priceId:"aptos"},
+{id:"ton",family:"ton",net:"mainnet",name:"TON",explorer:"https://tonscan.org/tx/",native:"TON",decimals:9,priceId:"the-open-network"},
+{id:"cardano",family:"cardano",net:"mainnet",name:"Cardano",explorer:"https://cardanoscan.io/transaction/",native:"ADA",decimals:6,priceId:"cardano"},
+{id:"tezos",family:"tezos",net:"mainnet",name:"Tezos",explorer:"https://tzkt.io/",native:"XTZ",decimals:6,priceId:"tezos"},
+{id:"algorand",family:"algorand",net:"mainnet",name:"Algorand",explorer:"https://explorer.perawallet.app/tx/",native:"ALGO",decimals:6,priceId:"algorand"},
+{id:"stellar",family:"stellar",net:"mainnet",name:"Stellar",explorer:"https://stellar.expert/explorer/public/tx/",native:"XLM",decimals:7,priceId:"stellar"},
+{id:"hedera",family:"hedera",net:"mainnet",name:"Hedera",explorer:"https://hashscan.io/mainnet/transaction/",native:"HBAR",decimals:8,priceId:"hedera-hashgraph"},
+{id:"filecoin",family:"filecoin",net:"mainnet",name:"Filecoin",explorer:"https://filfox.info/en/message/",native:"FIL",decimals:18,priceId:"filecoin"},
+{id:"dogecoin",family:"dogecoin",net:"mainnet",name:"Dogecoin",explorer:"https://blockchair.com/dogecoin/transaction/",native:"DOGE",decimals:8,priceId:"dogecoin"},
+{id:"litecoin",family:"litecoin",net:"mainnet",name:"Litecoin",explorer:"https://blockchair.com/litecoin/transaction/",native:"LTC",decimals:8,priceId:"litecoin"},
+{id:"sepolia",family:"evm",net:"testnet",name:"Ethereum Sepolia",chainId:11155111,rpc:"https://ethereum-sepolia-rpc.publicnode.com",explorer:"https://sepolia.etherscan.io/tx/",native:"ETH",priceId:"ethereum"},
+{id:"base-sepolia",family:"evm",net:"testnet",name:"Base Sepolia",chainId:84532,rpc:"https://sepolia.base.org",explorer:"https://sepolia.basescan.org/tx/",native:"ETH",priceId:"ethereum"},
+{id:"arbitrum-sepolia",family:"evm",net:"testnet",name:"Arbitrum Sepolia",chainId:421614,rpc:"https://sepolia-rollup.arbitrum.io/rpc",explorer:"https://sepolia.arbiscan.io/tx/",native:"ETH",priceId:"ethereum"},
+{id:"polygon-amoy",family:"evm",net:"testnet",name:"Polygon Amoy",chainId:80002,rpc:"https://rpc-amoy.polygon.technology",explorer:"https://amoy.polygonscan.com/tx/",native:"POL",priceId:"polygon-ecosystem-token"},
+{id:"bsc-testnet",family:"evm",net:"testnet",name:"BNB Testnet",chainId:97,rpc:"https://data-seed-prebsc-1-s1.binance.org:8545",explorer:"https://testnet.bscscan.com/tx/",native:"BNB",priceId:"binancecoin"},
+{id:"solana-devnet",family:"solana",net:"testnet",name:"Solana Devnet",rpc:"https://api.devnet.solana.com",rpcs:["https://api.devnet.solana.com"],explorer:"https://solscan.io/tx/",native:"SOL",priceId:"solana"},
+{id:"bitcoin-testnet",family:"bitcoin",net:"testnet",name:"Bitcoin Testnet",explorer:"https://mempool.space/testnet/tx/",native:"BTC",decimals:8,priceId:"bitcoin"}];
+
+const TESTNET_EXTRA=[
+{id:"optimism-sepolia",family:"evm",net:"testnet",name:"Optimism Sepolia",chainId:11155420,rpc:"https://sepolia.optimism.io",explorer:"https://sepolia-optimism.etherscan.io/tx/",native:"ETH",priceId:"ethereum"},
+{id:"avalanche-fuji",family:"evm",net:"testnet",name:"Avalanche Fuji",chainId:43113,rpc:"https://api.avax-test.network/ext/bc/C/rpc",explorer:"https://testnet.snowtrace.io/tx/",native:"AVAX",priceId:"avalanche-2"},
+{id:"linea-sepolia",family:"evm",net:"testnet",name:"Linea Sepolia",chainId:59141,rpc:"https://rpc.sepolia.linea.build",explorer:"https://sepolia.lineascan.build/tx/",native:"ETH",priceId:"ethereum"},
+{id:"scroll-sepolia",family:"evm",net:"testnet",name:"Scroll Sepolia",chainId:534351,rpc:"https://sepolia-rpc.scroll.io",explorer:"https://sepolia.scrollscan.com/tx/",native:"ETH",priceId:"ethereum"},
+{id:"zksync-sepolia",family:"evm",net:"testnet",name:"zkSync Sepolia",chainId:300,rpc:"https://sepolia.era.zksync.dev",explorer:"https://sepolia-era.zksync.network/tx/",native:"ETH",priceId:"ethereum"},
+{id:"mantle-sepolia",family:"evm",net:"testnet",name:"Mantle Sepolia",chainId:5003,rpc:"https://rpc.sepolia.mantle.xyz",explorer:"https://sepolia.mantlescan.xyz/tx/",native:"MNT",priceId:"mantle"},
+{id:"blast-sepolia",family:"evm",net:"testnet",name:"Blast Sepolia",chainId:168587773,rpc:"https://sepolia.blast.io",explorer:"https://testnet.blastscan.io/tx/",native:"ETH",priceId:"ethereum"},
+{id:"celo-alfajores",family:"evm",net:"testnet",name:"Celo Alfajores",chainId:44787,rpc:"https://alfajores-forno.celo-testnet.org",explorer:"https://alfajores.celoscan.io/tx/",native:"CELO",priceId:"celo"},
+{id:"gnosis-chiado",family:"evm",net:"testnet",name:"Gnosis Chiado",chainId:10200,rpc:"https://rpc.chiadochain.net",explorer:"https://gnosis-chiado.blockscout.com/tx/",native:"xDAI",priceId:"xdai"},
+{id:"moonbase",family:"evm",net:"testnet",name:"Moonbase Alpha",chainId:1287,rpc:"https://rpc.api.moonbase.moonbeam.network",explorer:"https://moonbase.moonscan.io/tx/",native:"DEV",priceId:"moonbeam"},
+{id:"cronos-testnet",family:"evm",net:"testnet",name:"Cronos Testnet",chainId:338,rpc:"https://evm-t3.cronos.org",explorer:"https://cronos.org/explorer/testnet3/tx/",native:"TCRO",priceId:"crypto-com-chain"},
+{id:"kava-testnet",family:"evm",net:"testnet",name:"Kava Testnet",chainId:2221,rpc:"https://evm.testnet.kava.io",explorer:"https://testnet.kavascan.com/tx/",native:"KAVA",priceId:"kava"},
+{id:"aurora-testnet",family:"evm",net:"testnet",name:"Aurora Testnet",chainId:1313161555,rpc:"https://testnet.aurora.dev",explorer:"https://explorer.testnet.aurora.dev/tx/",native:"ETH",priceId:"ethereum"},
+{id:"metis-sepolia",family:"evm",net:"testnet",name:"Metis Sepolia",chainId:59902,rpc:"https://sepolia.metisdevops.link",explorer:"https://sepolia-explorer.metisdevops.link/tx/",native:"METIS",priceId:"metis-token"},
+{id:"mode-sepolia",family:"evm",net:"testnet",name:"Mode Sepolia",chainId:919,rpc:"https://sepolia.mode.network",explorer:"https://sepolia.explorer.mode.network/tx/",native:"ETH",priceId:"ethereum"},
+{id:"zora-sepolia",family:"evm",net:"testnet",name:"Zora Sepolia",chainId:999999999,rpc:"https://sepolia.rpc.zora.energy",explorer:"https://sepolia.explorer.zora.energy/tx/",native:"ETH",priceId:"ethereum"},
+{id:"taiko-hekla",family:"evm",net:"testnet",name:"Taiko Hekla",chainId:167009,rpc:"https://rpc.hekla.taiko.xyz",explorer:"https://hekla.taikoscan.io/tx/",native:"ETH",priceId:"ethereum"},
+{id:"berachain-bepolia",family:"evm",net:"testnet",name:"Berachain Bepolia",chainId:80069,rpc:"https://bepolia.rpc.berachain.com",explorer:"https://bepolia.beratrail.io/tx/",native:"BERA",priceId:"berachain-bera"},
+{id:"unichain-sepolia",family:"evm",net:"testnet",name:"Unichain Sepolia",chainId:1301,rpc:"https://sepolia.unichain.org",explorer:"https://sepolia.uniscan.xyz/tx/",native:"ETH",priceId:"ethereum"},
+{id:"worldchain-sepolia",family:"evm",net:"testnet",name:"World Chain Sepolia",chainId:4801,rpc:"https://worldchain-sepolia.g.alchemy.com/public",explorer:"https://worldchain-sepolia.explorer.alchemy.com/tx/",native:"ETH",priceId:"ethereum"},
+{id:"ink-sepolia",family:"evm",net:"testnet",name:"Ink Sepolia",chainId:763373,rpc:"https://rpc-gel-sepolia.inkonchain.com",explorer:"https://explorer-sepolia.inkonchain.com/tx/",native:"ETH",priceId:"ethereum"},
+{id:"soneium-minato",family:"evm",net:"testnet",name:"Soneium Minato",chainId:1946,rpc:"https://rpc.minato.soneium.org",explorer:"https://soneium-minato.blockscout.com/tx/",native:"ETH",priceId:"ethereum"},
+{id:"abstract-testnet",family:"evm",net:"testnet",name:"Abstract Testnet",chainId:11124,rpc:"https://api.testnet.abs.xyz",explorer:"https://sepolia.abscan.org/tx/",native:"ETH",priceId:"ethereum"},
+{id:"monad-testnet",family:"evm",net:"testnet",name:"Monad Testnet",chainId:10143,rpc:"https://testnet-rpc.monad.xyz",explorer:"https://testnet.monadexplorer.com/tx/",native:"MON",priceId:""},
+{id:"megaeth-testnet",family:"evm",net:"testnet",name:"MegaETH Testnet",chainId:6342,rpc:"https://carrot.megaeth.com/rpc",explorer:"https://megaeth-testnet-v2.blockscout.com/tx/",native:"ETH",priceId:"ethereum"},
+{id:"polkadot-paseo",family:"substrate",net:"testnet",name:"Polkadot Paseo",explorer:"https://paseo.subscan.io/extrinsic/",native:"PAS",decimals:10,priceId:"polkadot"},
+{id:"cosmos-testnet",family:"cosmos",net:"testnet",name:"Cosmos Testnet",explorer:"https://www.mintscan.io/cosmos-testnet/tx/",native:"ATOM",decimals:6,priceId:"cosmos"},
+{id:"tron-nile",family:"tron",net:"testnet",name:"Tron Nile",explorer:"https://nile.tronscan.org/#/transaction/",native:"TRX",decimals:6,priceId:"tron"},
+{id:"xrp-testnet",family:"xrp",net:"testnet",name:"XRP Testnet",explorer:"https://testnet.xrpl.org/transactions/",native:"XRP",decimals:6,priceId:"ripple"},
+{id:"near-testnet",family:"near",net:"testnet",name:"NEAR Testnet",explorer:"https://testnet.nearblocks.io/txns/",native:"NEAR",decimals:24,priceId:"near"},
+{id:"sui-testnet",family:"sui",net:"testnet",name:"Sui Testnet",explorer:"https://suiscan.xyz/testnet/tx/",native:"SUI",decimals:9,priceId:"sui"},
+{id:"aptos-testnet",family:"aptos",net:"testnet",name:"Aptos Testnet",explorer:"https://explorer.aptoslabs.com/txn/?network=testnet",native:"APT",decimals:8,priceId:"aptos"},
+{id:"ton-testnet",family:"ton",net:"testnet",name:"TON Testnet",explorer:"https://testnet.tonscan.org/tx/",native:"TON",decimals:9,priceId:"the-open-network"},
+{id:"cardano-preprod",family:"cardano",net:"testnet",name:"Cardano Preprod",explorer:"https://preprod.cardanoscan.io/transaction/",native:"ADA",decimals:6,priceId:"cardano"},
+{id:"tezos-ghostnet",family:"tezos",net:"testnet",name:"Tezos Ghostnet",explorer:"https://ghostnet.tzkt.io/",native:"XTZ",decimals:6,priceId:"tezos"},
+{id:"algorand-testnet",family:"algorand",net:"testnet",name:"Algorand Testnet",explorer:"https://explorer.perawallet.app/tx/",native:"ALGO",decimals:6,priceId:"algorand"},
+{id:"stellar-testnet",family:"stellar",net:"testnet",name:"Stellar Testnet",explorer:"https://stellar.expert/explorer/testnet/tx/",native:"XLM",decimals:7,priceId:"stellar"},
+{id:"hedera-testnet",family:"hedera",net:"testnet",name:"Hedera Testnet",explorer:"https://hashscan.io/testnet/transaction/",native:"HBAR",decimals:8,priceId:"hedera-hashgraph"},
+{id:"filecoin-calibration",family:"filecoin",net:"testnet",name:"Filecoin Calibration",explorer:"https://calibration.filfox.info/en/message/",native:"FIL",decimals:18,priceId:"filecoin"}];
+TESTNET_EXTRA.forEach(c=>{if(!CHAINS.find(x=>x.id===c.id))CHAINS.push({chg:"▲ 0% today",...c})});
+CHAIN_EXTRA.forEach(c=>{if(!CHAINS.find(x=>x.id===c.id))CHAINS.push({chg:"▲ 0% today",...c})});
+CHAINS.forEach(c=>{if(!c.family)c.family=c.id==="solana"?"solana":"evm";if(c.gt)GT_NET[c.id]=c.gt;
+ if(c.id!=="all"&&!ASSETS.find(a=>a.chain===c.id&&a.native))ASSETS.push({sym:c.native,name:c.name,chain:c.id,net:c.net,amt:"—",usd:0,chg:0,pts:[1,1,1,1,1,1,1],native:true,decimals:c.decimals??18,priceId:c.priceId});
+ if(c.id!=="all"&&!CHAIN_ICONS[c.id])CHAIN_ICONS[c.id]=`<span class="trendinit">${esc(c.native.slice(0,2))}</span>`;
+ if(c.native&&!TOKEN_ICONS[c.native])TOKEN_ICONS[c.native]=`<span class="trendinit">${esc(c.native.slice(0,2))}</span>`;});
+document.documentElement.dataset.enhStage="chains";
+const PRICE_IDS={ETH:"ethereum",SOL:"solana",USDC:"usd-coin",DAI:"dai",mKRW:"",POL:"polygon-ecosystem-token",BNB:"binancecoin",AVAX:"avalanche-2",MNT:"mantle",S:"sonic-3",CELO:"celo",xDAI:"xdai",GLMR:"moonbeam",CRO:"crypto-com-chain",KAVA:"kava",METIS:"metis-token",BERA:"berachain-bera",BTC:"bitcoin",DOT:"polkadot",KSM:"kusama",ATOM:"cosmos",TRX:"tron",XRP:"ripple",NEAR:"near",SUI:"sui",APT:"aptos",TON:"the-open-network",ADA:"cardano",XTZ:"tezos",ALGO:"algorand",XLM:"stellar",HBAR:"hedera-hashgraph",FIL:"filecoin",DOGE:"dogecoin",LTC:"litecoin",LINK:"chainlink",ARB:"arbitrum",DEGEN:"degen-base",BONK:"bonk",JUP:"jupiter-exchange-solana"};
+const PRICE_FALLBACK={ETH:2950,SOL:150,USDC:1,DAI:1,xDAI:1,POL:.25,BNB:650,AVAX:28,MNT:.8,S:.35,CELO:.45,GLMR:.08,CRO:.12,KAVA:.35,METIS:18,BERA:2,BTC:97000,DOT:5,KSM:18,ATOM:5,TRX:.27,XRP:2.2,NEAR:2.6,SUI:3.4,APT:5,TON:5.5,ADA:.65,XTZ:.7,ALGO:.18,XLM:.32,HBAR:.18,FIL:3,DOGE:.16,LTC:95,LINK:14,ARB:.45,DEGEN:.003,BONK:.000008,JUP:.18};
+Object.keys(PRICE_IDS).forEach(k=>{if(!LIVE.prices[k])LIVE.prices[k]=PRICE_FALLBACK[k]||0});
+const tilasAcct=ACCOUNTS.find(a=>a.id==="tilas");
+if(tilasAcct){tilasAcct.name="TILAS Wallet";tilasAcct.domain="sanubari.up";tilasAcct.label="sanubari.up";tilasAcct.addresses={evm:tilasAcct.full,solana:"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS",substrate:"5EDFBjmLpWwEvEYoakyG4odboBxN1ArjZ3zv8hSdd8o7yNFZ"}}
+let customAccounts=Array.isArray(saved.customAccounts)?saved.customAccounts:[];
+customAccounts.forEach(a=>{if(!ACCOUNTS.find(x=>x.id===a.id))ACCOUNTS.push(a)});
+function saveAccounts(){saved.customAccounts=customAccounts;saveSet()}
+function chainFamily(c){return c?.family||(c?.id==="solana"?"solana":"evm")}
+function accountAddress(a,c){if(!a||!c)return "";const f=chainFamily(c);return a.addresses?.[f]||a.addresses?.[c.id]||(acctKind(a)===f?a.full:"")}
+function supportsChain(a,c){return c.id==="all"||!!accountAddress(a,c)}
+function ownedQty(a,x){const q=LIVE.balances[assetKey(a,x)];return typeof q==="number"&&isFinite(q)?q:null}
+function fiat(v){const[s,r]=RATES[currency];return hide?"••••••":s+(v*r).toLocaleString("en-US",{minimumFractionDigits:v*r<10?2:0,maximumFractionDigits:v*r<10?2:0})}
+document.documentElement.dataset.enhStage="splash";
+setTimeout(()=>$("splash")?.classList.add("done"),1350);
+
+document.documentElement.dataset.enhStage="// Account pages";
+// Account pages + connect only TILAS Wallet
+function shortAddr(v){return v&&v.length>18?v.slice(0,8)+"…"+v.slice(-6):v||""}
+function validAddress(kind,v){v=(v||"").trim();if(kind==="evm")return /^0x[0-9a-fA-F]{40}$/.test(v);if(kind==="solana")return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v);if(kind==="bitcoin")return /^(bc1|tb1|[13mn2])[a-zA-HJ-NP-Z0-9]{25,62}$/.test(v);return v.length>=8&&v.length<=128&&!/\s/.test(v)}
+function addCustomAccount(kind,name,addr){
+ addr=(addr||"").trim();name=(name||"").trim().slice(0,32)||kind.toUpperCase()+" Wallet";
+ if(!validAddress(kind,addr))return toast("Invalid "+kind+" address");
+ if(ACCOUNTS.some(a=>a.full===addr||Object.values(a.addresses||{}).includes(addr)))return toast("Wallet already added");
+ const a={id:"custom-"+Date.now(),name,label:shortAddr(addr),addr:shortAddr(addr),full:addr,kind,addresses:{[kind]:addr},custom:true};
+ customAccounts.push(a);ACCOUNTS.push(a);account=a.id;chain="all";saveAccounts();saveSet();render();renderConnect();refreshWallet(true);go("home");toast(name+" added");
+}
+$("newAcctSave").onclick=()=>addCustomAccount($("newAcctKind").value,$("newAcctName").value,$("newAcctAddr").value);
+$("impAcctSave").onclick=()=>addCustomAccount($("impAcctKind").value,$("impAcctName").value,$("impAcctAddr").value);
+$("watchSave").onclick=()=>addCustomAccount($("watchKind").value,$("watchName").value||"Watch wallet",$("watchAddr").value);
+function renderManage(){
+ $("manageList").innerHTML=ACCOUNTS.map(a=>`<div class="walletrow"><span class="avatar">${walletLogo(a)}</span><span class="grow"><b>${esc(a.name)}</b><small>${esc(a.domain||a.label||shortAddr(a.full))} · ${esc(a.kind||"evm")}</small></span>${a.custom?`<button class="mini" data-del-acct="${a.id}">Remove</button>`:`<b>${a.id===account?"✓":""}</b>`}</div>`).join("");
+ document.querySelectorAll("[data-del-acct]").forEach(b=>b.onclick=()=>{const id=b.dataset.delAcct;customAccounts=customAccounts.filter(a=>a.id!==id);const ix=ACCOUNTS.findIndex(a=>a.id===id);if(ix>=0)ACCOUNTS.splice(ix,1);if(account===id)account="tilas";saveAccounts();saveSet();renderManage();render();toast("Wallet removed")});
+}
+const _renderConnectOrig=renderConnect;
+renderConnect=function(){
+ const w=ACCOUNTS.find(a=>a.id==="tilas")||ACCOUNTS[0];
+ $("connectBtn").classList.add("on");$("connectLabel").textContent=w.domain||"sanubari.up";
+ $("connectBtn").setAttribute("aria-label","TILAS Wallet "+(w.domain||""));
+ $("connectStatus").textContent="TILAS Wallet · "+(w.domain||"sanubari.up");
+ $("walletOptions").innerHTML=`<button class="wopt on" data-wallet="tilas" aria-pressed="true"><span class="wicon">${walletLogo(w)}</span><span class="grow"><b>TILAS Wallet</b><small>${esc(w.domain||"sanubari.up")}</small><small class="addrfull">${esc(w.full)}</small></span><b>✓</b></button>`;
+ document.querySelector("[data-wallet]").onclick=()=>{account="tilas";saveSet();render();renderConnect();go("swap")};
+};
+
+document.documentElement.dataset.enhStage="// Market owned";
+// Market owned balance, percent slider, realtime slippage, fiat receive
+function ownedFor(chainId,sym){const a=ACCOUNTS.find(x=>x.id===account),x=ASSETS.concat(customAssets).find(t=>t.chain===chainId&&t.sym===sym);return x?ownedQty(a,x):null}
+function marketMath(kind){
+ const isSwap=kind==="swap",amt=parseFloat($(isSwap?"swapAmt":"bridgeAmt").value)||0;
+ const fromSym=isSwap?$("fromTok").value:$("bridgeTok").value,toSym=isSwap?$("toTok").value:$("bridgeTok").value;
+ const chainId=isSwap?marketChain:$("bridgeFrom").value,owned=ownedFor(chainId,fromSym);
+ const price=LIVE.prices[fromSym]||PRICES[fromSym]||0,usd=amt*price;
+ const impact=Math.min(4.9,(usd>0?0.08+Math.sqrt(usd)/900:0)+(isSwap?0:0.1));
+ const slip=parseFloat($(isSwap?"swapSlip":"bridgeSlip").value)||0.5;
+ const gross=isSwap?(PRICES[toSym]?amt*(PRICES[fromSym]||price)/PRICES[toSym]:0):amt*0.999;
+ const min=gross*(1-Math.max(slip,impact)/100);
+ return {amt,fromSym,toSym,owned,usd,impact,slip,gross,min};
+}
+function syncPct(kind){
+ const m=marketMath(kind),pct=m.owned>0?Math.min(100,Math.round(m.amt/m.owned*100)):0;
+ $(kind+"Pct").value=pct;$(kind+"PctLabel").textContent=pct+"%";
+ document.querySelectorAll(`[data-pct-for="${kind}"] button`).forEach(b=>b.classList.toggle("on",+b.dataset.pct===pct));
+}
+function applyPct(kind,pct){
+ const m=marketMath(kind);if(!(m.owned>0))return toast("No owned "+m.fromSym);
+ const v=m.owned*pct/100;$(kind==="swap"?"swapAmt":"bridgeAmt").value=v?String(Number(v.toPrecision(8))):"0";
+ if(kind==="swap")quote();else bridgeQuote();
+}
+["swap","bridge"].forEach(kind=>{
+ const box=document.querySelector(`[data-pct-for="${kind}"]`);
+ box.innerHTML=[0,10,20,30,40,50,60,70,80,90,100].map(p=>`<button type="button" data-pct="${p}">${p===0?"Min":p===100?"Max":p+"%"}</button>`).join("");
+ box.querySelectorAll("button").forEach(b=>b.onclick=()=>applyPct(kind,+b.dataset.pct));
+ $(kind+"Pct").addEventListener("input",e=>applyPct(kind,+e.target.value));
+ $(kind+"Slip").addEventListener("input",()=>kind==="swap"?quote():bridgeQuote());
+});
+quote=function(){syncSelectLogos();const m=marketMath("swap");
+ $("swapOwned").textContent="Owned · "+(m.owned==null?"—":fmtQty(m.owned)+" "+m.fromSym);
+ $("quote").textContent=m.gross?m.gross.toLocaleString("en-US",{maximumFractionDigits:6})+" "+m.toSym+" · "+fiat(m.gross*(LIVE.prices[m.toSym]||PRICES[m.toSym]||0)):"—";
+ $("swapSlipVal").textContent=m.slip.toFixed(2)+"%";
+ $("swapSlipNote").textContent="impact "+m.impact.toFixed(2)+"% · min "+m.min.toLocaleString("en-US",{maximumFractionDigits:6})+" "+m.toSym+" · "+fiat(m.min*(LIVE.prices[m.toSym]||PRICES[m.toSym]||0));
+ syncPct("swap")};
+bridgeQuote=function(){setLogo("bridgeFromLogo",CHAIN_ICONS[$("bridgeFrom").value]);setLogo("bridgeToLogo",CHAIN_ICONS[$("bridgeTo").value]);setLogo("bridgeTokLogo",TOKEN_ICONS[$("bridgeTok").value]);setLogo("bridgeQuoteLogo",TOKEN_ICONS[$("bridgeTok").value]);
+ const m=marketMath("bridge"),same=$("bridgeFrom").value===$("bridgeTo").value;
+ $("bridgeOwned").textContent="Owned · "+(m.owned==null?"—":fmtQty(m.owned)+" "+m.fromSym);
+ $("bridgeQuote").textContent=same?"Pick different chains":m.gross.toLocaleString("en-US",{maximumFractionDigits:6})+" "+m.toSym+" · "+fiat(m.gross*(LIVE.prices[m.toSym]||PRICES[m.toSym]||0));
+ $("bridgeFee").textContent=same?"—":"0.1% · ~1-3 min";
+ $("bridgeSlipVal").textContent=m.slip.toFixed(2)+"%";
+ $("bridgeSlipNote").textContent="impact "+m.impact.toFixed(2)+"% · min "+m.min.toLocaleString("en-US",{maximumFractionDigits:6})+" "+m.toSym+" · "+fiat(m.min*(LIVE.prices[m.toSym]||PRICES[m.toSym]||0));
+ syncPct("bridge")};
+["swapAmt","bridgeAmt"].forEach(id=>$(id).addEventListener("input",()=>id==="swapAmt"?quote():bridgeQuote()));
+
+document.documentElement.dataset.enhStage="// Trending:";
+// Trending: scrollable, every supported chain section
+function trendFallbackFor(c){return TREND_FALLBACK[c.id]||[{sym:c.native,name:c.name,chain:c.id,price:LIVE.prices[c.native]||0,chg:0,icon:c.native}]}
+renderTrending=function(){
+ const list=CHAINS.filter(c=>c.id!=="all"&&c.net===networkMode);
+ $("trendTitleMarket").textContent="🔥 TRENDING · ALL CHAINS";
+ $("trendLiveMarket").textContent=Object.keys(trendCache).length?"LIVE":"SNAPSHOT";
+ $("trendingMarket").innerHTML=list.map(c=>`<div class="trendchain">${esc(c.name.toUpperCase())}</div>`+trendRowsHTML(trendCache[c.id]||trendFallbackFor(c))).join("");
+ document.querySelectorAll("[data-trend]").forEach(el=>{const open=()=>{marketChain=el.dataset.trendChain||marketChain;$("swapChain").value=marketChain;renderTrending();quote();toast("Market · "+marketChain)};el.onclick=open;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}});
+};
+loadTrending=async function(){
+ renderTrending();
+ const ids=CHAINS.filter(c=>c.net===networkMode&&GT_NET[c.id]).map(c=>c.id);
+ await Promise.allSettled(ids.map(async id=>{
+  if(trendCache[id]&&Date.now()-(trendAt[id]||0)<120000)return;
+  const rows=await fetchTrendOne(id);if(rows?.length){trendCache[id]=rows.slice(0,10);trendAt[id]=Date.now()}
+ }));
+ renderTrending();
+};
+const _fetchTrendOneOrig=fetchTrendOne;
+fetchTrendOne=async function(chainId){const rows=await _fetchTrendOneOrig(chainId);return rows};
+
+document.documentElement.dataset.enhStage="// Add Token auto";
+// Add Token auto-detect across chains, manual fallback
+let detectedToken=null,detectTimer=0;
+function decodeAbiString(hex){
+ try{if(!hex||hex==="0x")return "";const h=hex.slice(2);
+  if(h.length>=128){const len=Number(BigInt("0x"+h.slice(64,128)));if(len>0&&len<200)return new TextDecoder().decode(Uint8Array.from(h.slice(128,128+len*2).match(/../g).map(x=>parseInt(x,16)))).replace(/\0/g,"").trim()}
+  return new TextDecoder().decode(Uint8Array.from(h.match(/../g).map(x=>parseInt(x,16)))).replace(/\0/g,"").trim()}catch(e){return ""}
+}
+async function probeEvmToken(c,addr){
+ const calls=[["eth_call",[{to:addr,data:"0x95d89b41"},"latest"]],["eth_call",[{to:addr,data:"0x06fdde03"},"latest"]],["eth_call",[{to:addr,data:"0x313ce567"},"latest"]]];
+ const r=await rpcBatch((c.rpcs||[c.rpc])[0],calls),sym=decodeAbiString(r[0]),name=decodeAbiString(r[1]),dec=r[2]?Number(BigInt(r[2])):NaN;
+ if(!sym||!(dec>=0&&dec<=36))throw new Error("not token");
+ return {chain:c.id,sym:sym.slice(0,16),name:(name||sym).slice(0,48),decimals:dec,addr};
+}
+async function detectToken(){
+ const addr=$("addAddr").value.trim();detectedToken=null;
+ if(!addr){$("addTokenNote").textContent="Paste contract · chain + symbol auto-detected";return}
+ $("addTokenNote").textContent="Detecting chain + symbol…";
+ try{
+  if(/^0x[0-9a-fA-F]{40}$/.test(addr)){
+   const all=CHAINS.filter(c=>c.net===networkMode&&chainFamily(c)==="evm"&&c.rpc);
+   const pri=["ethereum","base","arbitrum","polygon","bsc","avalanche","optimism","linea","scroll","giwa","sepolia","base-sepolia"];
+   const chains=[...pri.map(id=>all.find(c=>c.id===id)).filter(Boolean),...all.filter(c=>!pri.includes(c.id))];
+   let found=null;
+   for(let i=0;i<chains.length&&!found;i+=6){try{found=await Promise.any(chains.slice(i,i+6).map(c=>probeEvmToken(c,addr)))}catch(e){}}
+   if(!found)throw new Error("not found");
+   detectedToken=found;
+  }else if(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr)){
+   const c=CHAINS.find(x=>x.family==="solana"&&x.net===networkMode);
+   const info=await rpcCallAny(c.rpcs||[c.rpc],"getAccountInfo",[addr,{encoding:"jsonParsed"}]);
+   const dec=info?.value?.data?.parsed?.info?.decimals;if(dec==null)throw new Error("mint");
+   detectedToken={chain:c.id,sym:"",name:"",decimals:dec,addr};
+  }else throw new Error("address");
+  $("addChainSel").value=detectedToken.chain;
+  if(detectedToken.sym)$("addSym").value=detectedToken.sym;
+  if(detectedToken.name)$("addName").value=detectedToken.name;
+  $("addTokenNote").textContent="✓ Detected · "+CHAINS.find(c=>c.id===detectedToken.chain).name+(detectedToken.sym?" · "+detectedToken.sym:" · enter symbol manually");
+ }catch(e){$("addTokenNote").textContent="Not detected · choose chain + symbol manually"}
+}
+function fillAddChains(){
+ $("addChainSel").innerHTML=CHAINS.filter(c=>c.id!=="all"&&c.net===networkMode).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+ if(chain!=="all")$("addChainSel").value=chain;
+}
+$("addAddr").addEventListener("input",()=>{clearTimeout(detectTimer);detectTimer=setTimeout(detectToken,350)});
+$("addAddr").addEventListener("paste",()=>setTimeout(detectToken,30));
+$("addTokenSave").onclick=async()=>{
+ const addr=$("addAddr").value.trim(),tchain=$("addChainSel").value||(chain==="all"?(networkMode==="testnet"?"giwa":"ethereum"):chain);
+ const sym=$("addSym").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16);
+ const name=$("addName").value.trim().slice(0,48)||(sym+" · "+(CHAINS.find(c=>c.id===tchain)?.name||"Custom"));
+ if(!addr)return toast("Paste contract / mint");
+ if(!sym)return toast("Enter symbol manually");
+ if(customAssets.some(a=>a.chain===tchain&&(a.contract===addr||a.mint===addr)))return toast("Token already added");
+ let decimals=detectedToken?.addr===addr&&detectedToken?.chain===tchain?detectedToken.decimals:null;
+ try{
+  if(decimals==null){
+   const c=CHAINS.find(x=>x.id===tchain);
+   if(chainFamily(c)==="solana"){const info=await rpcCallAny(c.rpcs||[c.rpc],"getAccountInfo",[addr,{encoding:"jsonParsed"}]);decimals=info?.value?.data?.parsed?.info?.decimals;if(decimals==null)throw new Error("mint")}
+   else if(chainFamily(c)==="evm"){const d=await rpcCallAny(c.rpcs||[c.rpc],"eth_call",[{to:addr,data:"0x313ce567"},"latest"]);decimals=Number(BigInt(d));if(!(decimals>=0&&decimals<=36))throw new Error("decimals")}
+   else decimals=c.decimals??18;
+  }
+ }catch(e){return toast("Token not verified · check chain/address")}
+ customAssets.push({sym,name,chain:tchain,net:networkMode,amt:"— "+sym,usd:0,chg:0,pts:[1,1,1,1,1,1,1],custom:true,addr,contract:chainFamily(CHAINS.find(c=>c.id===tchain))==="evm"?addr:undefined,mint:chainFamily(CHAINS.find(c=>c.id===tchain))==="solana"?addr:undefined,decimals});
+ saveSet();$("addTokenModal").classList.remove("open");$("addSym").value=$("addName").value=$("addAddr").value="";detectedToken=null;chain=tchain;render();refreshWallet(true);toast(sym+" added");
+};
+
+document.documentElement.dataset.enhStage="// Navigation";
+// Navigation + phone back
+const _goOrig=go;
+function nativeBrowserHide(){try{window.TILASNative?.hideBrowser()}catch(e){}}
+function syncNativeBounds(){
+ if(currentView!=="browser"||bUrl==="tilas://start"||!window.TILASNative)return;
+ const r=$("browserFrameWrap").getBoundingClientRect();
+ try{window.TILASNative.showBrowser(String(bTab),r.left,r.top,r.width,r.height,bUrl)}catch(e){}
+}
+go=function(id,push=true){
+ currentView=id;
+ if(push&&viewStack[viewStack.length-1]!==id){viewStack.push(id);try{history.pushState({view:id},"","#"+id)}catch(e){}}
+ if(id!=="browser")nativeBrowserHide();
+ _goOrig(id);
+ if(id==="manageWallets")renderManage();
+ if(id==="connect")renderConnect();
+ if(id==="browser")setTimeout(syncNativeBounds,60);
+ if(id==="swap"){quote();bridgeQuote();loadTrending()}
+};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+window.addEventListener("popstate",e=>{const id=e.state?.view||"home";viewStack.pop();go(id,false)});
+window.__tilasBack=function(){
+ if($("browserMenu")?.classList.contains("open")){$("browserMenu").classList.remove("open");syncNativeBounds();return true}
+ if(currentView==="browser"&&bIx>0){$("browserBack").click();return true}
+ if(currentView!=="home"){history.back();return true}
+ return false;
+};
+try{history.replaceState({view:"home"},"","#home")}catch(e){}
+
+document.documentElement.dataset.enhStage="// Browser full";
+// Browser full + native WebView bridge (iframe only on web)
+$("browserMenuBtn").onclick=e=>{e.stopPropagation();const m=$("browserMenu"),open=!m.classList.contains("open");m.classList.toggle("open",open);$("browserMenuBtn").setAttribute("aria-expanded",open);if(open)nativeBrowserHide();else syncNativeBounds()};
+document.addEventListener("click",e=>{if(!$("browserMenu").contains(e.target)&&e.target.id!=="browserMenuBtn"){$("browserMenu").classList.remove("open");if(currentView==="browser")syncNativeBounds()}});
+const _renderBrowserOrig=renderBrowser;
+renderBrowser=function(){
+ renderTabs();$("browserAddr").value=bUrl==="tilas://start"?"":bUrl;
+ $("browserBack").disabled=false;
+ const marked=bookmarks.some(b=>b.url===bUrl);
+ $("browserStar").textContent=marked?"★ Bookmarked":"☆ Bookmark";
+ const host=hostOf(bUrl);
+ $("browserConnect").textContent=host&&sites.includes(host)?"Connected ✓ · TILAS Wallet":"Connect TILAS Wallet";
+ $("browserFavs").innerHTML=bookmarks.map((b,i)=>`<button type="button" data-fav="${i}">${esc(b.name)}</button>`).join("");
+ document.querySelectorAll("[data-fav]").forEach(el=>el.onclick=()=>{$("browserMenu").classList.remove("open");navigate(bookmarks[+el.dataset.fav].url)});
+ $("browserStart").style.display=bUrl==="tilas://start"?"grid":"none";
+ $("browserFrame").style.visibility=window.TILASNative?"hidden":"visible";
+};
+loadFrame=function(){
+ clearTimeout(bTimer);renderBrowser();
+ if(bUrl==="tilas://start"){nativeBrowserHide();const f=$("browserFrame");f.removeAttribute("src");f.srcdoc=START_HTML;$("browserNote").textContent="TILAS provider ready · never enter a seed phrase.";return}
+ $("browserNote").textContent=window.TILASNative?"Native WebView · TILAS provider injected":"Loading "+hostOf(bUrl)+" · web frame fallback";
+ if(window.TILASNative){const f=$("browserFrame");f.removeAttribute("src");f.srcdoc=START_HTML;syncNativeBounds()}
+ else{const f=$("browserFrame");f.removeAttribute("srcdoc");f.src=bUrl}
+};
+window.__nativeBrowserEvent=function(type,tab,url,title){
+ if(String(tab)!==String(bTab))return;
+ if(type==="url"&&url&&url!==bUrl){bUrl=url;if(bHist[bIx]!==url){bHist=bHist.slice(0,bIx+1);bHist.push(url);bIx=bHist.length-1;syncTab()}renderBrowser()}
+ if(type==="title"&&title)$("browserNote").textContent=title+" · TILAS provider ready";
+ if(type==="connected"&&url){const host=hostOf(url);if(host&&!sites.includes(host)){sites.push(host);saved.sites=sites;saveSet();renderSites();renderBrowser()}}
+};
+$("browserBack").onclick=()=>{if(window.TILASNative&&bUrl!=="tilas://start"){try{window.TILASNative.browserBack(String(bTab));return}catch(e){}}if(bIx>0){bIx--;bUrl=bHist[bIx];syncTab();loadFrame()}else go("home")};
+$("browserForward").onclick=()=>{$("browserMenu").classList.remove("open");if(window.TILASNative){try{window.TILASNative.browserForward(String(bTab));return}catch(e){}}if(bIx<bHist.length-1){bIx++;bUrl=bHist[bIx];syncTab();loadFrame()}};
+$("browserReload").onclick=()=>{$("browserMenu").classList.remove("open");if(window.TILASNative&&bUrl!=="tilas://start"){try{window.TILASNative.browserReload(String(bTab));return}catch(e){}}loadFrame()};
+const _addTabOrig=addTab,_closeTabOrig=closeTab;
+addTab=function(){_addTabOrig();setTimeout(()=>$("browserAddr").focus(),60)};
+closeTab=function(i){try{window.TILASNative?.closeBrowserTab(String(i))}catch(e){}_closeTabOrig(i)};
+$("browserAddTab").onclick=addTab;
+$("browserConnect").onclick=()=>{
+ const host=hostOf(bUrl);if(!host)return toast("Open a dApp first");
+ $("browserMenu").classList.remove("open");
+ if(window.TILASNative){try{window.TILASNative.connectWallet(String(bTab));syncNativeBounds();return}catch(e){}}
+ if(!sites.includes(host))sites.push(host);saved.sites=sites;saveSet();renderSites();renderBrowser();toast("Connected · TILAS Wallet");
+};
+window.addEventListener("resize",()=>setTimeout(syncNativeBounds,80));
+
+document.documentElement.dataset.enhStage="// Realtime non-EVM";
+// Realtime non-EVM balances + activity adapters
+async function fetchJson(url,opt={}){const nj=await nativeJson(url,opt.body||"");if(nj)return nj;const r=await fetch(url,{...opt,signal:AbortSignal.timeout(10000)});if(!r.ok)throw new Error(r.status);return r.json()}
+async function nonEvmBalance(c,addr){
+ const f=chainFamily(c);
+ if(f==="bitcoin"){const base=c.net==="testnet"?"https://mempool.space/testnet/api":"https://mempool.space/api";const j=await fetchJson(base+"/address/"+addr);return ((j.chain_stats.funded_txo_sum-j.chain_stats.spent_txo_sum)+(j.mempool_stats.funded_txo_sum-j.mempool_stats.spent_txo_sum))/1e8}
+ if(f==="substrate"){if(c.id==="flop")return null;const j=await fetchJson("https://"+c.id+".api.subscan.io/api/v2/scan/search",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key:addr})});const b=j.data?.account?.balance;return b==null?null:Number(b)}
+ if(f==="cosmos"){const j=await fetchJson("https://cosmos-rest.publicnode.com/cosmos/bank/v1beta1/balances/"+addr);return Number(j.balances?.find(x=>x.denom==="uatom")?.amount||0)/1e6}
+ if(f==="tron"){const j=await fetchJson("https://api.trongrid.io/v1/accounts/"+addr);return Number(j.data?.[0]?.balance||0)/1e6}
+ if(f==="xrp"){const j=await fetchJson("https://xrplcluster.com",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({method:"account_info",params:[{account:addr,ledger_index:"validated"}]})});return Number(j.result?.account_data?.Balance||0)/1e6}
+ if(f==="near"){const j=await rpcCall("https://rpc.mainnet.near.org","query",{request_type:"view_account",finality:"final",account_id:addr});return Number(BigInt(j.amount))/1e24}
+ if(f==="sui"){const j=await rpcCall("https://fullnode.mainnet.sui.io","suix_getBalance",[addr,"0x2::sui::SUI"]);return Number(j.totalBalance||0)/1e9}
+ if(f==="aptos"){const j=await fetchJson("https://fullnode.mainnet.aptoslabs.com/v1/accounts/"+addr+"/resource/0x1::coin::CoinStore%3C0x1::aptos_coin::AptosCoin%3E");return Number(j.data?.coin?.value||0)/1e8}
+ if(f==="ton"){const j=await fetchJson("https://toncenter.com/api/v2/getAddressBalance?address="+encodeURIComponent(addr));return Number(j.result||0)/1e9}
+ if(f==="cardano"){const j=await fetchJson("https://api.koios.rest/api/v1/address_info",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({_addresses:[addr]})});return Number(j[0]?.balance||0)/1e6}
+ if(f==="tezos"){const j=await fetchJson("https://api.tzkt.io/v1/accounts/"+addr+"/balance");return Number(j||0)/1e6}
+ if(f==="algorand"){const j=await fetchJson("https://mainnet-api.algonode.cloud/v2/accounts/"+addr);return Number(j.amount||0)/1e6}
+ if(f==="stellar"){const j=await fetchJson("https://horizon.stellar.org/accounts/"+addr);return Number(j.balances?.find(x=>x.asset_type==="native")?.balance||0)}
+ if(f==="hedera"){const j=await fetchJson("https://mainnet-public.mirrornode.hedera.com/api/v1/accounts/"+addr);return Number(j.balance?.balance||0)/1e8}
+ if(f==="filecoin"){const j=await rpcCall("https://api.node.glif.io/rpc/v1","Filecoin.WalletBalance",[addr]);return Number(BigInt(j))/1e18}
+ if(f==="dogecoin"||f==="litecoin"){const j=await fetchJson("https://api.blockchair.com/"+f+"/dashboards/address/"+addr);return Number(j.data?.[addr]?.address?.balance||0)/1e8}
+ return null;
+}
+async function fetchNonEvmBalances(){
+ const jobs=[];
+ for(const c of CHAINS.filter(x=>x.id!=="all"&&!["evm","solana"].includes(chainFamily(x)))){
+  for(const a of ACCOUNTS){const addr=accountAddress(a,c);if(!addr)continue;
+   const t=ASSETS.find(x=>x.chain===c.id&&x.native);if(!t)continue;
+   jobs.push((async()=>{try{const q=await nonEvmBalance(c,addr);if(q!=null&&isFinite(q))LIVE.balances[assetKey(a,t)]=q}catch(e){}})());
+  }
+ }
+ await Promise.allSettled(jobs);
+}
+const _fetchBalancesOrig=fetchBalances;
+let balanceRenderTimer=0;
+function scheduleBalanceRender(){clearTimeout(balanceRenderTimer);balanceRenderTimer=setTimeout(()=>{const sc=$("assets").scrollTop;render();$("assets").scrollTop=sc},250)}
+fetchBalances=async function(){
+ const before=JSON.stringify(LIVE.balances);
+ const core=_fetchBalancesOrig().then(()=>scheduleBalanceRender());
+ fetchNonEvmBalances().then(()=>scheduleBalanceRender()).catch(()=>{});
+ await core;
+ return JSON.stringify(LIVE.balances)!==before;
+};
+const _fetchActivityOrig=fetchActivity;
+fetchActivity=async function(){
+ await _fetchActivityOrig();
+ const ac=ACCOUNTS.find(a=>a.id===account),extra=[];
+ try{
+  const btc=CHAINS.find(c=>c.id==="bitcoin"),addr=accountAddress(ac,btc);
+  if(addr&&networkMode==="mainnet"){const txs=await fetchJson("https://mempool.space/api/address/"+addr+"/txs");(txs||[]).slice(0,8).forEach(tx=>extra.push({type:"Transaction",chain:"bitcoin",net:"mainnet",when:tx.status?.block_time?new Date(tx.status.block_time*1000).toLocaleDateString():"pending",sym:"BTC",amt:"BTC",chg:0,pts:[1,1,1,1,1,1,1],ok:!!tx.status?.confirmed,hash:tx.txid}))}
+ }catch(e){}
+ if(extra.length)liveActivity=extra.concat(liveActivity).slice(0,30);
+};
+refreshOnchain=async function(manual=false){
+ const priceP=(async()=>{
+  try{const syms=["ETH","SOL","BTC","BNB","AVAX","POL","DOT","ATOM","TRX","XRP","NEAR","SUI","APT","TON","ADA","DOGE","LTC","LINK"];
+   const q=encodeURIComponent(JSON.stringify(syms.map(x=>x+"USDT")));
+   const rows=await fetchJson("https://data-api.binance.vision/api/v3/ticker/24hr?symbols="+q);
+   (rows||[]).forEach(r=>{const sym=r.symbol.replace(/USDT$/,""),v=parseFloat(r.lastPrice);if(v>0){LIVE.prices[sym]=v;if(PRICES[sym]!=null)PRICES[sym]=v;ASSETS.filter(a=>a.sym===sym).forEach(a=>a.chg=parseFloat(r.priceChangePercent)??a.chg)}});
+  }catch(e){}
+  (async()=>{try{const ids=[...new Set(Object.values(PRICE_IDS).filter(Boolean))];
+   for(let i=0;i<ids.length;i+=12){const j=await fetchJson("https://api.coingecko.com/api/v3/simple/price?ids="+ids.slice(i,i+12).join(",")+"&vs_currencies=usd&include_24hr_change=true");
+    for(const[sym,id]of Object.entries(PRICE_IDS))if(id&&j[id]?.usd){LIVE.prices[sym]=j[id].usd;if(PRICES[sym]!=null)PRICES[sym]=j[id].usd;ASSETS.filter(a=>a.sym===sym).forEach(a=>a.chg=j[id].usd_24h_change??a.chg)}}
+  }catch(e){}})();
+ })();
+ const balP=fetchBalances();fetchActivity().then(()=>renderActivity()).catch(()=>{});
+ await Promise.allSettled([priceP,balP]);
+ liveLoaded=true;LIVE.status="Realtime · "+Object.keys(LIVE.balances).length+" balances · "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ const el=$("liveRead");if(el)el.textContent=LIVE.status;
+ if(manual)toast("✓ Prices updated · live");
+};
+refreshWallet=async function(manual=false){
+ if(refreshing)return;refreshing=true;
+ const aScroll=$("assets").scrollTop,actScroll=$("activity").scrollTop;
+ try{await refreshOnchain(manual);render();quote();bridgeQuote();$("assets").scrollTop=aScroll;$("activity").scrollTop=actScroll}
+ catch(e){if(manual)toast("Refresh failed")}
+ finally{refreshing=false}
+};
+// Sensitive light pull-to-refresh
+let pullStart=null,pullDist=0;
+$("home").addEventListener("touchstart",e=>{if($("assets").scrollTop<=0&&$("activity").scrollTop<=0){pullStart=e.touches[0].clientY;pullDist=0}},{passive:true});
+$("home").addEventListener("touchmove",e=>{if(pullStart==null)return;pullDist=Math.max(0,e.touches[0].clientY-pullStart);const h=$("pullHint");h.textContent=pullDist>24?"↓ Release to refresh":"↓ Pull to refresh";h.classList.toggle("show",pullDist>8);h.style.transform=`translate(-50%,${Math.min(34,pullDist*.45)}px)`},{passive:true});
+$("home").addEventListener("touchend",()=>{const goRefresh=pullDist>24;$("pullHint").classList.remove("show");$("pullHint").style.transform="";pullStart=null;pullDist=0;if(goRefresh)refreshWallet(true)},{passive:true});
+
+document.documentElement.dataset.enhStage="// Rebuild chain";
+
+// Settings > Networks catalog: every mainnet/testnet chain addable/removable
+function renderChainCatalog(){
+ const host=$("chainCatalog");if(!host)return;
+ const q=($("chainCatalogSearch")?.value||"").toLowerCase();
+ const list=CHAINS.filter(c=>c.id!=="all"&&(!q||c.name.toLowerCase().includes(q)||(c.native||"").toLowerCase().includes(q)||chainFamily(c).includes(q)));
+ host.innerHTML=["mainnet","testnet"].map(net=>`<div class="chaingroup">${net.toUpperCase()} · ${list.filter(c=>c.net===net).length}</div>`+list.filter(c=>c.net===net).map(c=>{const on=!enabledChains||enabledChains.has(c.id);return `<div class="walletrow"><span class="cicon">${CHAIN_ICONS[c.id]||CHAIN_ICONS.all}</span><span class="grow"><b>${esc(c.name)}</b><small>${esc(chainFamily(c))} · ${esc(c.native||"")}${c.chainId?" · "+c.chainId:""} · ${c.rpc?"Built-in RPC":"Built-in endpoint"}</small></span><button class="mini" data-catalog-chain="${c.id}">${on?"Added ✓":"Add"}</button></div>`}).join("")).join("");
+ host.querySelectorAll("[data-catalog-chain]").forEach(b=>b.onclick=()=>{
+  if(!enabledChains)enabledChains=new Set(CHAINS.filter(c=>c.id!=="all").map(c=>c.id));
+  const id=b.dataset.catalogChain;
+  if(enabledChains.has(id))enabledChains.delete(id);else enabledChains.add(id);
+  saved.enabledChains=[...enabledChains];saveSet();renderChainCatalog();renderNets();rebuildSelectors();render();refreshLive(false);
+  toast((enabledChains.has(id)?"Added · ":"Removed · ")+CHAINS.find(c=>c.id===id).name);
+ });
+}
+(function initChainCatalog(){
+ const details=[...document.querySelectorAll("#settings details")].find(d=>d.querySelector("summary")?.textContent.trim()==="Networks");
+ const body=details?.querySelector(".setbody");if(!body)return;
+ const wrap=document.createElement("div");
+ wrap.innerHTML=`<label>CHAIN CATALOG · MAINNET + TESTNET · BUILT-IN RPC</label><small>Add a chain and it becomes active in wallet chain options. No manual RPC needed.</small><input id="chainCatalogSearch" placeholder="Search chain / symbol / family"><div id="chainCatalog" style="max-height:360px;overflow-y:auto"></div>`;
+ const customLabel=[...body.querySelectorAll("label")].find(x=>x.textContent.trim()==="Custom network");if(customLabel)body.insertBefore(wrap,customLabel);else body.appendChild(wrap);
+ $("chainCatalogSearch").addEventListener("input",renderChainCatalog);
+ renderChainCatalog();
+})();
+// Rebuild chain/token selectors for all chains
+function rebuildSelectors(){
+ const modeChains=CHAINS.filter(c=>c.id!=="all"&&c.net===networkMode&&(!enabledChains||enabledChains.has(c.id)));
+ const opts=modeChains.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+ ["sendChain","swapChain","bridgeFrom","bridgeTo"].forEach(id=>{const el=$(id),v=el.value;el.innerHTML=opts;el.value=modeChains.find(c=>c.id===v)?v:modeChains[0]?.id});
+ if(!modeChains.find(c=>c.id===marketChain))marketChain=modeChains[0]?.id||"ethereum";
+ $("swapChain").value=marketChain;
+ const toks=[...new Set(ASSETS.concat(customAssets).filter(a=>a.net===networkMode).map(a=>a.sym))];
+ ["sendTok","fromTok","toTok","bridgeTok"].forEach(id=>{const el=$(id),v=el.value;el.innerHTML=toks.map(t=>`<option>${esc(t)}</option>`).join("");el.value=toks.includes(v)?v:toks[0]});
+ fillAddChains();syncSelectLogos();
+}
+const _setNetworkModeOrig=setNetworkMode;
+setNetworkMode=function(mode){_setNetworkModeOrig(mode);rebuildSelectors();renderTrending();refreshWallet(false)};
+rebuildSelectors();renderConnect();loadFrame();window.__tilasDebug={get live(){return LIVE},get chains(){return CHAINS},get assets(){return ASSETS},get accounts(){return ACCOUNTS},owned:()=>accountAssets(ACCOUNTS.find(a=>a.id===account))};
+
+render();quote();bridgeQuote();refreshWallet(false);
 if(saved.autoUpdate!==false)setTimeout(()=>checkUpdate(false),2500);
 </script></body></html>
