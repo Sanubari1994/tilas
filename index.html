@@ -123,14 +123,45 @@ img{image-rendering:auto}
 
 /* simplest wallet first screen */
 main{padding-top:14px}
-.wallet{min-height:calc(100svh - 112px);display:flex;flex-direction:column;justify-content:center;padding:22px}
+.wallet{display:flex;flex-direction:column;justify-content:flex-start;padding:22px}
 .wallet .bal{font-size:42px}
 .actions{margin:18px 0 4px}
 .asset{padding:13px 2px}
 .wallet-note{display:none}
-nav{margin-top:34px}
-@media(max-width:640px){main{padding-top:12px}.wallet{min-height:calc(100svh - 96px);padding:20px}.wallet .bal{font-size:38px}}
+nav{margin-top:18px}
+@media(max-width:640px){main{padding-top:12px}.wallet{padding:20px}.wallet .bal{font-size:38px}}
 .concept{display:grid;grid-template-columns:1fr 1fr;gap:16px}.concept .feat{min-height:180px}.road{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}.road span{border:1.5px solid var(--brown);background:#fffdf7;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px}.road b{color:var(--red)}@media(max-width:640px){.concept{grid-template-columns:1fr}}
+
+/* nav on top, compact sharp */
+main{padding-top:12px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;width:100%;max-width:520px;margin:0 auto 12px;background:#fffdf7;border:2px solid #5b3423;border-radius:22px;padding:4px;box-shadow:3px 3px 0 rgba(91,52,35,.16)}
+nav button{padding:7px 10px;font-size:13px;line-height:1.1;border-radius:999px}
+@media(max-width:640px){main{padding-top:10px}nav{margin-bottom:10px;border-radius:20px}nav button{padding:7px 9px;font-size:12.5px}}
+
+/* separate views, hash routing */
+.logo{cursor:pointer}
+body:not([data-view="home"]) #wallet,body:not([data-view="home"]) .section,body:not([data-view="home"]) .cta,body:not([data-view="home"]) footer{display:none}
+.back{display:inline-block;margin:0 0 14px;font-size:13px;text-decoration:none}
+
+/* portfolio system views */
+.alloc{display:flex;height:10px;border:1.5px solid #5b3423;border-radius:999px;overflow:hidden;margin:16px 0 8px;background:#fff}
+.alloc i{display:block;height:100%}.alloc .a-mkrw{width:99.91%;background:var(--red)}.alloc .a-eth{width:.09%;min-width:3px;background:var(--brown)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);font-weight:700}.legend b{color:var(--brown)}
+.sumrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--brown);font-weight:700;font-size:14px}
+.sumrow:last-child{border-bottom:0}.sumrow span{color:var(--mut);font-weight:400;font-size:12px;text-align:right}
+.listrow{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);text-align:left}
+.listrow:last-child{border-bottom:0}.listrow .ic{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--cream);border:1.5px solid #8a6a4a;color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800}
+.listrow .nm{font-weight:700}.listrow .sm{color:var(--mut);font-size:12px;margin-top:2px;line-height:1.45}
+.listrow .amt{margin-left:auto;text-align:right;font-weight:700;white-space:nowrap;font-size:13px}
+.status{display:inline-block;border:1.5px solid var(--brown);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;color:var(--brown);background:var(--cream2)}
+.status.red{background:var(--red);border-color:var(--red);color:#fff}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.quick a{border:1.5px solid #5b3423;background:#fffdf7;border-radius:16px;padding:13px;text-decoration:none;color:var(--brown);font-weight:800;font-size:14px;box-shadow:2px 2px 0 rgba(91,52,35,.14)}
+.quick a span{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:3px;line-height:1.4}
+.bridgebox{border:2px solid #5b3423;border-radius:20px;padding:16px;background:var(--cream2);text-align:center;font-weight:800}
+.bridgearrow{text-align:center;font-size:24px;color:var(--red);font-weight:900;margin:8px 0}
+body[data-view="explore"] .section{display:block}
+body:not([data-view="home"]):not([data-view="explore"]) .section{display:none}
 </style></head><body><div class="bg-art" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
 <defs><filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs>
 <g filter="url(#crayon)" stroke-linecap="round" stroke-linejoin="round">
@@ -165,25 +196,61 @@ nav{margin-top:34px}
 
 <header><div class="logo"><img src="assets/tilas-logo.png?v=3" alt="TILAS"></div><div style="display:flex;gap:10px;align-items:center"><div class="pill">GIWA Sepolia · 91342</div><button class="connect">Connect</button></div></header>
 <main>
+<nav id="tabs" aria-label="TILAS"></nav>
 <section class="wallet" id="wallet">
-<div class="bal-label">TOTAL BALANCE · GIWA SEPOLIA</div>
+<div class="bal-label">PORTFOLIO · GIWA SEPOLIA</div>
 <div class="bal"><small>₩</small>1,036,908</div>
 <div class="addr-line"><b>sanubari.up</b> · 0x8a0b…9fa27e · testnet</div>
 <div class="actions">
 <button onclick="openTab('send')">↑ Send</button>
 <button onclick="openTab('receive')">↓ Receive</button>
-<button class="primary" onclick="openTab('swap')">⇄ Market</button>
+<button class="primary" onclick="openTab('swap')">Swap</button>
 </div>
 <div class="assets">
-<div class="asset"><div class="ic">Ξ</div><div><div class="nm">ETH</div><div class="sm">GIWA Sepolia · gas</div></div><div class="amt">0.000675<div class="sm">≈ ₩908</div></div></div>
+<div class="asset"><div class="ic" style="font-size:11px;letter-spacing:.5px">ETH</div><div><div class="nm">ETH</div><div class="sm">GIWA Sepolia · gas</div></div><div class="amt">0.000675<div class="sm">≈ ₩908</div></div></div>
 <div class="asset"><div class="ic">₩</div><div><div class="nm">mKRW</div><div class="sm">Mock won · testnet</div></div><div class="amt">1,036,000<div class="sm">≈ ₩1,036,000</div></div></div>
-<div class="asset"><div class="ic">◐</div><div><div class="nm">TILAS LP</div><div class="sm">ETH/mKRW pool shares</div></div><div class="amt">1.183e12<div class="sm">shares</div></div></div>
+<div class="asset"><div class="ic" style="font-size:13px;letter-spacing:.5px">LP</div><div><div class="nm">TILAS LP</div><div class="sm">ETH/mKRW pool shares</div></div><div class="amt">1.183T<div class="sm">shares</div></div></div>
 </div>
+<div class="alloc" aria-label="Allocation"><i class="a-mkrw"></i><i class="a-eth"></i></div>
+<div class="legend"><span><b>● mKRW</b> 99.9%</span><span><b>● ETH</b> 0.1%</span><span>LP separate</span></div>
+<a class="sumrow" href="#positions">Positions <span>LP pool · limit open · escrow released →</span></a>
+<a class="sumrow" href="#history">History <span>verified testnet activity →</span></a>
+<a class="sumrow" href="#explore">Explore <span>features · contracts · FAQ →</span></a>
 <p class="wallet-note">MockKRW is not real money · pool 0.001020 ETH / 1,373 mKRW · tests 25/25</p>
 </section>
-<nav id="tabs"></nav>
-<section class="card" id="swap"><h2>Market <span class="tag">LIVE POOL</span></h2>
-<p>ETH ⇄ mKRW constant-product pool, 0.3% fee to LPs. Reserves verified onchain: 0.001020 ETH · 1,373 mKRW</p>
+<section class="card" id="assets"><h2>Assets</h2><p>Everything in this wallet on GIWA Sepolia. MockKRW is testnet won, not real money.</p>
+<div class="assets">
+<div class="asset"><div class="ic" style="font-size:11px">ETH</div><div><div class="nm">ETH</div><div class="sm">GIWA Sepolia · gas</div></div><div class="amt">0.000675<div class="sm">≈ ₩908</div></div></div>
+<div class="asset"><div class="ic">₩</div><div><div class="nm">mKRW</div><div class="sm">Mock won · testnet</div></div><div class="amt">1,036,000<div class="sm">≈ ₩1,036,000</div></div></div>
+<div class="asset"><div class="ic" style="font-size:13px">LP</div><div><div class="nm">TILAS LP</div><div class="sm">ETH/mKRW pool shares</div></div><div class="amt">1.183T<div class="sm">shares</div></div></div>
+</div>
+<div class="actions"><button onclick="openTab('send')">↑ Send</button><button onclick="openTab('receive')">↓ Receive</button><button class="primary" onclick="openTab('swap')">Swap</button></div></section>
+<section class="card" id="positions"><h2>Positions</h2><p>Open and settled positions from TILAS contracts, verified onchain.</p>
+<div class="listrow"><div class="ic">LP</div><div><div class="nm">TILAS pool liquidity</div><div class="sm">Reserve 0.001020 ETH · 1,373 mKRW · 0.3% fee to LPs</div></div><div class="amt"><span class="status red">OPEN</span><div class="sm">1.183T shares</div></div></div>
+<div class="listrow"><div class="ic">◎</div><div><div class="nm">Limit order #1</div><div class="sm">Sell 14,000 mKRW for ≥ 0.01 ETH · maker can cancel</div></div><div class="amt"><span class="status red">OPEN</span></div></div>
+<div class="listrow"><div class="ic">✓</div><div><div class="nm">Invoice escrow #1</div><div class="sm">₩50,000 to sanubari.up · proof approved</div></div><div class="amt"><span class="status">RELEASED</span></div></div>
+<div class="listrow"><div class="ic">✦</div><div><div class="nm">Streak · badge · referral</div><div class="sm">Badge is a placeholder flag, official Dojang attestation pending · referral 10 points</div></div><div class="amt"><span class="status">LIVE</span></div></div>
+<div class="quick"><a href="#liquidity">Liquidity<span>add or remove pool shares</span></a><a href="#limit">Limit<span>manage the open order</span></a><a href="#escrow">Escrow<span>invoice milestone flow</span></a><a href="#more">More<span>streak, referral, merchant</span></a></div></section>
+<section class="card" id="history"><h2>History</h2><p>Verified testnet activity for sanubari.up. Amounts are MockKRW unless shown as ETH.</p>
+<div class="listrow"><div class="ic">✓</div><div><div class="nm">Escrow released</div><div class="sm">Invoice #1 · sanubari.up</div></div><div class="amt">₩50,000</div></div>
+<div class="listrow"><div class="ic">⇄</div><div><div class="nm">Swaps executed</div><div class="sm">ETH ⇄ mKRW both directions · live pool reserve now 0.001020 ETH / 1,373 mKRW</div></div><div class="amt">DONE</div></div>
+<div class="listrow"><div class="ic">LP</div><div><div class="nm">Liquidity seeded</div><div class="sm">0.001 ETH + 1,400 mKRW into TilasPool</div></div><div class="amt">DONE</div></div>
+<div class="listrow"><div class="ic">◎</div><div><div class="nm">Limit order placed</div><div class="sm">Order #1 · sell 14,000 mKRW ≥ 0.01 ETH</div></div><div class="amt">OPEN</div></div>
+<div class="listrow"><div class="ic">✦</div><div><div class="nm">Referral registered</div><div class="sm">Merchant TILAS Store set · sanubari.up</div></div><div class="amt">10 pts</div></div>
+<button class="btn ghost" onclick="location.href=EXPL+POOL">Check pool on explorer</button></section>
+<section class="card" id="bridge"><h2>Bridge</h2><p>Move test ETH between Ethereum Sepolia and GIWA Sepolia through the official GIWA bridge only.</p>
+<div class="bridgebox">Ethereum Sepolia<div class="sm" style="color:var(--mut);font-weight:400;font-size:12px">Layer 1 testnet</div></div>
+<div class="bridgearrow">⇅</div>
+<div class="bridgebox">GIWA Sepolia · 91342<div class="sm" style="color:var(--mut);font-weight:400;font-size:12px">Layer 2 testnet · gas in ETH</div></div>
+<table><tr><td>Deposit L1 → GIWA</td><td>usually about 1–3 minutes</td></tr>
+<tr><td>Withdraw GIWA → L1</td><td>prove + about 7-day challenge period</td></tr>
+<tr><td>Mainnet</td><td><b>not live — any GIWA mainnet bridge is fake</b></td></tr></table>
+<button class="btn" onclick="window.open('https://sepolia-bridge.giwa.io','_blank')">Open official GIWA bridge ↗</button>
+<button class="btn ghost" onclick="window.open('https://docs.giwa.io','_blank')">Read GIWA docs ↗</button></section>
+<section class="card" id="explore"><h2>Explore TILAS</h2><p>One quiet wallet for won on GIWA — portfolio first, every flow one tap away.</p>
+<div class="quick"><a href="#portfolio">Portfolio<span>balance and allocation</span></a><a href="#assets">Assets<span>ETH, mKRW and LP</span></a><a href="#positions">Positions<span>pool, limit, escrow</span></a><a href="#history">History<span>verified activity</span></a><a href="#swap">Swap<span>ETH ⇄ mKRW live pool</span></a><a href="#bridge">Bridge<span>Ethereum Sepolia ⇄ GIWA</span></a><a href="#invoice">Invoice QR<span>UP ID payment request</span></a><a href="#more">More<span>streak, referral, merchant</span></a></div></section>
+<section class="card" id="swap"><h2>Swap <span class="tag">LIVE POOL</span></h2>
+<p>ETH / mKRW constant-product pool, 0.3% fee to LPs. Reserves verified onchain: 0.001020 ETH · 1,373 mKRW</p>
 <div class="row"><div><label>YOU PAY (ETH)</label><input id="swIn" type="number" step="any" value="0.0001"></div>
 <div><label>YOU RECEIVE (mKRW)</label><input id="swOut" readonly></div></div>
 <div class="out" id="swInfo"></div>
@@ -214,6 +281,7 @@ nav{margin-top:34px}
 <div><label>MIN RECEIVE (ETH)</label><input id="limEth" type="number" step="any" value="0.01"></div></div>
 <div class="out" id="limOut"></div></section>
 <section class="card" id="more"><h2>Streak · Badge · Bridge · Referral · Merchant</h2>
+<div class="quick"><a href="#send">Send<span>mKRW to UP ID or address</span></a><a href="#receive">Receive<span>QR, UP ID and address</span></a><a href="#invoice">Invoice QR<span>create a won invoice</span></a><a href="#escrow">Escrow<span>milestone proof and release</span></a><a href="#liquidity">Liquidity<span>earn 0.3% swap fees</span></a><a href="#limit">Limit<span>sell at your price</span></a></div>
 <table>
 <tr><td>Daily streak</td><td>check-in live · GiwaStreak</td></tr>
 <tr><td>Dojang badge</td><td>placeholder flag onchain — official attestation pending GIWA</td></tr>
@@ -227,11 +295,11 @@ nav{margin-top:34px}
 <section class="section" id="features"><h2>One pool, <em>many won flows.</em></h2>
 <p class="lead">Everything a won payment needs on GIWA — swap, invoice, escrow and earn, in one quiet super app.</p>
 <div class="grid">
-<div class="feat"><div class="ic">⇄</div><h3>DEX Swap</h3><p>ETH ⇄ mKRW constant-product pool. 0.3% fee to LPs, slippage and deadline protection, reserves verified onchain.</p></div>
+<div class="feat"><div class="ic">⇄</div><h3>DEX Swap</h3><p>ETH / mKRW constant-product pool. 0.3% fee to LPs, slippage and deadline protection, reserves verified onchain.</p></div>
 <div class="feat"><div class="ic">QR</div><h3>Invoice QR · UP ID</h3><p>Create a won invoice for any UP ID. The QR encodes the exact onchain payload — amount, recipient, escrow.</p></div>
 <div class="feat"><div class="ic">✓</div><h3>Milestone Escrow</h3><p>Funds lock until milestone proof is approved. Invoice #1, ₩50,000 to sanubari.up, already released onchain.</p></div>
 <div class="feat"><div class="ic">₩</div><h3>Send</h3><p>Send mKRW to a UP ID or address in seconds. GIWA blocks land every second, gas stays tiny.</p></div>
-<div class="feat"><div class="ic">◐</div><h3>Liquidity</h3><p>Provide ETH + mKRW and earn 0.3% of every swap. LP shares, proportional add, remove anytime.</p></div>
+<div class="feat"><div class="ic" style="font-size:13px;letter-spacing:.5px">LP</div><h3>Liquidity</h3><p>Provide ETH + mKRW and earn 0.3% of every swap. LP shares, proportional add, remove anytime.</p></div>
 <div class="feat"><div class="ic">≡</div><h3>Limit Orders</h3><p>Sell mKRW at your price, escrowed onchain until fill or cancel. Order #1 is open right now.</p></div>
 <div class="feat"><div class="ic">✦</div><h3>Streak &amp; Badge</h3><p>Daily check-in streak live on GiwaStreak. Dojang badge flag onchain, official attestation pending GIWA.</p></div>
 <div class="feat"><div class="ic">↗</div><h3>Referral</h3><p>Invite friends, earn points onchain. First referral registered, 10 points verified.</p></div>
@@ -254,7 +322,7 @@ nav{margin-top:34px}
 <details><summary>What is live today?</summary><p>The DEX pool with real reserves and two-way swaps, invoice escrow with a released ₩50,000 milestone, an open limit order, referral points, merchant link and daily streak — all onchain.</p></details>
 <details><summary>Is the badge official?</summary><p>Not yet. The badge is an onchain placeholder flag; official Dojang attestation is pending GIWA. We label it honestly.</p></details>
 </section>
-<section class="section" id="concept"><h2>One wallet, <em>every surface.</em></h2><p class="lead">Like Zerion, TILAS is a web home plus a wallet app — started simple on GIWA, built to grow.</p><div class="concept"><div class="feat"><div class="ic">◎</div><h3>TILAS Web</h3><p>Landing, live pool, contracts and demo. Open in any browser, nothing to install.</p></div><div class="feat"><div class="ic">▣</div><h3>TILAS Wallet</h3><p>Balance, assets, Send, Receive and Market first. Invoice, escrow and limit orders inside.</p></div></div><div class="road"><span><b>Now</b> Web wallet</span><span><b>Next</b> PWA install</span><span><b>Later</b> Mobile app</span><span><b>Then</b> Extension</span></div></section><section class="cta"><h2>Won payments, simply elegant.</h2>
+<section class="section" id="concept"><h2>One wallet, <em>every surface.</em></h2><p class="lead">TILAS is a web home plus a wallet app — portfolio, assets, positions, history, swap, bridge and explore in one simple place on GIWA.</p><div class="concept"><div class="feat"><div class="ic">◎</div><h3>TILAS Web</h3><p>Landing, live pool, contracts and demo. Open in any browser, nothing to install.</p></div><div class="feat"><div class="ic">▣</div><h3>TILAS Wallet</h3><p>Balance, assets, Send, Receive and Market first. Invoice, escrow and limit orders inside.</p></div></div><div class="road"><span><b>Now</b> Web wallet</span><span><b>Next</b> PWA install</span><span><b>Later</b> Mobile app</span><span><b>Then</b> Extension</span></div></section><section class="cta"><h2>Won payments, simply elegant.</h2>
 <p>Try the swap, create an invoice, or check the contracts on the explorer. Built on GIWA Sepolia.</p>
 <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Open the app ↑</button></section>
 <footer>TILAS · GIWA Sepolia testnet · MockKRW is not real money · no mainnet funds<br>
@@ -265,15 +333,24 @@ Pool <a id="fPool" target="_blank"></a> · Hub <a id="fHub" target="_blank"></a>
 const EXPL="https://sepolia-explorer.giwa.io/address/";
 const POOL="0x8778afd9e3c70dc721c70c22dfc0d1705e833f22",HUB="0x0d8a3cb1c861bee1cb60665ef7b8a46738102fb8",ESC="0xc1646247785544bdfe51f1295d5e27478eb23e57";
 let rE=0.001020110694074495,rT=1373.074475;
-const tabs=[["swap","Market"],["send","Send"],["receive","Receive"],["invoice","Invoice QR"],["escrow","Escrow"],["lp","Liquidity"],["limit","Limit"],["more","More"]];
+const tabs=[["home","Portfolio","portfolio"],["assets","Assets","assets"],["positions","Positions","positions"],["history","History","history"],["swap","Swap","swap"],["bridge","Bridge","bridge"],["explore","Explore","explore"],["more","More","more"]];
+const routes={home:"home",wallet:"home",portfolio:"home",assets:"assets",positions:"positions",history:"history",market:"swap",swap:"swap",bridge:"bridge",explore:"explore",send:"send",receive:"receive",invoice:"invoice",escrow:"escrow",liquidity:"lp",lp:"lp",limit:"limit",more:"more"};
 const nav=document.getElementById('tabs');
-function openTab(id){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.id===id));
-document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'));const el=document.getElementById(id);el.classList.add('on');
-el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function routeOf(id){const t=tabs.find(function(x){return x[0]===id});return t?t[2]:"home"}
+function render(){const raw=(location.hash||"").replace(/^#\/?/,"").toLowerCase();const id=routes[raw]||"home";
+document.body.dataset.view=id;
+document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.id===id));
+document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.id===id));
+const t=tabs.find(function(x){return x[0]===id});
+document.title=(t?t[1]+" · ":"")+"TILAS — won, simply. GIWA Sepolia";
+window.scrollTo(0,0)}
+function openTab(id){const r=id==="home"?"portfolio":routeOf(id);if(location.hash==="#"+r)render();else location.hash=r}
 tabs.forEach(function(t){const b=document.createElement('button');b.textContent=t[1];b.dataset.id=t[0];
 b.onclick=function(){openTab(t[0])};nav.appendChild(b)});
-document.querySelector('nav button').classList.add('on');
-document.getElementById('swap').classList.add('on');
+document.querySelectorAll('.card').forEach(function(c){const a=document.createElement('a');a.className='back';a.href='#home';a.textContent='\u2190 Wallet';c.prepend(a)});
+document.querySelector('.logo').title='TILAS wallet home';
+document.querySelector('.logo').onclick=function(){openTab('home')};
+addEventListener('hashchange',render);render();
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:6});
 function swap(){const x=parseFloat($('swIn').value)||0;const out=x*997*rT/(rE*1000+x*997);
 $('swOut').value=fmt(out);$('swInfo').innerHTML='Rate <b>1 ETH ≈ '+fmt(rT/rE)+' mKRW</b> · fee 0.3% · price impact '+(x?fmt(100*(1-(out/x)/(rT/rE))):0)+'%'}
