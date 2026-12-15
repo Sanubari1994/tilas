@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TILAS — won, simply. GIWA Sepolia</title>
+<title>TILAS — won, simply. GIWA Sepolia</title><link rel="icon" type="image/png" href="assets/favicon.png?v=2">
 <style>
 :root{--cream:#f7f1e5;--paper:#fffaf0;--brown:#4a2f23;--brown2:#7a5238;--red:#d92323;--line:#e4d5bd;--mut:#8a7460}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--brown)}
 header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
-.logo{font-size:30px;letter-spacing:6px;font-weight:bold}.logo b{color:var(--red)}
+.logo{display:flex;align-items:center}.logo img{height:38px;width:auto;display:block}
 .pill{border:1px solid var(--brown2);border-radius:999px;padding:6px 14px;font-size:13px;font-family:sans-serif}
 main{max-width:880px;margin:0 auto;padding:26px 18px 60px}
 h1{font-size:44px;font-weight:normal;line-height:1.15;margin:18px 0 8px}h1 em{color:var(--red);font-style:italic}
@@ -27,7 +27,7 @@ table{width:100%;font-family:sans-serif;font-size:14px;border-collapse:collapse}
 a{color:var(--red)}footer{font-family:sans-serif;color:var(--mut);font-size:13px;text-align:center;padding:30px;line-height:1.8}
 .tag{display:inline-block;background:var(--red);color:#fff;font-family:sans-serif;font-size:11px;border-radius:999px;padding:3px 10px;letter-spacing:1px}
 </style></head><body>
-<header><div class="logo">TIL<b>A</b>S</div><div class="pill">GIWA Sepolia · 91342 · testnet</div></header>
+<header><div class="logo"><img src="assets/tilas-logo.png?v=2" alt="TILAS"></div><div class="pill">GIWA Sepolia · 91342 · testnet</div></header>
 <main>
 <h1>Won payments,<br><em>simply elegant.</em></h1>
 <p class="sub">Swap, invoice, escrow, send and earn — one quiet super app for the Korean won on GIWA. Live contracts, real testnet transactions, MockKRW is not real money.</p>
@@ -101,7 +101,7 @@ function send(){$('sendOut').innerHTML='Send <b>₩'+fmt(+$('sendAmt').value||0)
 function lp(){const e=parseFloat($('lpEth').value)||0;$('lpOut').innerHTML='Pair with <b>'+fmt(e*rT/rE)+' mKRW</b> · share of pool '+fmt(100*e/(rE+e))+'% · earn 0.3% swap fees'}
 function limit(){const a=+$('limAmt').value||0,e=parseFloat($('limEth').value)||0;
 $('limOut').innerHTML='Sell <b>₩'+fmt(a)+'</b> at ≥ '+e+' ETH · implied rate '+(e?fmt(a/e):0)+' mKRW/ETH · escrowed onchain until fill/cancel'}
-function merch(){$('merchOut').textContent='https://sanubari1994.github.io/giwa-wonpay/?pay=sanubari.up&amount='+$('merchAmt').value+'&merchant=TILAS-Store'}
+function merch(){$('merchOut').textContent='https://sanubari1994.github.io/tilas/?pay=sanubari.up&amount='+$('merchAmt').value+'&merchant=TILAS-Store'}
 $('swIn').oninput=swap;$('invUp').oninput=invoice;$('invAmt').oninput=invoice;
 $('sendTo').oninput=send;$('sendAmt').oninput=send;$('lpEth').oninput=lp;
 $('limAmt').oninput=limit;$('limEth').oninput=limit;$('merchAmt').oninput=merch;
