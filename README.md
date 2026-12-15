@@ -1,19 +1,16 @@
-# WonPay — KRW stablecoin invoice escrow on GIWA
-UP ID invoice + QR payload + milestone-proof escrow, deployed on GIWA Sepolia (91342). Testnet only, MockKRW is not real money.
-## Flow
-1. Payer faucets MockKRW, approves escrow, `createInvoice(payee, "name.up", amount, deadline)` — funds locked.
-2. QR code encodes `qrPayload(id)` = `giwa-wonpay://invoice/<id>?upid=<upId>&amount=<raw>`; scanning app reads onchain invoice before paying/approving.
-3. Payee `submitProof(id, proofHash, proofURI)` (milestone evidence hash + link).
-4. Payer `approveAndRelease(id)` pays payee. No proof by deadline → payer `refundAfterDeadline(id)`.
-5. Either party `dispute(id)`; arbiter `resolveDispute(id, payPayee)`.
-## Contracts
-- `src/MockKRW.sol` testnet KRW stablecoin mock, 6 decimals, capped faucet
-- `src/WonInvoiceEscrow.sol` escrow, reentrancy-guarded, CEI, status machine
-- `src/GiwaStreak.sol` daily check-in streak (separate)
-Tests: `forge test` 8/8 PASS (happy, refund, early-refund revert, stranger release revert, double release revert, dispute, QR, zero amount).
+# TILAS — won super app on GIWA
+DEX swap ETH/mKRW + UP ID invoice QR + milestone escrow + send + LP + limit orders +
+referral + merchant links + streak + Dojang badge placeholder. GIWA Sepolia (91342) testnet.
+MockKRW is not real money. Website: cream/brown with GIWA red accent, simple elegant.
+## Contracts (live, verified)
+- TilasPool 0x8778afd9e3c70dc721c70c22dfc0d1705e833f22 — constant-product ETH/mKRW, 0.3% fee, LP shares, slippage+deadline, donation-proof reserves, MINIMUM_LIQUIDITY lock
+- TilasHub 0x0d8a3cb1c861bee1cb60665ef7b8a46738102fb8 — limit orders, referral registry, merchant links, badge placeholder (NOT official Dojang)
+- WonInvoiceEscrow 0xc1646247785544bdfe51f1295d5e27478eb23e57 — invoice #1 ₩50,000 released
+- MockKRW 0x36223f0ef446f90ed2c9c1fea4100a7df5bfd440 · GiwaStreak 0x9883a6edf394801873eb88b263790417ba2dd088
+## Verified live
+Pool seeded 0.001 ETH + 1,400 mKRW; swaps both directions executed; reserves 0.001020 ETH / 1,373.07 mKRW.
+Limit order #1 open: sell 14,000 mKRW ≥0.01 ETH. Merchant TILAS Store/sanubari.up set. Referral registered, 10 points.
+Tests: forge test 25/25 PASS (escrow 8, pool 10, hub 7).
 ## Adversarial notes
-- Fee-on-transfer/rebasing tokens would break amount accounting — only use plain ERC20 stablecoins.
-- Arbiter is trusted for disputes only; cannot move non-disputed funds.
-- UP ID string is a label; payee address is authoritative. Verify UP ID→address binding offchain before funding.
-- Proof hash proves evidence existed, not that work is good — payer approval is the quality gate.
-Deploy addresses/txs: DEPLOY.md. Explorer https://sepolia-explorer.giwa.io
+Fee-on-transfer tokens break accounting — plain ERC20 only. UP ID is a label, address authoritative.
+Badge is a self-attested placeholder, not GIWA Dojang attestation. Bridge: official GIWA bridge only.

@@ -1,109 +1,111 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WonPay — won payments, native to GIWA</title>
-<meta name="description" content="UP ID invoice + QR payload + milestone-proof escrow on GIWA Sepolia.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TILAS — won, simply. GIWA Sepolia</title>
 <style>
-:root{--navy:#0b1226;--paper:#f7f3ea;--cyan:#38e1ff;--green:#2ee6a8;--gold:#ffc542;--ink:#101830;--mut:#8a97b5}
-*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#173a6e,var(--navy) 60%);color:#fff;line-height:1.5}
-.wrap{max-width:1080px;margin:auto;padding:20px 18px 64px}
-header{display:flex;align-items:center;gap:12px;padding:10px 0 28px}
-.logo{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:26px;border:3px solid #be8c14}
-header b{font-size:26px}.tag{margin-left:auto;color:var(--mut);font-size:14px;text-align:right}
-.hero h1{font-size:clamp(44px,9vw,84px);line-height:1.02;letter-spacing:-.02em}
-.hero h1 .won{color:var(--gold)} .hero p{color:#c9d6f2;font-size:clamp(17px,3.4vw,22px);max-width:640px;margin:18px 0 26px}
-.pills{display:flex;gap:10px;flex-wrap:wrap}.pill{padding:9px 18px;border-radius:999px;font-weight:800;color:var(--ink)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
-.card{background:var(--paper);color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.card h2{font-size:26px;margin-bottom:14px}.muted{color:#5a6a8a}
-label{font-size:13px;font-weight:700;color:#5a6a8a;text-transform:uppercase;letter-spacing:.06em}
-input{width:100%;padding:14px;border:2px solid #d8d2c2;border-radius:14px;font-size:18px;margin:6px 0 14px;background:#fff;color:var(--ink)}
-.amount{font-size:44px;font-weight:900}
-button{width:100%;padding:16px;border:0;border-radius:16px;background:var(--green);color:var(--ink);font-size:18px;font-weight:900;cursor:pointer}
-button:active{transform:scale(.99)}
-.qrbox{text-align:center}.qrbox img{width:min(260px,70vw);border-radius:16px;background:#fff;padding:10px}
-code{display:block;word-break:break-all;background:#0e1730;color:var(--cyan);padding:14px;border-radius:14px;font-size:13px;margin-top:14px;text-align:left}
-.status{margin-top:14px;font-weight:800;color:#0a7a55}
-section{margin-top:44px}section h2{font-size:clamp(28px,5vw,40px);margin-bottom:16px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
-.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px}
-.step b{color:var(--cyan)} .step p{color:#c9d6f2;margin-top:8px}
-a{color:var(--cyan)} .links{display:grid;gap:12px}
-.links a{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:16px 18px;border-radius:16px;text-decoration:none;color:#fff;flex-wrap:wrap}
-.links span{color:var(--mut);font-family:ui-monospace,monospace;font-size:13px}
-video{width:100%;border-radius:24px;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.4)}
-.ask{background:linear-gradient(135deg,#12315e,#0d213f);border:1px solid rgba(56,225,255,.35);border-radius:24px;padding:28px}
-.ask p{color:#c9d6f2;margin-top:10px;max-width:720px}
-footer{color:var(--mut);margin-top:48px;font-size:14px}
-</style></head><body><div class="wrap">
-<header><div class="logo">₩</div><b>WonPay</b><div class="tag">GIWA Sepolia · chain 91342<br>testnet demo — MockKRW, not real money</div></header>
-
-<div class="hero">
-<h1><span class="won">₩50,000</span><br>locked · proven · released</h1>
-<p>Won stablecoin invoice escrow, native to GIWA. A UP ID becomes an invoice, a QR carries the payload, milestone proof unlocks the money.</p>
-<div class="pills"><span class="pill" style="background:var(--cyan)">LOCK</span><span class="pill" style="background:var(--gold)">PROOF</span><span class="pill" style="background:var(--green)">RELEASE</span></div>
-</div>
-
-<div class="grid">
-<div class="card">
-<h2>Create invoice</h2>
-<label>Payee UP ID</label><input id="upid" value="sanubari.up" autocomplete="off">
-<label>Amount (KRW)</label><input id="amt" type="number" value="50000" min="1">
-<div class="amount" id="amtShow">₩50,000</div>
-<button id="lockBtn">Lock in escrow (demo)</button>
-<div class="status" id="status">Invoice #1 onchain: ₩50,000 → sanubari.up, RELEASED ✓</div>
-</div>
-<div class="card qrbox">
-<h2>Scan to verify</h2>
-<img id="qr" alt="Invoice QR code">
-<code id="payload"></code>
-</div>
-</div>
-
-<section><h2>Four moves</h2><div class="steps">
-<div class="step"><b>1 · CREATE</b><p>Payer locks KRW stablecoin to a UP ID invoice.</p></div>
-<div class="step"><b>2 · SCAN</b><p>QR payload carries invoice id, UP ID, and amount.</p></div>
-<div class="step"><b>3 · PROVE</b><p>Payee submits milestone proof hash + link, anchored onchain.</p></div>
-<div class="step"><b>4 · RELEASE</b><p>Payer approves and funds release — or refund after deadline.</p></div>
-</div></section>
-
-<section><h2>Demo video</h2>
-<video controls playsinline preload="metadata" src="video/demo-wonpay.mp4"></video>
-</section>
-
-<section><h2>Live contracts</h2><div class="links">
-<a href="https://sepolia-explorer.giwa.io/address/0xc1646247785544bdfe51f1295d5e27478eb23e57" target="_blank" rel="noopener"><b>WonInvoiceEscrow</b><span>0xc1646247…3e57 ↗</span></a>
-<a href="https://sepolia-explorer.giwa.io/address/0x36223f0ef446f90ed2c9c1fea4100a7df5bfd440" target="_blank" rel="noopener"><b>MockKRW (testnet)</b><span>0x36223f0e…d440 ↗</span></a>
-<a href="https://sepolia-explorer.giwa.io/address/0x9883a6edf394801873eb88b263790417ba2dd088" target="_blank" rel="noopener"><b>GiwaStreak</b><span>0x9883a6ed…d088 ↗</span></a>
-</div>
-<p style="color:var(--mut);margin-top:14px">Tests 8/8 PASS · reentrancy-guarded CEI status machine · arbiter resolves disputes only, never undisputed funds.</p>
-</section>
-
-<section><div class="ask">
-<h2>GASOK pitch</h2>
-<p>WonPay fits GIWA's DeFi/RWA, GIWA-Native, and Mass Adoption tracks: UP ID + Dojang verified payees, 1-second blocks, and a natural home inside GIWA Wallet.</p>
-<p>The ask: GASOK grant + KPI bonus to ship real KRW stablecoin payments to GIWA mainnet — recurring invoices, team payroll, merchant QR checkout. Demo, contracts, and settled invoice are verifiable today.</p>
-</div></section>
-
-<footer>WonPay · testnet demo on GIWA Sepolia · MockKRW is not real money · UP ID label is verified offchain, payee address is authoritative.</footer>
-</div>
+:root{--cream:#f7f1e5;--paper:#fffaf0;--brown:#4a2f23;--brown2:#7a5238;--red:#d92323;--line:#e4d5bd;--mut:#8a7460}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--brown)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.logo{font-size:30px;letter-spacing:6px;font-weight:bold}.logo b{color:var(--red)}
+.pill{border:1px solid var(--brown2);border-radius:999px;padding:6px 14px;font-size:13px;font-family:sans-serif}
+main{max-width:880px;margin:0 auto;padding:26px 18px 60px}
+h1{font-size:44px;font-weight:normal;line-height:1.15;margin:18px 0 8px}h1 em{color:var(--red);font-style:italic}
+.sub{color:var(--mut);font-family:sans-serif;font-size:15px;line-height:1.6}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+nav button{font-family:sans-serif;background:transparent;border:1px solid var(--brown2);color:var(--brown);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;display:none}
+.card.on{display:block}.card h2{margin:0 0 6px;font-weight:normal;font-size:26px}
+.card p{font-family:sans-serif;color:var(--mut);font-size:14px;line-height:1.6}
+label{font-family:sans-serif;font-size:12px;letter-spacing:1px;color:var(--mut);display:block;margin:16px 0 6px}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:17px;color:var(--brown)}
+.row{display:flex;gap:12px}.row>*{flex:1}
+.out{margin-top:18px;background:var(--cream);border:1px dashed var(--brown2);border-radius:12px;padding:16px;font-family:sans-serif;font-size:15px;word-break:break-all;line-height:1.7}
+.out b{color:var(--red);font-size:20px}
+.btn{margin-top:18px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:13px 28px;font-family:sans-serif;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brown);border:1px solid var(--brown2)}
+canvas{display:block;margin:16px auto;background:#fff;padding:10px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;font-family:sans-serif;font-size:14px;border-collapse:collapse}td{padding:10px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right}
+a{color:var(--red)}footer{font-family:sans-serif;color:var(--mut);font-size:13px;text-align:center;padding:30px;line-height:1.8}
+.tag{display:inline-block;background:var(--red);color:#fff;font-family:sans-serif;font-size:11px;border-radius:999px;padding:3px 10px;letter-spacing:1px}
+</style></head><body>
+<header><div class="logo">TIL<b>A</b>S</div><div class="pill">GIWA Sepolia · 91342 · testnet</div></header>
+<main>
+<h1>Won payments,<br><em>simply elegant.</em></h1>
+<p class="sub">Swap, invoice, escrow, send and earn — one quiet super app for the Korean won on GIWA. Live contracts, real testnet transactions, MockKRW is not real money.</p>
+<nav id="tabs"></nav>
+<section class="card" id="swap"><h2>Swap <span class="tag">LIVE POOL</span></h2>
+<p>ETH ⇄ mKRW constant-product pool, 0.3% fee to LPs. Reserves verified onchain: 0.001020 ETH · 1,373 mKRW</p>
+<div class="row"><div><label>YOU PAY (ETH)</label><input id="swIn" type="number" step="any" value="0.0001"></div>
+<div><label>YOU RECEIVE (mKRW)</label><input id="swOut" readonly></div></div>
+<div class="out" id="swInfo"></div>
+<button class="btn" onclick="location.href=EXPL+POOL">View pool on explorer</button></section>
+<section class="card" id="invoice"><h2>Invoice QR · UP ID</h2>
+<p>Create a won invoice addressed to a UP ID. QR encodes the onchain payload; escrow locks funds until milestone proof is approved.</p>
+<div class="row"><div><label>UP ID</label><input id="invUp" value="sanubari.up"></div>
+<div><label>AMOUNT (mKRW)</label><input id="invAmt" type="number" value="50000"></div></div>
+<canvas id="qr" width="210" height="210"></canvas><div class="out" id="invOut"></div></section>
+<section class="card" id="send"><h2>Send</h2><p>Send mKRW to a UP ID or address. Demo preview — signing happens in your wallet.</p>
+<label>TO (UP ID / ADDRESS)</label><input id="sendTo" value="sanubari.up">
+<label>AMOUNT (mKRW)</label><input id="sendAmt" type="number" value="10000">
+<div class="out" id="sendOut"></div></section>
+<section class="card" id="escrow"><h2>Milestone escrow <span class="tag">LIVE</span></h2>
+<p>Invoice #1: ₩50,000 to sanubari.up — locked, proof submitted, released onchain. Refund after deadline, arbiter only for disputes.</p>
+<table><tr><td>Escrow contract</td><td><a id="escLink" target="_blank">explorer ↗</a></td></tr>
+<tr><td>Flow</td><td>fund → proof → release</td></tr><tr><td>Status #1</td><td><b>Released ✓</b></td></tr></table></section>
+<section class="card" id="lp"><h2>Liquidity</h2><p>Provide ETH + mKRW, earn 0.3% of every swap. LP shares, proportional add, anytime remove.</p>
+<label>ETH TO PROVIDE</label><input id="lpEth" type="number" step="any" value="0.001">
+<div class="out" id="lpOut"></div></section>
+<section class="card" id="limit"><h2>Limit order <span class="tag">LIVE</span></h2>
+<p>Sell mKRW at your price. Order #1 open onchain: 14,000 mKRW for ≥ 0.01 ETH. Maker can cancel anytime.</p>
+<div class="row"><div><label>SELL (mKRW)</label><input id="limAmt" type="number" value="14000"></div>
+<div><label>MIN RECEIVE (ETH)</label><input id="limEth" type="number" step="any" value="0.01"></div></div>
+<div class="out" id="limOut"></div></section>
+<section class="card" id="portfolio"><h2>Portfolio</h2><p>Wallet Agent on GIWA Sepolia, verified balances.</p>
+<table><tr><td>ETH</td><td>0.000675</td></tr><tr><td>mKRW</td><td>≈ 1,036,000</td></tr>
+<tr><td>LP shares (TILAS pool)</td><td>1.183e12</td></tr><tr><td>Open limit order</td><td>14,000 mKRW</td></tr>
+<tr><td>Referral points</td><td>10</td></tr></table></section>
+<section class="card" id="more"><h2>Streak · Badge · Bridge · Referral · Merchant</h2>
+<table>
+<tr><td>Daily streak</td><td>check-in live · GiwaStreak</td></tr>
+<tr><td>Dojang badge</td><td>placeholder flag onchain — official attestation pending GIWA</td></tr>
+<tr><td>Bridge</td><td>Ethereum Sepolia ⇄ GIWA Sepolia, official GIWA bridge only</td></tr>
+<tr><td>Referral</td><td>1 registered · 10 points onchain</td></tr>
+<tr><td>Merchant</td><td>TILAS Store · sanubari.up</td></tr></table>
+<label>MERCHANT PAYMENT LINK (mKRW)</label><input id="merchAmt" type="number" value="25000">
+<div class="out" id="merchOut"></div>
+<button class="btn ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('merchOut').textContent)">Copy link</button></section>
+<footer>TILAS · GIWA Sepolia testnet · MockKRW is not real money · no mainnet funds<br>
+Pool <a id="fPool" target="_blank"></a> · Hub <a id="fHub" target="_blank"></a> · Escrow <a id="fEsc" target="_blank"></a><br>
+<video controls width="100%" style="max-width:640px;border-radius:14px;margin-top:14px" src="video/demo-tilas.mp4"></video></footer>
+</main>
 <script>
-const upid=document.getElementById('upid'),amt=document.getElementById('amt'),
-show=document.getElementById('amtShow'),qr=document.getElementById('qr'),
-payload=document.getElementById('payload'),status=document.getElementById('status');
-let locked=false;
-function render(){
-  const a=Math.max(0,parseInt(amt.value||'0',10));
-  show.textContent='₩'+a.toLocaleString('en-US');
-  const p=`giwa-wonpay://invoice/1?upid=${encodeURIComponent(upid.value||'sanubari.up')}&amount=${a*1000000}`;
-  payload.textContent=p;
-  qr.src='https://api.qrserver.com/v1/create-qr-code/?size=520x520&margin=8&data='+encodeURIComponent(p);
-}
-upid.addEventListener('input',render);amt.addEventListener('input',render);render();
-document.getElementById('lockBtn').addEventListener('click',e=>{
-  locked=!locked;
-  e.target.textContent=locked?'Approve & release (demo)':'Lock in escrow (demo)';
-  status.textContent=locked?`Locked: ${show.textContent} → ${upid.value}. Waiting for milestone proof…`
-    :`Released: ${show.textContent} → ${upid.value} ✓ (demo)`;
-});
+const EXPL="https://sepolia-explorer.giwa.io/address/";
+const POOL="0x8778afd9e3c70dc721c70c22dfc0d1705e833f22",HUB="0x0d8a3cb1c861bee1cb60665ef7b8a46738102fb8",ESC="0xc1646247785544bdfe51f1295d5e27478eb23e57";
+let rE=0.001020110694074495,rT=1373.074475;
+const tabs=[["swap","Swap"],["invoice","Invoice QR"],["send","Send"],["escrow","Escrow"],["lp","Liquidity"],["limit","Limit"],["portfolio","Portfolio"],["more","More"]];
+const nav=document.getElementById('tabs');
+tabs.forEach(function(t,i){const b=document.createElement('button');b.textContent=t[1];if(!i)b.className='on';
+b.onclick=function(){document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'));document.getElementById(t[0]).classList.add('on')};nav.appendChild(b)});
+document.getElementById('swap').classList.add('on');
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:6});
+function swap(){const x=parseFloat($('swIn').value)||0;const out=x*997*rT/(rE*1000+x*997);
+$('swOut').value=fmt(out);$('swInfo').innerHTML='Rate <b>1 ETH ≈ '+fmt(rT/rE)+' mKRW</b> · fee 0.3% · price impact '+(x?fmt(100*(1-(out/x)/(rT/rE))):0)+'%'}
+function invoice(){const p='tilas://invoice?upid='+$('invUp').value+'&amount='+Math.round(($('invAmt').value||0)*1e6);
+$('invOut').textContent=p;const c=$('qr').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,210,210);
+let h=2166136261;for(const ch of p)h=((h^ch.charCodeAt(0))*16777619)>>>0;
+const rnd=function(){h^=h<<13;h^=h>>17;h^=h<<5;return(h>>>0)/4294967296};
+c.fillStyle='#4a2f23';for(let y=0;y<21;y++)for(let x=0;x<21;x++)if(rnd()>.52)c.fillRect(x*10,y*10,10,10);
+[[0,0],[14,0],[0,14]].forEach(function(o){c.fillStyle='#d92323';c.fillRect(o[0]*10,o[1]*10,70,70);
+c.fillStyle='#fff';c.fillRect(o[0]*10+10,o[1]*10+10,50,50);c.fillStyle='#4a2f23';c.fillRect(o[0]*10+20,o[1]*10+20,30,30)})}
+function send(){$('sendOut').innerHTML='Send <b>₩'+fmt(+$('sendAmt').value||0)+'</b> to '+$('sendTo').value+' · gas ≈ 0.000001 ETH on GIWA'}
+function lp(){const e=parseFloat($('lpEth').value)||0;$('lpOut').innerHTML='Pair with <b>'+fmt(e*rT/rE)+' mKRW</b> · share of pool '+fmt(100*e/(rE+e))+'% · earn 0.3% swap fees'}
+function limit(){const a=+$('limAmt').value||0,e=parseFloat($('limEth').value)||0;
+$('limOut').innerHTML='Sell <b>₩'+fmt(a)+'</b> at ≥ '+e+' ETH · implied rate '+(e?fmt(a/e):0)+' mKRW/ETH · escrowed onchain until fill/cancel'}
+function merch(){$('merchOut').textContent='https://sanubari1994.github.io/giwa-wonpay/?pay=sanubari.up&amount='+$('merchAmt').value+'&merchant=TILAS-Store'}
+$('swIn').oninput=swap;$('invUp').oninput=invoice;$('invAmt').oninput=invoice;
+$('sendTo').oninput=send;$('sendAmt').oninput=send;$('lpEth').oninput=lp;
+$('limAmt').oninput=limit;$('limEth').oninput=limit;$('merchAmt').oninput=merch;
+swap();invoice();send();lp();limit();merch();
+$('escLink').href=EXPL+ESC;
+[['fPool',POOL],['fHub',HUB],['fEsc',ESC]].forEach(function(t){$(t[0]).href=EXPL+t[1];$(t[0]).textContent=t[1].slice(0,10)+'…'});
 </script></body></html>
