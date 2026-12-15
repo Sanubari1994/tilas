@@ -8,13 +8,13 @@ body{line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimize
 .balance,.change,.amt,.addr,input,select,#quote{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 :root{--cream:#f7ead7;--paper:#fff8ec;--brown:#5b3423;--red:#c8102e;--line:#e7d2b2}
 body{background:var(--cream);color:var(--brown);min-height:100vh;overflow-x:hidden}
-main{max-width:460px;margin:0 auto;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
-#home.on{display:flex;flex-direction:column;min-height:calc(100dvh - 60px)}
+main{max-width:460px;margin:0 auto;padding:3px 9px calc(6px + env(safe-area-inset-bottom))}
+#home.on{display:flex;flex-direction:column;min-height:calc(100dvh - 48px)}
 #home .assets{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 #home .asset{flex:0 0 auto}
 #home .activity.on{flex:1;display:flex;flex-direction:column}
 #home .act{flex:1}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
 header img{height:26px;width:auto;display:block}.logobtn{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}.connectbtn{display:flex;align-items:center;gap:6px;padding:8px 13px;font-size:13px;background:var(--red);color:#fff}.connectbtn svg{width:16px;height:16px;display:block}.connectbtn.on{background:var(--brown);color:var(--cream)}body.dark .connectbtn.on{background:#f7ead7;color:#2b1a12}.wopt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:20px;margin-top:10px;font-size:15px}.wopt .wicon{width:38px;height:38px;flex:0 0 38px;border:2px solid var(--brown);border-radius:50%;display:grid;place-items:center;font-weight:950;background:var(--cream);color:#5b3423}.wopt small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}.wopt .grow{flex:1}.wopt.on{background:var(--brown);color:var(--cream)}body.dark .wopt.on{background:#f7ead7;color:#2b1a12}.chev{width:12px;height:12px;display:block}
 button{border:2px solid var(--brown);background:var(--paper);color:var(--brown);border-radius:999px;padding:13px 8px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--brown)}
 button:active{background:var(--cream)}.primary:active{background:#a50d26}
@@ -65,6 +65,7 @@ h2{font-size:15px;letter-spacing:2px;margin:24px 2px 8px}
 .coinwrap{position:relative;flex:0 0 33px;width:33px;height:33px}
 .cbadge{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;overflow:hidden;border:1.5px solid var(--paper);background:#fff;display:block;box-shadow:0 1px 0 var(--brown)}
 .cbadge svg,.cbadge img{width:100%;height:100%;display:block;object-fit:cover}
+.tok{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.toklogo{width:20px;height:20px;flex:0 0 20px;border-radius:50%;overflow:hidden;border:1.5px solid var(--brown);background:#fff;display:inline-block}.toklogo img{width:100%;height:100%;display:block;object-fit:cover}.toklogo.sm{width:16px;height:16px;flex-basis:16px}.selectwrap{display:flex;align-items:center;gap:8px}.selectwrap select{flex:1;min-width:0}.selectwrap .toklogo{width:30px;height:30px;flex-basis:30px}.recvTok{margin-bottom:10px;font-size:16px}
 .asset .grow{flex:1;min-width:0}.asset b{font-size:15px}.asset small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}
 .amt{text-align:right}.amt b{display:block}.amt small{opacity:.7;font-weight:700}
 .view{display:none}.view.on{display:block}
@@ -79,7 +80,7 @@ input,select{width:100%;border:2px solid var(--brown);border-radius:16px;backgro
  conic-gradient(from 90deg at 20% 80%,var(--brown) 90deg,transparent 0) 0 100%/46px 46px,
  repeating-conic-gradient(var(--brown) 0 25%,#fff 0 50%) 50%/24px 24px;background-color:#fff}
 .center{text-align:center;word-break:break-all;font-weight:800}
-.swapbox{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.swapbox{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}.swapbox>div{min-width:0}.swapbox select{width:100%}.markethead .back{font-size:20px;line-height:1;padding:7px 14px}
 .flip{width:44px;height:44px;border-radius:50%;padding:0}
 .row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1.5px solid var(--line);font-weight:900}
 .row:last-child{border:0}
@@ -89,7 +90,8 @@ input,select{width:100%;border:2px solid var(--brown);border-radius:16px;backgro
 .toast{position:fixed;z-index:3;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--brown);color:var(--cream);border-radius:999px;padding:10px 16px;font-weight:900;opacity:0;pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;background:#fff;overflow:hidden}summary{padding:14px;font-weight:950;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right}details[open] summary:after{content:"–"}.setbody{border-top:1.5px solid var(--line);padding:2px 14px 14px}.setbody .row{gap:12px}.setbody select{width:128px;padding:9px}.setbody input{padding:11px}.mini{padding:9px 12px;font-size:13px}.listrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1.5px solid var(--line);font-weight:800;word-break:break-all}.note{font-size:12px;font-weight:700;opacity:.7;padding-top:10px}body.dark{--cream:#2b1a12;--paper:#3a2418;--brown:#f7ead7;--line:#6b4630}body.dark input,body.dark select,body.dark details{background:#24150e;color:#f7ead7}body.dark .chainopt.on,body.dark .tabs button.on{background:#f7ead7;color:#2b1a12}
-.browserbar{display:grid;grid-template-columns:38px 38px 38px 1fr 52px;gap:7px;align-items:center}
+.browsertabs{display:flex;gap:7px;align-items:center;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.browsertabs::-webkit-scrollbar{display:none}.btab{flex:0 1 132px;min-width:86px;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px;font-size:12px;box-shadow:0 2px 0 var(--brown)}.btab span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.btab i{font-style:normal;opacity:.65;padding:0 2px}.btab.on{background:var(--brown);color:var(--cream)}.addtab{flex:0 0 40px;width:40px;height:40px;padding:0;font-size:22px;line-height:1;box-shadow:0 2px 0 var(--brown)}
+.browserbar{display:grid;grid-template-columns:36px 36px 36px 1fr 46px 46px;gap:7px;align-items:center}
 .browserbar button{height:46px;padding:0;border-radius:16px;font-size:18px}
 .browserbar button:disabled{opacity:.35;box-shadow:none;cursor:default}
 .browserbar input{height:46px;padding:10px 12px;font-size:14px;min-width:0}
@@ -100,12 +102,12 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 .browsernote{font-size:12px;font-weight:800;opacity:.75;margin-top:10px;line-height:1.5}
 .favrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.favrow::-webkit-scrollbar{display:none}
 .favrow button{flex:0 0 auto;padding:9px 13px;font-size:13px;box-shadow:0 2px 0 var(--brown)}
-.trendhead{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 6px}.trendhead b{font-size:13px;letter-spacing:1.4px}.trendhead span{font-size:10px;font-weight:950;color:#178a4c;border:1.5px solid var(--brown);border-radius:999px;padding:2px 8px;background:var(--paper)}
-.trending{background:var(--paper);border:2px solid var(--brown);border-radius:22px;padding:2px 14px;box-shadow:0 4px 0 var(--brown)}
-.trend{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1.5px solid var(--line);cursor:pointer}.trend:last-child{border:0}
-.trend .rank{font-size:11px;font-weight:950;opacity:.55;width:14px;text-align:center}
-.trend .grow{flex:1;min-width:0}.trend b{font-size:14px}.trend small{display:block;font-size:11px;opacity:.7;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.trend .amt b{font-size:13px}.up{color:#178a4c!important}.down{color:#c8102e!important}
+.trendhead{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 5px}.trendhead b{font-size:12px;letter-spacing:1.2px}.trendhead span{font-size:10px;font-weight:950;color:#178a4c;border:1.5px solid var(--brown);border-radius:999px;padding:2px 8px;background:var(--paper)}
+.trending{background:var(--paper);border:2px solid var(--brown);border-radius:18px;padding:1px 10px;box-shadow:0 4px 0 var(--brown)}
+.trend{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}.trend:last-child{border:0}.trend .coinwrap{flex:0 0 26px;width:26px;height:26px}.trend .coin{width:26px;height:26px;flex:0 0 26px;border-width:1.5px}.trend .cbadge{width:13px;height:13px;right:-2px;bottom:-2px}
+.trend .rank{font-size:10px;font-weight:950;opacity:.55;width:12px;text-align:center}
+.trend .grow{flex:1;min-width:0}.trend b{font-size:12.5px}.trend small{display:block;font-size:10px;opacity:.7;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trend .amt b{font-size:12px}.up{color:#178a4c!important}.down{color:#c8102e!important}
 #swap .panel{padding:12px 14px 14px;border-radius:24px}
 .markethead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .markethead .back{margin:0;padding:7px 12px}
@@ -115,8 +117,8 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 #swap .row{padding:11px 0}
 #swap .wide{margin-top:12px;padding:13px}
 #swap .flip{width:40px;height:40px}
-#trendWrapMarket .trendhead{margin:11px 2px 6px}
-#swap.on{display:flex;flex-direction:column;min-height:calc(100dvh - 60px)}
+#trendWrapMarket .trendhead{margin:9px 2px 5px}.markettabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 2px}.markettabs button{padding:10px 4px;font-size:14px}.markettabs button.on{background:var(--brown);color:var(--cream)}
+#swap.on{display:flex;flex-direction:column;min-height:calc(100dvh - 48px)}
 #trendWrapMarket{flex:1;display:flex;flex-direction:column}
 #trendingMarket{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 @media(min-width:760px){main{max-width:520px;padding-top:24px}.balance{font-size:44px}}
@@ -141,40 +143,54 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
  <div class="tabs"><button class="on" data-tab="tokens">Tokens</button><button data-tab="activity">Activity</button></div>
  <div class="assets" id="assets"></div>
  <div class="activity" id="activity">
-  <div class="act"><div class="coin red">↔</div><div class="grow"><b>Market</b><small>GIWA · today</small></div><div class="amt"><b>+1,036,000 mKRW</b></div></div>
-  <div class="act"><div class="coin">↓</div><div class="grow"><b>Receive</b><small>Solana · yesterday</small></div><div class="amt"><b>+2.80 SOL</b></div></div>
-  <div class="act"><div class="coin dark">↑</div><div class="grow"><b>Send</b><small>Base · yesterday</small></div><div class="amt"><b>-0.05 ETH</b></div></div>
-  <div class="act"><div class="coin red">◎</div><div class="grow"><b>Live GIWA read</b><small id="liveRead">Wallet Agent · tap refresh</small></div><button class="mini" id="liveBtn">Refresh</button></div>
+  <div class="act"><div class="coin red">↔</div><div class="grow"><b>Market</b><small><span class="tok"><span class="toklogo sm"><img src="data:image/png;base64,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" alt="GIWA"></span>GIWA</span> · today</small></div><div class="amt"><b><span class="tok"><span class="toklogo"><img src="data:image/png;base64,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" alt="mKRW"></span>+1,036,000 mKRW</span></b></div></div>
+  <div class="act"><div class="coin">↓</div><div class="grow"><b>Receive</b><small><span class="tok"><span class="toklogo sm"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAB/lBMVEUAAABRtsRyl86GhdSTeNYs1rhlpcumZtxbq8Y5yry3V+F8jM9JxMYZ57LISeiXbdMxKEpBw76wW94QZ1RShqZvd7VOlatTNXCmdea0aOrIVvAh4bUt58RlJHUT+ro62MYqMko4mJpnhrhHur4bXFiDk9kXFiVcLHNYfaU4iI8so5dFjJ5C0smWhOATKS8GcVKcfeIQEBsh8sFhsc8RgGYc98A7RWU9m6BEGVBGI1i9TeAWfWh4bLZAkZ0cNj4dOkIfRUshVVgCKBwDUDgHlWouDTQmHTc/P2Q8VG8mams7oKJaGmRNa49Spbl2XKpiZ59/ccCTLaSBbr+PkeTBQNvAYe/lR/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACyMHv3AAAAgHRSTlP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE0K1IoAAAJoSURBVHja7dZpW9pAEMDxXIQ0UjQoVpCi1krPRLTSVivaw973+f0/SndZQnYnBwk7vtBnfl9g/gw8OxgGIYQQQgghhBBCCLkioruq1fn2hTco8181Jh4LW7EecMiMRqO+4gJlvrkrBEFwQ1GDbgL9fqQ9/6UZY1sIlIbU/E0GBLzGmz9pCKol9Pd155+bKr6FhvJNFCWMjhDme2ZGQ+EaNuMG/flnHmdWThBrONSeH7mut2hCrYYyPy7wqn8RvRfa8y3XLUpINSDPN9bcacGsISuhkb0GhPmRa3HqFtSI+HkMUs8jwny+AcUTBn56mXQltnpHGDdo8OW+sJZ4FBuPxzvQw5lV+gdByPUw+N5WgCdhZl32jPv0ESWg/dtm9hhL4rrwgUyfh0bjAcYCbGFpyoLglZDOxC5KwWlo23JEdkD2vUYpOGjbtpJgWeUbcApObccu3kIq4TILctaQu4XLKJiTANaAUvDLdpzUFsp+ExgFg2VesGgCToHjLJbAGjzMAqVhqbhBepwijIIwtYPJI53/YxQV/Ev4eoDxKH9bFpwfbeAOBG7T+hkddUKuyd/TldK2VRHK/ON6R9hIDLmQUx5HQXocP2DM73TqiembCIErkZyJAcJ8v9WqKzIKco+ldsCx77dSBeUTnmrP77L5TKviFkTDnvb8510/ViYBrAF1fk5DUQLG/OaJWuBXSdCf35yYu4XshvA90nzGL07IXsO29gPwpymBDfO2EOrPfyvPP2H4R1fA51GKQPj8hvHz32x+F/rbUWwohkNnBeUIfb6d5V7iVp539A+CEEIIIYQQQggh5Kr4DzKNiTttmESGAAAAAElFTkSuQmCC" alt="Solana"></span>Solana</span> · yesterday</small></div><div class="amt"><b><span class="tok"><span class="toklogo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAB/lBMVEUAAABRtsRyl86GhdSTeNYs1rhlpcumZtxbq8Y5yry3V+F8jM9JxMYZ57LISeiXbdMxKEpBw76wW94QZ1RShqZvd7VOlatTNXCmdea0aOrIVvAh4bUt58RlJHUT+ro62MYqMko4mJpnhrhHur4bXFiDk9kXFiVcLHNYfaU4iI8so5dFjJ5C0smWhOATKS8GcVKcfeIQEBsh8sFhsc8RgGYc98A7RWU9m6BEGVBGI1i9TeAWfWh4bLZAkZ0cNj4dOkIfRUshVVgCKBwDUDgHlWouDTQmHTc/P2Q8VG8mams7oKJaGmRNa49Spbl2XKpiZ59/ccCTLaSBbr+PkeTBQNvAYe/lR/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACyMHv3AAAAgHRSTlP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE0K1IoAAAJoSURBVHja7dZpW9pAEMDxXIQ0UjQoVpCi1krPRLTSVivaw973+f0/SndZQnYnBwk7vtBnfl9g/gw8OxgGIYQQQgghhBBCCLkioruq1fn2hTco8181Jh4LW7EecMiMRqO+4gJlvrkrBEFwQ1GDbgL9fqQ9/6UZY1sIlIbU/E0GBLzGmz9pCKol9Pd155+bKr6FhvJNFCWMjhDme2ZGQ+EaNuMG/flnHmdWThBrONSeH7mut2hCrYYyPy7wqn8RvRfa8y3XLUpINSDPN9bcacGsISuhkb0GhPmRa3HqFtSI+HkMUs8jwny+AcUTBn56mXQltnpHGDdo8OW+sJZ4FBuPxzvQw5lV+gdByPUw+N5WgCdhZl32jPv0ESWg/dtm9hhL4rrwgUyfh0bjAcYCbGFpyoLglZDOxC5KwWlo23JEdkD2vUYpOGjbtpJgWeUbcApObccu3kIq4TILctaQu4XLKJiTANaAUvDLdpzUFsp+ExgFg2VesGgCToHjLJbAGjzMAqVhqbhBepwijIIwtYPJI53/YxQV/Ev4eoDxKH9bFpwfbeAOBG7T+hkddUKuyd/TldK2VRHK/ON6R9hIDLmQUx5HQXocP2DM73TqiembCIErkZyJAcJ8v9WqKzIKco+ldsCx77dSBeUTnmrP77L5TKviFkTDnvb8510/ViYBrAF1fk5DUQLG/OaJWuBXSdCf35yYu4XshvA90nzGL07IXsO29gPwpymBDfO2EOrPfyvPP2H4R1fA51GKQPj8hvHz32x+F/rbUWwohkNnBeUIfb6d5V7iVp539A+CEEIIIYQQQggh5Kr4DzKNiTttmESGAAAAAElFTkSuQmCC" alt="SOL"></span>+2.80 SOL</span></b></div></div>
+  <div class="act"><div class="coin dark">↑</div><div class="grow"><b>Send</b><small><span class="tok"><span class="toklogo sm"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAB/lBMVEX+/v8AAP8sLP87O/+Xl/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACFf74PAAAAgHRSTlP//////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgfoZQAAABlSURBVHja7dnRDYAwDEPBknT/mRkBqUaKQHcL+P17LQAAAIAnu+tY7xf2r0he0FlAxwGVBZQAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIEfD9g/LodP6/H73sAAADg924juhENXfUkTwAAAABJRU5ErkJggg==" alt="Base"></span>Base</span> · yesterday</small></div><div class="amt"><b><span class="tok"><span class="toklogo"><img src="data:image/png;base64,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" alt="ETH"></span>-0.05 ETH</span></b></div></div>
+  <div class="act"><div class="coin red">◎</div><div class="grow"><b>Live GIWA read</b><small id="liveRead"><span class="tok"><span class="toklogo sm"><img src="data:image/png;base64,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" alt="GIWA"></span>GIWA</span> · tap refresh</small></div><button class="mini" id="liveBtn">Refresh</button></div>
  </div>
 </section>
 
 <section class="view" id="send"><div class="panel"><button class="back" data-go="home">← Home</button><h1>Send</h1>
- <label>CHAIN</label><select id="sendChain"></select>
+ <label>CHAIN</label><div class="selectwrap"><span class="toklogo" id="sendChainLogo"></span><select id="sendChain"></select></div>
+ <label>TOKEN</label><div class="selectwrap"><span class="toklogo" id="sendTokLogo"></span><select id="sendTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div>
  <label>TO</label><input id="sendTo" placeholder="0x… / name.up.id">
  <label>AMOUNT</label><input id="sendAmt" inputmode="decimal" placeholder="0.00">
  <button class="wide primary" id="sendBtn">Send</button></div></section>
 
 <section class="view" id="receive"><div class="panel"><button class="back" data-go="home">← Home</button><h1>Receive</h1>
- <div class="qr"></div><div class="center" id="recvAddr">0x8a0b027d178129476fecc38f0293caf92c9fa27e</div>
+ <div class="center recvTok"><span class="tok"><span class="toklogo" id="recvTokLogo"></span><b id="recvTokSym">ETH</b></span></div><div class="qr"></div><div class="center" id="recvAddr">0x8a0b027d178129476fecc38f0293caf92c9fa27e</div>
  <button class="wide primary" id="copy">Copy</button></div></section>
 
-<section class="view" id="swap"><div class="panel"><div class="markethead"><button class="back" data-go="home">← Home</button><h1>Market</h1></div>
- <label>CHAIN</label><select id="swapChain"></select>
- <div class="swapbox"><div><label>FROM</label><select id="fromTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div>
+<section class="view" id="swap"><div class="panel"><div class="markethead"><button class="back" data-go="home" aria-label="Back">‹</button><h1>Market</h1></div>
+ <div class="markettabs"><button class="on" data-market-tab="swap">Swap</button><button data-market-tab="bridge">Bridge</button></div>
+ <div id="swapPanel">
+ <label>CHAIN</label><div class="selectwrap"><span class="toklogo" id="swapChainLogo"></span><select id="swapChain"></select></div>
+ <div class="swapbox"><div><label>FROM</label><div class="selectwrap"><span class="toklogo" id="fromTokLogo"></span><select id="fromTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div></div></div>
  <button class="flip" id="flip">↔</button>
- <div><label>TO</label><select id="toTok"><option>USDC</option><option>ETH</option><option>SOL</option><option>mKRW</option></select></div></div>
+ <div><label>TO</label><div class="selectwrap"><span class="toklogo" id="toTokLogo"></span><select id="toTok"><option>USDC</option><option>ETH</option><option>SOL</option><option>mKRW</option></select></div></div>
  <label>AMOUNT</label><input id="swapAmt" inputmode="decimal" value="0.01">
- <div class="row"><span>Receive</span><span id="quote">—</span></div>
- <button class="wide primary" data-toast="Demo only">Market</button></div>
+ <div class="row"><span>Receive</span><span class="tok"><span class="toklogo" id="quoteLogo"></span><span id="quote">—</span></span></div>
+ <button class="wide primary" data-toast="Demo only">Swap</button></div>
+ <div id="bridgePanel" style="display:none">
+ <div class="swapbox"><div><label>FROM CHAIN</label><div class="selectwrap"><span class="toklogo" id="bridgeFromLogo"></span><select id="bridgeFrom"></select></div></div>
+ <button class="flip" id="bridgeFlip" aria-label="Flip chains">↔</button>
+ <div><label>TO CHAIN</label><div class="selectwrap"><span class="toklogo" id="bridgeToLogo"></span><select id="bridgeTo"></select></div></div></div>
+ <label>TOKEN</label><div class="selectwrap"><span class="toklogo" id="bridgeTokLogo"></span><select id="bridgeTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div>
+ <label>AMOUNT</label><input id="bridgeAmt" inputmode="decimal" value="0.01">
+ <div class="row"><span>Receive</span><span class="tok"><span class="toklogo" id="bridgeQuoteLogo"></span><span id="bridgeQuote">—</span></span></div>
+ <div class="row"><span>Fee · Time</span><span id="bridgeFee">—</span></div>
+ <button class="wide primary" id="bridgeBtn">Bridge</button></div></div>
  <div id="trendWrapMarket"><div class="trendhead"><b id="trendTitleMarket">🔥 TRENDING</b><span id="trendLiveMarket">LIVE</span></div><div class="trending" id="trendingMarket"></div></div></section>
 
 <section class="view" id="browser"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="browser">Browser</h1>
+ <div class="browsertabs" id="browserTabs" role="tablist" aria-label="Browser tabs"></div>
  <form class="browserbar" id="browserForm">
   <button type="button" id="browserBack" aria-label="Back">‹</button>
   <button type="button" id="browserForward" aria-label="Forward">›</button>
   <button type="button" id="browserReload" aria-label="Reload">↻</button>
   <input id="browserAddr" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Search or enter URL" aria-label="Search or enter URL">
   <button class="primary" type="submit" aria-label="Go">Go</button>
+  <button type="button" id="browserAddTab" aria-label="New page" title="New page">+</button>
  </form>
  <div class="browsertools">
   <button type="button" id="browserHome">⌂ Start</button>
@@ -187,16 +203,15 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
  <div class="browsernote" id="browserNote">Demo browser. Some sites block in-app frames — use Open external if the page stays blank. Never enter a seed phrase.</div>
 </div></section>
 
-<section class="view" id="connect"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="connect">Connect Wallet</h1>
- <div class="note" id="connectStatus" style="padding-top:0">Demo only — no real keys, no signing.</div>
+<section class="view" id="connect"><div class="panel"><button class="back" data-go="swap">← Market</button><h1>My TILAS Wallets</h1>
+ <div class="note" id="connectStatus" style="padding-top:0">Choose your wallet for Market.</div>
  <div id="walletOptions"></div>
- <button class="wide" id="disconnectBtn" style="display:none">Disconnect</button>
 </div></section>
 
 <section class="view" id="settings"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="settings">Settings</h1>
 <details open><summary>General</summary><div class="setbody">
  <div class="row"><span>Language</span><select id="language"><option value="en">English</option><option value="id">Indonesia</option><option value="ko">한국어</option></select></div>
- <div class="row"><span>Currency</span><select id="currency"><option>USD</option><option>KRW</option><option>IDR</option></select></div>
+ <div class="row"><span>Currency</span><span class="tok"><span class="toklogo" id="currencyLogo" style="display:grid;place-items:center;font-weight:950;background:var(--cream)">$</span><select id="currency"><option>USD</option><option>KRW</option><option>IDR</option></select></span></div>
  <div class="row"><span>Hide balance</span><button class="toggle" data-set="hide" aria-label="Hide balance"><i></i></button></div>
  <div class="row"><span>Theme</span><select id="theme"><option value="cream">Cream</option><option value="brown">Brown</option></select></div>
  <div class="row"><span>Analytics</span><button class="toggle" data-set="analytics" aria-label="Analytics"><i></i></button></div>
@@ -209,7 +224,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
  <label>Watch address</label><input id="watchInput" placeholder="0x… / name.up.id"><button class="wide" id="watchAdd">Add watch</button><div id="watchList"></div>
 </div></details>
 <details><summary>Networks</summary><div class="setbody">
- <div class="row"><span>Active</span><select id="activeNetwork"></select></div>
+ <div class="row"><span>Active</span><span class="tok"><span class="toklogo" id="activeNetLogo"></span><select id="activeNetwork"></select></span></div>
  <div class="row"><span>Testnet mode</span><button class="toggle on" data-set="testnet" aria-label="Testnet mode"><i></i></button></div>
  <label>Custom network</label><input id="netName" placeholder="Name"><input id="netRpc" placeholder="RPC URL" style="margin-top:8px"><input id="netChain" placeholder="Chain ID" inputmode="numeric" style="margin-top:8px"><input id="netSymbol" placeholder="Symbol" style="margin-top:8px"><button class="wide" id="netAdd">Add network</button><div id="netList"></div>
 </div></details>
@@ -243,7 +258,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 <details><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>Version</span><b>0.5.8 demo</b></div>
+ <div class="row"><span>Version</span><b>0.6.6 demo</b></div>
 </div></details>
 </div></section>
 </main>
@@ -276,16 +291,17 @@ arbitrum:'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAA
 solana:SOL_SVG,
 giwa:'<img src="data:image/png;base64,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" alt="GIWA">'};
 const ACCOUNTS=[
- {id:"tilas",name:"TILAS Wallet",label:"sanubari.up",addr:"sanubari.up · 0x8a0b…9fa27e",initial:"S",scale:1},
- {id:"wallet1",name:"Wallet 1",label:"0x8432…11ff",addr:"0x8432…11ff",initial:"1",scale:.42},
- {id:"wallet2",name:"Wallet 2",label:"0x3304…060a",addr:"0x3304…060a",initial:"2",scale:.18},
- {id:"solana",name:"Solana Wallet",label:"5GoU…ZE6NS",addr:"5GoU…ZE6NS",initial:"◎",scale:.15}];
+ {id:"tilas",name:"Wallet Agent",label:"sanubari.up",addr:"0x8a0b…9fa27e",full:"0x8a0b027d178129476fecc38f0293caf92c9fa27e",initial:"A",scale:1},
+ {id:"wallet1",name:"Wallet 1",label:"0x8432…11ff",addr:"0x8432…11ff",full:"0x843271f08C24308FC45A6A72CB4f9326249911ff",initial:"1",scale:.42},
+ {id:"wallet2",name:"Wallet 2",label:"0x3304…060a",addr:"0x3304…060a",full:"0x33040F78D517449e6e5a71dF708b21270299060a",initial:"2",scale:.18},
+ {id:"solana",name:"Solana Wallet",label:"5GoU…ZE6NS",addr:"5GoU…ZE6NS",full:"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS",initial:"◎",scale:.15}];
 let chain="all",marketChain="ethereum",hide=false,currency="USD",account="tilas";
 let saved={};try{saved=JSON.parse(localStorage.getItem("tilas")||"{}")}catch(e){}
 hide=!!saved.hide;currency=saved.currency||"USD";account=saved.account||"tilas";if(!ACCOUNTS.find(a=>a.id===account))account="tilas";
 function saveSet(){try{const o={...saved,hide,currency,account};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));saved=o;localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
 const RATES={USD:["$",1],KRW:["₩",1380],IDR:["Rp",16200]};
 const $=id=>document.getElementById(id);const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function setLogo(id,html){const e=$(id);if(e)e.innerHTML=html||""}
 function money(v){const[s,r]=RATES[currency];return hide?"••••••":s+Math.round(v*r).toLocaleString("en-US")}
 function render(){
  const c=CHAINS.find(x=>x.id===chain),ac=ACCOUNTS.find(a=>a.id===account);
@@ -298,11 +314,11 @@ function render(){
   <button class="acctact" data-acct-action="manage"><span>⚙</span><b>Manage wallets</b></button>
   <div class="acctsep"></div>
   <button class="acctact" data-acct-action="settings"><span>⚙</span><b data-i18n="settings">Settings</b></button>`;
- document.querySelectorAll("[data-account]").forEach(b=>b.onclick=()=>{account=b.dataset.account;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");saveSet();render()});
+ document.querySelectorAll("[data-account]").forEach(b=>b.onclick=()=>{account=b.dataset.account;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");saveSet();render();if(window.renderConnect)renderConnect()});
  document.querySelectorAll("[data-acct-action]").forEach(b=>b.onclick=()=>{const act=b.dataset.acctAction;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");go("settings");if(act!=="settings")$("walletsDetails").open=true;if(act==="watch")setTimeout(()=>$("watchInput").focus(),80);toast(act==="add"?"Add account · demo":act==="import"?"Import wallet · demo":act==="watch"?"Watch address":act==="settings"?"Settings":"Manage wallets")});
  $("chainBtn").innerHTML=`<span class="cicon">${CHAIN_ICONS[c.id]||CHAIN_ICONS.all}</span><span>${c.name}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
  $("chainMenu").innerHTML=CHAINS.map(x=>`<button class="chainopt ${x.id===chain?"on":""}" data-chain="${x.id}" aria-pressed="${x.id===chain}"><span class="cicon">${CHAIN_ICONS[x.id]||CHAIN_ICONS.all}</span><span>${x.name}</span></button>`).join("");
- $("recvAddr").textContent=chain==="solana"||account==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":"0x8a0b027d178129476fecc38f0293caf92c9fa27e";$("balance").textContent=money(c.bal*ac.scale);$("change").textContent=c.chg;
+ $("recvAddr").textContent=chain==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":ac.full;{const rs=chain==="solana"?"SOL":chain==="giwa"?"mKRW":"ETH";$("recvTokSym").textContent=rs;setLogo("recvTokLogo",TOKEN_ICONS[rs])}$("balance").textContent=money(c.bal*ac.scale);$("change").textContent=c.chg;
  $("change").style.color=c.chg.startsWith("▼")?"#c8102e":"#178a4c";
  const list=ASSETS.filter(a=>chain==="all"||a.chain===chain);
  $("assets").innerHTML=list.map(a=>`<div class="asset" data-asset="${a.sym}" data-asset-chain="${a.chain}" role="button" tabindex="0" aria-label="Market ${a.sym} on ${a.name}"><div class="coinwrap"><div class="coin logo">${TOKEN_ICONS[a.sym]||""}</div><span class="cbadge" title="${a.name}">${CHAIN_ICONS[a.chain]||""}</span></div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div><div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd*ac.scale)}</small></div></div>`).join("");
@@ -316,24 +332,36 @@ const TREND_FALLBACK={
  ethereum:[
   {sym:"WARTIME",name:"Milady Wartime",chain:"ethereum",price:0.01023,chg:1663.4,img:"https://assets.geckoterminal.com/x5xzag8tgi03vq9yrsudki9a17vb"},
   {sym:"TWO",name:"TwoStrangers",chain:"ethereum",price:0.00485,chg:91639.2,img:"https://assets.geckoterminal.com/1ek159teasosq47utehw23gcrwg2"},
-  {sym:"MEH",name:"Meh",chain:"ethereum",price:0.01290,chg:63.7,img:"https://assets.geckoterminal.com/s2mmqwxlfnrxv5ur84oehevweuer"}],
+  {sym:"MEH",name:"Meh",chain:"ethereum",price:0.01290,chg:63.7,img:"https://assets.geckoterminal.com/s2mmqwxlfnrxv5ur84oehevweuer"},
+  {sym:"PEPE",name:"Pepe",chain:"ethereum",price:0.0000042,chg:5.1,img:"https://coin-images.coingecko.com/coins/images/29850/large/pepe-token.jpeg"},
+  {sym:"LINK",name:"Chainlink",chain:"ethereum",price:13.8,chg:2.4,img:"https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png"},
+  {sym:"UNI",name:"Uniswap",chain:"ethereum",price:6.1,chg:-1.2,img:"https://coin-images.coingecko.com/coins/images/12504/large/uniswap-uni.png"}],
  base:[
   {sym:"BUNKER",name:"MOLT BUNKER",chain:"base",price:0.000002109,chg:655.0,img:"https://coin-images.coingecko.com/coins/images/102171843/large/moltbunker_400x400.jpg?1770049710"},
   {sym:"KTA",name:"Keeta",chain:"base",price:0.03428,chg:-4.0,img:"https://coin-images.coingecko.com/coins/images/54723/large/2025-03-05_22.53.06.jpg?1741234207"},
-  {sym:"LFI",name:"LienFi",chain:"base",price:0.00003165,chg:0.9,img:"https://coin-images.coingecko.com/coins/images/102173082/large/lienfi.jpg?1777710294"}],
+  {sym:"LFI",name:"LienFi",chain:"base",price:0.00003165,chg:0.9,img:"https://coin-images.coingecko.com/coins/images/102173082/large/lienfi.jpg?1777710294"},
+  {sym:"DEGEN",name:"Degen",chain:"base",price:0.0031,chg:8.2,img:"https://coin-images.coingecko.com/coins/images/34515/large/android-chrome-512x512.png"},
+  {sym:"BRETT",name:"Brett",chain:"base",price:0.021,chg:3.6,img:"https://coin-images.coingecko.com/coins/images/35529/large/1000050750.png"},
+  {sym:"AERO",name:"Aerodrome",chain:"base",price:0.62,chg:-2.1,img:"https://coin-images.coingecko.com/coins/images/31745/large/token.png"}],
  arbitrum:[
   {sym:"ARB",name:"Arbitrum",chain:"arbitrum",price:0.09788,chg:-4.0,img:"https://coin-images.coingecko.com/coins/images/16547/large/arb.jpg?1721358242"},
   {sym:"LINK",name:"Chainlink",chain:"arbitrum",price:6.9057,chg:-2.9,img:"https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405"},
-  {sym:"CHIP",name:"USD.AI",chain:"arbitrum",price:0.01692,chg:-11.6,img:"https://coin-images.coingecko.com/coins/images/102171777/large/CHIP_Token_Logo_Large.png?1776777444"}],
+  {sym:"CHIP",name:"USD.AI",chain:"arbitrum",price:0.01692,chg:-11.6,img:"https://coin-images.coingecko.com/coins/images/102171777/large/CHIP_Token_Logo_Large.png?1776777444"},
+  {sym:"GMX",name:"GMX",chain:"arbitrum",price:9.4,chg:1.8,img:"https://coin-images.coingecko.com/coins/images/18323/large/arbitrum_gmx.png"},
+  {sym:"MAGIC",name:"Magic",chain:"arbitrum",price:0.11,chg:-3.3,img:"https://coin-images.coingecko.com/coins/images/18623/large/magic.png"},
+  {sym:"PENDLE",name:"Pendle",chain:"arbitrum",price:2.3,chg:4.5,img:"https://coin-images.coingecko.com/coins/images/15069/large/Pendle_Logo_Normal-03.png"}],
  solana:[
   {sym:"TWO",name:"TwoStrangers",chain:"solana",price:0.004912,chg:86.6,img:"https://coin-images.coingecko.com/coins/images/102180636/large/sje2wjw2pf30losm0bzis3h7mwup.?1796870949"},
   {sym:"SKYNET",name:"Skynet",chain:"solana",price:0.001005,chg:108.0,img:"https://assets.geckoterminal.com/c0b9v4orkkxk9qwoc628cgk4b8cj"},
-  {sym:"AgenC",name:"AgenC",chain:"solana",price:0.002702,chg:22.3,img:"https://coin-images.coingecko.com/coins/images/102172181/large/k7l6bhoes1whvey0xxraa9hyyxg3.?1772069604"}],
+  {sym:"AgenC",name:"AgenC",chain:"solana",price:0.002702,chg:22.3,img:"https://coin-images.coingecko.com/coins/images/102172181/large/k7l6bhoes1whvey0xxraa9hyyxg3.?1772069604"},
+  {sym:"BONK",name:"Bonk",chain:"solana",price:0.0000081,chg:6.7,img:"https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg"},
+  {sym:"WIF",name:"dogwifhat",chain:"solana",price:0.31,chg:-4.9,img:"https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg"},
+  {sym:"JUP",name:"Jupiter",chain:"solana",price:0.18,chg:2.9,img:"https://coin-images.coingecko.com/coins/images/34188/large/jup.png"}],
  giwa:[
   {sym:"mKRW",name:"Mock KRW · testnet",chain:"giwa",price:0.000149,chg:0.9,icon:"mKRW"},
   {sym:"ETH",name:"GIWA Sepolia ETH",chain:"giwa",price:1386.39,chg:-4.4,icon:"ETH"},
   {sym:"USDC",name:"Test USDC",chain:"giwa",price:1,chg:0,icon:"USDC"}]};
-TREND_FALLBACK.all=[TREND_FALLBACK.ethereum[0],TREND_FALLBACK.base[0],TREND_FALLBACK.solana[0]];
+TREND_FALLBACK.all=[TREND_FALLBACK.ethereum[0],TREND_FALLBACK.base[0],TREND_FALLBACK.solana[0],TREND_FALLBACK.ethereum[1],TREND_FALLBACK.base[1],TREND_FALLBACK.solana[1]];
 let trendCache={},trendAt={};
 function fmtPrice(v){if(!(v>0))return"—";if(v>=100)return"$"+v.toLocaleString("en-US",{maximumFractionDigits:2});if(v>=1)return"$"+v.toFixed(3);if(v>=0.01)return"$"+v.toFixed(4);if(v>=0.0001)return"$"+v.toFixed(6);return"$"+v.toFixed(8).replace(/0+$/,"").replace(/\.$/,"")}
 function fmtChg(v){const a=Math.abs(v);const t=a>=1000?Math.round(a).toLocaleString("en-US"):a.toFixed(1);return(v>=0?"▲ +":"▼ -")+t+"%"}
@@ -345,7 +373,7 @@ function renderTrending(){
  $("trendTitleMarket").textContent="🔥 TRENDING · "+mc.name.toUpperCase();
  $("trendLiveMarket").textContent=trendCache[marketChain]?"LIVE":"SNAPSHOT";
  $("trendingMarket").innerHTML=trendRowsHTML(trendCache[marketChain]||TREND_FALLBACK[marketChain]||[]);
- document.querySelectorAll("[data-trend]").forEach(el=>{const open=()=>{marketChain=el.dataset.trendChain||marketChain;$("swapChain").value=marketChain;go("swap");renderTrending();loadTrending(marketChain);toast(el.dataset.trend+" · Market")};el.onclick=open;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}});
+ document.querySelectorAll("[data-trend]").forEach(el=>{const open=()=>{marketChain=el.dataset.trendChain||marketChain;$("swapChain").value=marketChain;go("swap");renderTrending();loadTrending(marketChain);toast("Market")};el.onclick=open;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}});
 }
 async function fetchTrendOne(chainId){
  const net=GT_NET[chainId];if(!net)return null;
@@ -359,7 +387,7 @@ async function fetchTrendOne(chainId){
   const sym=bt.symbol||String(pool.attributes?.name||"").split("/")[0].trim();
   if(!sym||seen.has(sym.toUpperCase()))continue;seen.add(sym.toUpperCase());
   out.push({sym,name:bt.name||sym,chain:chainId,price:parseFloat(pool.attributes?.base_token_price_usd)||0,chg:parseFloat(pool.attributes?.price_change_percentage?.h24)||0,img:bt.image_url||""});
-  if(out.length>=3)break;
+  if(out.length>=6)break;
  }
  return out.length?out:null;
 }
@@ -387,23 +415,27 @@ function go(id){
  window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
-const opts=CHAINS.slice(1).map(c=>`<option>${c.name}</option>`).join("");
+const opts=CHAINS.slice(1).map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
 $("sendChain").innerHTML=opts;$("swapChain").innerHTML=CHAINS.slice(1).map(c=>`<option value="${c.id}">${c.name}</option>`).join("");$("swapChain").value=marketChain;
-$("swapChain").onchange=e=>{marketChain=e.target.value;renderTrending();loadTrending(marketChain)};
+function syncSelectLogos(){setLogo("sendChainLogo",CHAIN_ICONS[$("sendChain").value]||CHAIN_ICONS.all);setLogo("sendTokLogo",TOKEN_ICONS[$("sendTok").value]);setLogo("swapChainLogo",CHAIN_ICONS[marketChain]||CHAIN_ICONS.all);setLogo("fromTokLogo",TOKEN_ICONS[$("fromTok").value]);setLogo("toTokLogo",TOKEN_ICONS[$("toTok").value]);setLogo("quoteLogo",TOKEN_ICONS[$("toTok").value]);setLogo("activeNetLogo",CHAIN_ICONS[$("activeNetwork").value]||CHAIN_ICONS.all)}
+$("sendChain").onchange=e=>{const v=e.target.value;$("sendTok").value=v==="solana"?"SOL":v==="giwa"?"mKRW":"ETH";syncSelectLogos()};
+$("sendTok").onchange=syncSelectLogos;
+$("swapChain").onchange=e=>{marketChain=e.target.value;syncSelectLogos();renderTrending();loadTrending(marketChain)};
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1600)}
 document.querySelectorAll("[data-toast]").forEach(b=>b.onclick=()=>toast(b.dataset.toast));
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("recvAddr").textContent)}catch(e){}toast("Copied")};
 const PRICES={ETH:2950,USDC:1,SOL:150,mKRW:0.00015};
-function quote(){const a=parseFloat($("swapAmt").value)||0;const out=a*PRICES[$("fromTok").value]/PRICES[$("toTok").value];$("quote").textContent=out?out.toLocaleString("en-US",{maximumFractionDigits:6})+" "+$("toTok").value:"—"}
+function quote(){syncSelectLogos();const a=parseFloat($("swapAmt").value)||0;const out=a*PRICES[$("fromTok").value]/PRICES[$("toTok").value];$("quote").textContent=out?out.toLocaleString("en-US",{maximumFractionDigits:6})+" "+$("toTok").value:"—"}
 ["swapAmt","fromTok","toTok"].forEach(id=>$(id).addEventListener("input",quote));
 $("flip").onclick=()=>{const f=$("fromTok").value;$("fromTok").value=$("toTok").value;$("toTok").value=f;quote()};
 document.querySelectorAll(".toggle").forEach(t=>{if(t.dataset.set in saved)t.classList.toggle("on",!!saved[t.dataset.set]);t.onclick=()=>{t.classList.toggle("on");if(t.dataset.set==="hide"){hide=t.classList.contains("on");render()}saveSet();toast("Saved")}});
 $("currency").value=currency;
-$("currency").onchange=e=>{currency=e.target.value;render();saveSet()};
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));$("assets").style.display=b.dataset.tab==="tokens"?"flex":"none";$("activity").classList.toggle("on",b.dataset.tab==="activity");$("trendWrap").style.display=b.dataset.tab==="tokens"?"block":"none"});
+function syncCurrencyLogo(){$("currencyLogo").textContent={USD:"$",KRW:"₩",IDR:"Rp"}[currency]||"$"}syncCurrencyLogo();
+$("currency").onchange=e=>{currency=e.target.value;syncCurrencyLogo();render();saveSet()};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));$("assets").style.display=b.dataset.tab==="tokens"?"flex":"none";$("activity").classList.toggle("on",b.dataset.tab==="activity");{const tw=$("trendWrap");if(tw)tw.style.display=b.dataset.tab==="tokens"?"block":"none"}});
 
-const I18N={en:{send:"Send",receive:"Receive",market:"Market",browser:"Browser",home:"Home",settings:"Settings",connect:"Connect Wallet"},id:{send:"Kirim",receive:"Terima",market:"Market",browser:"Browser",home:"Beranda",settings:"Pengaturan",connect:"Konek Wallet"},ko:{send:"보내기",receive:"받기",market:"마켓",browser:"브라우저",home:"홈",settings:"설정",connect:"지갑 연결"}};
-function applyLang(v){document.querySelectorAll("[data-i18n]").forEach(e=>{if(e.id==="connectLabel"&&saved.connectedWallet)return;e.textContent=I18N[v][e.dataset.i18n]||e.textContent});saved.language=v;saveSet()}
+const I18N={en:{send:"Send",receive:"Receive",market:"Market",browser:"Browser",home:"Home",settings:"Settings",connect:"My Wallet"},id:{send:"Kirim",receive:"Terima",market:"Market",browser:"Browser",home:"Beranda",settings:"Pengaturan",connect:"Wallet Saya"},ko:{send:"보내기",receive:"받기",market:"마켓",browser:"브라우저",home:"홈",settings:"설정",connect:"내 지갑"}};
+function applyLang(v){document.querySelectorAll("[data-i18n]").forEach(e=>{if(e.id==="connectLabel")return;e.textContent=I18N[v][e.dataset.i18n]||e.textContent});saved.language=v;saveSet()}
 $("language").value=saved.language||"en";applyLang($("language").value);$("language").onchange=e=>{applyLang(e.target.value);toast("Saved")};
 function applyTheme(v){const dark=v==="brown"||v==="dark";document.body.classList.toggle("dark",dark);const lg=$("brandLogo");if(lg)lg.src=dark?lg.dataset.lightLogo:lg.dataset.darkLogo}
 $("theme").value=saved.theme||"cream";applyTheme($("theme").value);
@@ -417,8 +449,8 @@ function renderWatch(){$("watchList").innerHTML=watch.map((w,i)=>`<div class="li
 $("watchAdd").onclick=()=>{const v=$("watchInput").value.trim();if(!v)return toast("Enter address");watch.push(v);saved.watch=watch;saveSet();$("watchInput").value="";renderWatch();toast("Saved")};renderWatch();
 let customNets=saved.customNets||[];
 customNets.forEach(n=>{if(!CHAINS.find(c=>c.id===n.id))CHAINS.push({id:n.id,name:n.name,addr:n.symbol+" · chain "+n.chainId,bal:0,chg:"▲ 0% today"})});
-function renderNets(){$("activeNetwork").innerHTML=CHAINS.slice(1).map(c=>`<option value="${c.id}">${c.name}</option>`).join("");$("activeNetwork").value=chain==="all"?"ethereum":chain;$("netList").innerHTML=customNets.map((n,i)=>`<div class="listrow"><span>${esc(n.name)} · ${esc(n.chainId)}</span><button class="mini" data-net-del="${i}">Remove</button></div>`).join("");document.querySelectorAll("[data-net-del]").forEach(b=>b.onclick=()=>{const n=customNets.splice(+b.dataset.netDel,1)[0];const ix=CHAINS.findIndex(c=>c.id===n.id);if(ix>0)CHAINS.splice(ix,1);if(chain===n.id)chain="all";saved.customNets=customNets;saveSet();renderNets();render()})}
-$("activeNetwork").onchange=e=>{chain=e.target.value;render();toast("Saved")};
+function renderNets(){$("activeNetwork").innerHTML=CHAINS.slice(1).map(c=>`<option value="${c.id}">${c.name}</option>`).join("");$("activeNetwork").value=chain==="all"?"ethereum":chain;$("netList").innerHTML=customNets.map((n,i)=>`<div class="listrow"><span>${esc(n.name)} · ${esc(n.chainId)}</span><button class="mini" data-net-del="${i}">Remove</button></div>`).join("");syncSelectLogos();document.querySelectorAll("[data-net-del]").forEach(b=>b.onclick=()=>{const n=customNets.splice(+b.dataset.netDel,1)[0];const ix=CHAINS.findIndex(c=>c.id===n.id);if(ix>0)CHAINS.splice(ix,1);if(chain===n.id)chain="all";saved.customNets=customNets;saveSet();renderNets();render()})}
+$("activeNetwork").onchange=e=>{chain=e.target.value;syncSelectLogos();render();toast("Saved")};
 $("netAdd").onclick=()=>{const name=$("netName").value.trim(),rpc=$("netRpc").value.trim(),chainId=$("netChain").value.trim(),symbol=$("netSymbol").value.trim()||"ETH";if(!name||!rpc||!chainId)return toast("Fill network");const n={id:"custom-"+Date.now(),name,rpc,chainId,symbol};customNets.push(n);CHAINS.push({id:n.id,name,addr:symbol+" · chain "+chainId,bal:0,chg:"▲ 0% today"});saved.customNets=customNets;saveSet();renderNets();render();toast("Saved")};
 renderNets();render();
 $("chainBtn").onclick=e=>{e.stopPropagation();const m=$("chainMenu");m.classList.toggle("open");$("chainBtn").setAttribute("aria-expanded",m.classList.contains("open"));$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false")};
@@ -432,9 +464,19 @@ $("resetSet").onclick=()=>{localStorage.removeItem("tilas");location.reload()};
 $("eraseSet").onclick=()=>{localStorage.removeItem("tilas");toast("Erased");setTimeout(()=>location.reload(),500)};
 
 // ---- In-app browser (lightweight, iframe + fallback) ----
-const START_HTML="<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><style>body{font-family:Inter,system-ui,sans-serif;background:#fff8ec;color:#5b3423;margin:0;padding:26px}h1{font-size:28px;margin:0 0 8px}p{font-weight:700;opacity:.75;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}a{display:block;background:#f7ead7;border:2px solid #5b3423;border-radius:20px;padding:18px;color:#5b3423;text-decoration:none;font-weight:950;box-shadow:0 3px 0 #5b3423}small{display:block;opacity:.65;margin-top:4px;font-weight:800}</style></head><body><h1>TILAS Browser</h1><p>Search above, or open a dApp.</p><div class=grid><a href='https://app.uniswap.org'>Uniswap<small>Swap</small></a><a href='https://opensea.io'>OpenSea<small>NFT</small></a><a href='https://giwa.io'>GIWA<small>Chain</small></a><a href='https://zerion.io'>Zerion<small>Wallet</small></a></div><p style='margin-top:22px'>Never enter a seed phrase.</p></body></html>";
+const START_HTML="<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><style>body{font-family:Inter,system-ui,sans-serif;background:#fff8ec;color:#5b3423;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center}h1{font-size:26px;margin:0}p{font-weight:700;opacity:.6;margin:8px 0 0}</style></head><body><div><h1>TILAS Browser</h1><p>Search or enter URL above</p></div></body></html>";
 const SEARCH={duck:"https://html.duckduckgo.com/html/?q=",bing:"https://www.bing.com/search?q=",google:"https://www.google.com/search?q="};
 let bHist=(saved.browserHistory&&saved.browserHistory.length)?saved.browserHistory:["tilas://start"],bIx=bHist.length-1,bUrl=bHist[bIx],bTimer=null;
+let bTabs=(saved.browserTabs&&saved.browserTabs.length)?saved.browserTabs:[{hist:bHist,ix:bIx}],bTab=Math.min(saved.browserTab||0,bTabs.length-1);
+bHist=bTabs[bTab].hist||["tilas://start"];bIx=Math.min(bTabs[bTab].ix||0,bHist.length-1);bUrl=bHist[bIx];
+function syncTab(){bTabs[bTab]={hist:bHist,ix:bIx};saved.browserTabs=bTabs;saved.browserTab=bTab;saved.browserHistory=bHist;saveSet()}
+function tabTitle(u){return u==="tilas://start"?"New tab":(hostOf(u)||u)}
+function renderTabs(){$("browserTabs").innerHTML=bTabs.map((t,i)=>{const u=(t.hist||[])[t.ix]||"tilas://start";return `<button type="button" class="btab ${i===bTab?"on":""}" data-btab="${i}" role="tab" aria-selected="${i===bTab}"><span>${esc(tabTitle(u))}</span>${bTabs.length>1?`<i data-btab-close="${i}" aria-label="Close tab">×</i>`:""}</button>`}).join("");
+ document.querySelectorAll("[data-btab]").forEach(el=>el.onclick=e=>{const ci=e.target.dataset?.btabClose;if(ci!==undefined){e.stopPropagation();closeTab(+ci);return}switchTab(+el.dataset.btab)});
+ $("browserAddTab").onclick=addTab}
+function switchTab(i){if(i===bTab)return;syncTab();bTab=i;bHist=bTabs[i].hist;bIx=bTabs[i].ix;bUrl=bHist[bIx];syncTab();loadFrame()}
+function addTab(){syncTab();bTabs.push({hist:["tilas://start"],ix:0});bTab=bTabs.length-1;bHist=bTabs[bTab].hist;bIx=0;bUrl="tilas://start";syncTab();loadFrame();setTimeout(()=>$("browserAddr").focus(),60)}
+function closeTab(i){syncTab();bTabs.splice(i,1);if(!bTabs.length)bTabs=[{hist:["tilas://start"],ix:0}];bTab=Math.min(bTab,bTabs.length-1);bHist=bTabs[bTab].hist;bIx=bTabs[bTab].ix;bUrl=bHist[bIx];syncTab();loadFrame()}
 let bookmarks=saved.bookmarks||[{name:"Uniswap",url:"https://app.uniswap.org"},{name:"OpenSea",url:"https://opensea.io"},{name:"GIWA",url:"https://giwa.io"}];
 function normalizeUrl(v){
  v=(v||"").trim();if(!v)return "tilas://start";
@@ -444,7 +486,7 @@ function normalizeUrl(v){
  return (SEARCH[saved.searchEngine]||SEARCH.bing)+encodeURIComponent(v);
 }
 function hostOf(u){try{return new URL(u).hostname}catch(e){return ""}}
-function renderBrowser(){
+function renderBrowser(){renderTabs();
  $("browserAddr").value=bUrl;
  $("browserBack").disabled=bIx<=0;$("browserForward").disabled=bIx>=bHist.length-1;
  const marked=bookmarks.some(b=>b.url===bUrl);
@@ -466,13 +508,13 @@ function navigate(v,push=true){
  const u=normalizeUrl(v);
  if(push){bHist=bHist.slice(0,bIx+1);if(bHist[bIx]!==u)bHist.push(u);bIx=bHist.length-1;
   if(bHist.length>50){bHist=bHist.slice(-50);bIx=bHist.length-1}
-  saved.browserHistory=bHist;saveSet();}
+  syncTab();}
  bUrl=u;loadFrame();
 }
 $("browserFrame").addEventListener("load",()=>{clearTimeout(bTimer);
  if(bUrl!=="tilas://start")$("browserNote").textContent="Loaded "+hostOf(bUrl)+". Blank page? The site blocks in-app frames — use Open external ↗. Never enter a seed phrase.";});
 $("browserForm").addEventListener("submit",e=>{e.preventDefault();navigate($("browserAddr").value);$("browserAddr").blur()});
-$("browserBack").onclick=()=>{if(bIx>0){bIx--;bUrl=bHist[bIx];saved.browserHistory=bHist;saveSet();loadFrame()}};
+$("browserBack").onclick=()=>{if(bIx>0){bIx--;bUrl=bHist[bIx];syncTab();loadFrame()}};
 $("browserForward").onclick=()=>{if(bIx<bHist.length-1){bIx++;bUrl=bHist[bIx];loadFrame()}};
 $("browserReload").onclick=()=>loadFrame();
 $("browserHome").onclick=()=>navigate("tilas://start");
@@ -486,7 +528,7 @@ $("browserConnect").onclick=()=>{const host=hostOf(bUrl);if(!host)return toast("
  saved.sites=sites;saveSet();renderSites();renderBrowser()};
 $("searchEngine").value=saved.searchEngine||"bing";
 $("searchEngine").onchange=e=>{saved.searchEngine=e.target.value;saveSet();toast("Saved")};
-$("clearBrowser").onclick=()=>{bHist=[];bIx=-1;saved.browserHistory=[];saveSet();navigate("tilas://start",false);bHist=["tilas://start"];bIx=0;saved.browserHistory=bHist;saveSet();renderBrowser();toast("History cleared")};
+$("clearBrowser").onclick=()=>{bTabs=[{hist:["tilas://start"],ix:0}];bTab=0;bHist=bTabs[0].hist;bIx=0;bUrl="tilas://start";syncTab();loadFrame();toast("History cleared")};
 loadFrame();
 // Send validation (demo, no signing)
 $("sendBtn").onclick=()=>{const to=$("sendTo").value.trim(),amt=parseFloat($("sendAmt").value);
@@ -503,30 +545,35 @@ $("liveBtn").onclick=async()=>{const el=$("liveRead");el.textContent="Reading GI
    rpc("eth_call",[{to:"0x36223f0ef446f90ed2c9c1fea4100a7df5bfd440",data:"0x70a08231000000000000000000000000"+addr.slice(2)},"latest"]),
    rpc("eth_blockNumber",[])]);
   const ethV=Number(BigInt(eth))/1e18,mV=Number(BigInt(mkrw))/1e6;
-  el.textContent=ethV.toFixed(6)+" ETH · "+Math.round(mV).toLocaleString("en-US")+" mKRW · block "+Number(BigInt(block)).toLocaleString("en-US");
+  el.innerHTML='<span class="tok"><span class="toklogo sm">'+TOKEN_ICONS.ETH+'</span>'+ethV.toFixed(6)+' ETH</span> · <span class="tok"><span class="toklogo sm">'+TOKEN_ICONS.mKRW+'</span>'+Math.round(mV).toLocaleString("en-US")+' mKRW</span> · block '+Number(BigInt(block)).toLocaleString("en-US");
   toast("Live read updated");
  }catch(e){el.textContent="RPC unavailable · demo data shown";toast("RPC unavailable")}};
 
 
-// Connect Wallet (demo options, no real keys/signing)
-const WALLETS=[
- {id:"tilas",name:"TILAS Wallet",sub:"sanubari.up · 0x8a0b…9fa27e",icon:"T",label:"sanubari.up"},
- {id:"metamask",name:"MetaMask",sub:"Browser extension · demo",icon:"M",label:"0x8a0b…9fa27e"},
- {id:"walletconnect",name:"WalletConnect",sub:"Scan QR · demo",icon:"W",label:"0x8a0b…9fa27e"},
- {id:"coinbase",name:"Coinbase Wallet",sub:"Smart wallet · demo",icon:"C",label:"0x8a0b…9fa27e"},
- {id:"ledger",name:"Ledger",sub:"Hardware · demo",icon:"L",label:"0x8a0b…9fa27e"},
- {id:"watch",name:"Watch address",sub:"Read-only · no signing",icon:"◎",label:"Watch only"}];
+// Bridge tab (functional demo, no signing)
+$("bridgeFrom").innerHTML=CHAINS.slice(1).map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+$("bridgeTo").innerHTML=CHAINS.slice(1).map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+$("bridgeFrom").value="ethereum";$("bridgeTo").value="base";
+function bridgeQuote(){setLogo("bridgeFromLogo",CHAIN_ICONS[$("bridgeFrom").value]);setLogo("bridgeToLogo",CHAIN_ICONS[$("bridgeTo").value]);setLogo("bridgeTokLogo",TOKEN_ICONS[$("bridgeTok").value]);setLogo("bridgeQuoteLogo",TOKEN_ICONS[$("bridgeTok").value]);
+ const a=parseFloat($("bridgeAmt").value)||0,same=$("bridgeFrom").value===$("bridgeTo").value;
+ $("bridgeQuote").textContent=same?"Pick different chains":(a*0.999).toLocaleString("en-US",{maximumFractionDigits:6})+" "+$("bridgeTok").value;
+ $("bridgeFee").textContent=same?"—":"0.1% · ~1-3 min"}
+["bridgeFrom","bridgeTo","bridgeTok","bridgeAmt"].forEach(id=>$(id).addEventListener("input",bridgeQuote));
+$("bridgeFlip").onclick=()=>{const f=$("bridgeFrom").value;$("bridgeFrom").value=$("bridgeTo").value;$("bridgeTo").value=f;bridgeQuote()};
+$("bridgeBtn").onclick=()=>{if($("bridgeFrom").value===$("bridgeTo").value)return toast("Pick different chains");if(!(parseFloat($("bridgeAmt").value)>0))return toast("Enter amount");toast("Demo only · no funds bridged")};
+document.querySelectorAll("[data-market-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-market-tab]").forEach(x=>x.classList.toggle("on",x===b));const br=b.dataset.marketTab==="bridge";$("bridgePanel").style.display=br?"block":"none";$("swapPanel").style.display=br?"none":"block";if(br)bridgeQuote()});
+bridgeQuote();
+
+// Market wallet selector: owned TILAS wallets only, selection persists (saved.account)
 function renderConnect(){
- const cur=saved.connectedWallet||"",w=WALLETS.find(x=>x.id===cur);
- $("connectBtn").classList.toggle("on",!!w);
- $("connectLabel").textContent=w?w.label:(I18N[saved.language||"en"].connect||"Connect Wallet");
- $("connectBtn").setAttribute("aria-label",w?"Connected "+w.name:"Connect Wallet");
- $("connectStatus").textContent=w?"Connected · "+w.name+" · demo, no real keys.":"Demo only — no real keys, no signing.";
- $("disconnectBtn").style.display=w?"block":"none";
- $("walletOptions").innerHTML=WALLETS.map(x=>`<button class="wopt ${x.id===cur?"on":""}" data-wallet="${x.id}" aria-pressed="${x.id===cur}"><span class="wicon">${x.icon}</span><span class="grow"><b>${x.name}</b><small>${x.sub}</small></span>${x.id===cur?"<b>✓</b>":"<b>›</b>"}</button>`).join("");
- document.querySelectorAll("[data-wallet]").forEach(b=>b.onclick=()=>{saved.connectedWallet=b.dataset.wallet;saveSet();renderConnect();toast("Connected · "+WALLETS.find(x=>x.id===b.dataset.wallet).name+" · demo");go("home")});
+ const w=ACCOUNTS.find(a=>a.id===account)||ACCOUNTS[0];
+ $("connectBtn").classList.add("on");
+ $("connectLabel").textContent=w.addr;
+ $("connectBtn").setAttribute("aria-label","Market wallet "+w.name+" "+w.addr);
+ $("connectStatus").textContent="Selected · "+w.name+" · "+w.addr;
+ $("walletOptions").innerHTML=ACCOUNTS.map(x=>`<button class="wopt ${x.id===account?"on":""}" data-wallet="${x.id}" aria-pressed="${x.id===account}"><span class="wicon">${x.initial}</span><span class="grow"><b>${x.name}</b><small>${x.id==="tilas"?"sanubari.up · ":""}${x.full}</small></span>${x.id===account?"<b>✓</b>":"<b>›</b>"}</button>`).join("");
+ document.querySelectorAll("[data-wallet]").forEach(b=>b.onclick=()=>{account=b.dataset.wallet;delete saved.connectedWallet;saveSet();render();renderConnect();toast("Wallet · "+ACCOUNTS.find(a=>a.id===account).name);go("swap")});
 }
-$("disconnectBtn").onclick=()=>{delete saved.connectedWallet;saveSet();renderConnect();toast("Disconnected")};
 renderConnect();
 
 render();quote();
