@@ -1,6 +1,6 @@
 {
-  "version": "0.9.0",
-  "versionCode": 51,
+  "version": "0.9.2",
+  "versionCode": 53,
   "apkUrl": "https://sanubari1994.github.io/tilas/tilas.apk",
-  "notes": "Asset detection all wallets/chains: Wallet 1/2 + Solana fetched, USDT/DAI/WETH registry, QMS/LitVM/X1 testnet, SPL Token-2022; pull refresh firmer."
+  "notes": "Refresh fixed (pull + tap balance), Market half DEX half Trending scroll, MetaMask mode provider."
 }
