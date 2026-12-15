@@ -11,19 +11,19 @@ body{line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimize
 .balance,.change,.amt,.addr,input,select,#quote{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 :root{--cream:#f7ead7;--paper:#fff8ec;--brown:#5b3423;--red:#c8102e;--line:#e7d2b2}
 html,body{height:100dvh;overflow:hidden}body{background:var(--cream);color:var(--brown);position:relative}
-body::before{content:"";position:fixed;inset:-18% -12%;z-index:0;pointer-events:none;background-image:url("assets/tilas-logo.png");background-repeat:repeat;background-size:104px auto;background-position:0 0;opacity:.05;transform:rotate(-7deg) scale(1.08);animation:tilasLogoWave 18s ease-in-out infinite alternate;will-change:transform,background-position}
-body.dark::before{background-image:url("assets/tilas-logo-light.png");opacity:.055}
+body::before{content:"";position:fixed;inset:-18% -12%;z-index:0;pointer-events:none;background-image:url("assets/tilas-logo.png");background-repeat:repeat;background-size:118px auto;background-position:0 0;opacity:.11;transform:rotate(-7deg) scale(1.08);animation:tilasLogoWave 18s ease-in-out infinite alternate;will-change:transform,background-position}
+body.dark::before{background-image:url("assets/tilas-logo-light.png");opacity:.12}
 @keyframes tilasLogoWave{0%{transform:rotate(-7deg) translate3d(-14px,-8px,0) scale(1.08);background-position:0 0}50%{transform:rotate(-6deg) translate3d(10px,12px,0) scale(1.1);background-position:52px 26px}100%{transform:rotate(-8deg) translate3d(18px,-12px,0) scale(1.08);background-position:104px 0}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
 main{position:relative;z-index:1}
-main{max-width:460px;height:100dvh;margin:0 auto;padding:3px 9px calc(6px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+main{max-width:460px;height:100dvh;margin:0 auto;padding:11px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 #home.on{display:flex;flex-direction:column;flex:1;min-height:0}
 #home .assets{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
 #home .asset{flex:0 0 auto}
 #home .activity.on{flex:1;min-height:0;display:flex;flex-direction:column}
 #home .act{flex:1}
-header{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:3px}
-header img{height:38px;width:auto;display:block}header{flex:0 0 auto}#settingsBtn{width:64px;height:34px;padding:4px 8px;border-radius:999px;justify-content:center;justify-self:end;background:var(--paper);color:var(--brown)}#settingsBtn svg{width:19px;height:19px}.netwrap{position:relative;min-width:0}.netbtn{width:100%;height:38px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 10px;font-size:12px;white-space:nowrap}.netbtn .dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#178a4c;border:1.5px solid var(--brown)}.netbtn.test .dot{background:#e8a13a}.netmenu{position:absolute;left:0;top:calc(100% + 8px);z-index:7;width:170px;background:var(--paper);border:1.5px solid var(--brown);border-radius:22px;box-shadow:0 2px 0 var(--brown);padding:8px;display:none}.netmenu.open{display:block}.netopt{width:100%;display:flex;align-items:center;gap:9px;border:0;box-shadow:none;background:transparent;text-align:left;padding:9px 10px;font-size:14px;border-radius:16px}.netopt.on{background:var(--brown);color:var(--cream)}.netopt .dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#178a4c;border:1.5px solid var(--brown)}.netopt .dot.test{background:#e8a13a}.netopt small{display:block;font-size:11px;opacity:.7;font-weight:700}.logobtn{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}.connectbtn{display:flex;align-items:center;gap:6px;padding:8px 13px;font-size:13px;background:var(--red);color:#fff}.connectbtn svg{width:16px;height:16px;display:block}#connectBtn{width:100%;height:38px;justify-content:center;background:var(--red);color:#fff}#connectBtn.on{background:var(--red);color:#fff}body.dark #connectBtn.on{background:var(--red);color:#fff}.wopt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:20px;margin-top:10px;font-size:15px}.wopt .wicon{width:38px;height:38px;flex:0 0 38px;border:1.5px solid var(--brown);border-radius:50%;display:grid;place-items:center;font-weight:950;background:var(--cream);color:#5b3423}.wopt small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}.wopt .grow{flex:1}.wopt.on{background:var(--brown);color:var(--cream)}body.dark .wopt.on{background:#f7ead7;color:#2b1a12}.chev{width:12px;height:12px;display:block}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-bottom:4px}header .logobtn{justify-self:start}
+header img{height:38px;width:auto;display:block}header{flex:0 0 auto}#settingsBtn{width:64px;height:34px;padding:4px 8px;border-radius:999px;justify-content:center;justify-self:end;background:var(--paper);color:var(--brown)}#settingsBtn svg{width:19px;height:19px}.netwrap{position:relative;width:124px;justify-self:center}.netbtn{width:100%;height:38px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 10px;font-size:12px;white-space:nowrap}.netbtn .dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#178a4c;border:1.5px solid var(--brown)}.netbtn.test .dot{background:#e8a13a}.netmenu{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 8px);z-index:7;width:170px;background:var(--paper);border:1.5px solid var(--brown);border-radius:22px;box-shadow:0 2px 0 var(--brown);padding:8px;display:none}.netmenu.open{display:block}.netopt{width:100%;display:flex;align-items:center;gap:9px;border:0;box-shadow:none;background:transparent;text-align:left;padding:9px 10px;font-size:14px;border-radius:16px}.netopt.on{background:var(--brown);color:var(--cream)}.netopt .dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#178a4c;border:1.5px solid var(--brown)}.netopt .dot.test{background:#e8a13a}.netopt small{display:block;font-size:11px;opacity:.7;font-weight:700}.logobtn{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}.connectbtn{display:flex;align-items:center;gap:6px;padding:8px 13px;font-size:13px;background:var(--red);color:#fff}.connectbtn svg{width:16px;height:16px;display:block}#connectBtn{width:min(170px,100%);height:38px;justify-content:center;justify-self:end;background:var(--red);color:#fff}#connectBtn.on{background:var(--red);color:#fff}body.dark #connectBtn.on{background:var(--red);color:#fff}.wopt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:20px;margin-top:10px;font-size:15px}.wopt .wicon{width:38px;height:38px;flex:0 0 38px;border:1.5px solid var(--brown);border-radius:50%;display:grid;place-items:center;font-weight:950;background:var(--cream);color:#5b3423}.wopt small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}.wopt .grow{flex:1}.wopt.on{background:var(--brown);color:var(--cream)}body.dark .wopt.on{background:#f7ead7;color:#2b1a12}.chev{width:12px;height:12px;display:block}
 button{border:1.5px solid var(--brown);background:var(--paper);color:var(--brown);border-radius:999px;padding:13px 8px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 2px 0 var(--brown)}
 button:active{background:var(--cream)}.primary:active{background:#a50d26}
 .primary{background:var(--red);color:#fff}
@@ -43,7 +43,7 @@ button:active{background:var(--cream)}.primary:active{background:#a50d26}
 .acctsep{border-top:1.5px solid var(--line);margin:7px 4px}
 .acctact{width:100%;display:flex;align-items:center;gap:10px;border:0;box-shadow:none;background:transparent;text-align:left;padding:10px;font-size:14px;border-radius:16px}
 .acctact span{width:32px;text-align:center;font-size:17px}
-.chainbtn{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;font-size:12px;white-space:nowrap}
+.chainbtn{display:flex;align-items:center;gap:5px;padding:4px 8px 4px 5px;font-size:12px;white-space:nowrap}
 .chainbtn .cicon,.chainopt .cicon{width:26px;height:26px;border-radius:50%;overflow:hidden;border:1.5px solid var(--brown);display:block;flex:0 0 26px;background:#fff}
 .cicon svg,.cicon img{width:100%;height:100%;display:block;object-fit:cover}
 .chainmenu{position:absolute;right:0;top:calc(100% + 10px);z-index:5;width:210px;background:var(--paper);border:1.5px solid var(--brown);border-radius:22px;box-shadow:0 2px 0 var(--brown);padding:8px;display:none}
@@ -54,8 +54,8 @@ button:active{background:var(--cream)}.primary:active{background:#a50d26}
 .addr{font-size:12px;font-weight:800;opacity:.75}
 .balance{font-size:38px;line-height:1.02;font-weight:800;letter-spacing:-1px;margin:2px 0 1px;text-align:center}
 .change{font-size:12px;font-weight:900;color:#178a4c;text-align:center}
-.eyebtn{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;width:38px;height:30px;padding:0;border-radius:999px;display:grid;place-items:center;background:var(--paper);color:var(--brown);box-shadow:0 2px 0 var(--brown)}
-.eyebtn svg{width:21px;height:21px;display:block}.eyebtn:active{transform:translateX(-50%) translateY(1px)}
+.eyebtn{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;width:28px;height:24px;padding:0;border:0;border-radius:0;display:grid;place-items:center;background:transparent;color:var(--brown);box-shadow:none}
+.eyebtn svg{width:17px;height:17px;display:block}.eyebtn:active{transform:translateX(-50%) translateY(1px)}
 body.hidebal .act .amt{filter:blur(5px);user-select:none}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 .actions button{border-radius:18px;padding:11px 4px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}.actions span{display:inline;font-size:15px;line-height:1;margin:0}
@@ -279,7 +279,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 <details><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>Version</span><b>0.7.4 demo</b></div>
+ <div class="row"><span>Version</span><b>0.7.5 demo</b></div>
 </div></details>
 </div></section>
 </main>
@@ -294,12 +294,12 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 <div class="toast" id="toast"></div>
 <script>
 const CHAINS=[
- {id:"all",name:"All chains",addr:"sanubari.up · 0x8a0b…9fa27e",bal:2846.20,chg:"▲ 2.4% today"},
- {id:"ethereum",name:"Ethereum",addr:"0x8a0b…9fa27e",bal:1240.50,chg:"▲ 1.8% today"},
- {id:"base",name:"Base",addr:"0x8a0b…9fa27e",bal:642.10,chg:"▲ 3.1% today"},
- {id:"arbitrum",name:"Arbitrum",addr:"0x8a0b…9fa27e",bal:388.40,chg:"▼ 0.6% today"},
- {id:"solana",name:"Solana",addr:"5GoU…ZE6NS",bal:421.00,chg:"▲ 4.2% today"},
- {id:"giwa",name:"GIWA",addr:"sanubari.up",bal:154.20,chg:"▲ 0.9% today"}];
+ {id:"all",net:"both",name:"All chains",addr:"sanubari.up · 0x8a0b…9fa27e",bal:2846.20,chg:"▲ 2.4% today"},
+ {id:"ethereum",net:"mainnet",name:"Ethereum",addr:"0x8a0b…9fa27e",bal:1240.50,chg:"▲ 1.8% today"},
+ {id:"base",net:"mainnet",name:"Base",addr:"0x8a0b…9fa27e",bal:642.10,chg:"▲ 3.1% today"},
+ {id:"arbitrum",net:"mainnet",name:"Arbitrum",addr:"0x8a0b…9fa27e",bal:388.40,chg:"▼ 0.6% today"},
+ {id:"solana",net:"mainnet",name:"Solana",addr:"5GoU…ZE6NS",bal:421.00,chg:"▲ 4.2% today"},
+ {id:"giwa",net:"testnet",name:"GIWA",addr:"sanubari.up",bal:154.20,chg:"▲ 0.9% today"}];
 const ASSETS=[
  {sym:"ETH",name:"Ethereum",chain:"ethereum",net:"mainnet",amt:"0.30 ETH",usd:885.00,chg:1.8,pts:[2810,2845,2820,2880,2905,2890,2950]},
  {sym:"USDC",name:"Ethereum",chain:"ethereum",net:"mainnet",amt:"355.50 USDC",usd:355.50,chg:0.1,pts:[0.999,1.000,1.001,1.000,1.000,1.001,1.000]},
@@ -337,6 +337,8 @@ let customAssets=Array.isArray(saved.customAssets)?saved.customAssets:[];
 hide=!!saved.hide;currency=saved.currency||"USD";account=saved.account||"tilas";networkMode=saved.networkMode==="testnet"?"testnet":"mainnet";if(!ACCOUNTS.find(a=>a.id===account))account="tilas";
 function saveSet(){try{const o={...saved,hide,currency,account,networkMode,customAssets};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));o.hide=hide;saved=o;localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
 const RATES={USD:["$",1],KRW:["₩",1380],IDR:["Rp",16200]};
+function visibleChains(){return CHAINS.filter(c=>c.id==="all"||!c.net||c.net==="both"||c.net===networkMode)}
+function setNetworkMode(mode){networkMode=mode==="testnet"?"testnet":"mainnet";chain="all";marketChain=networkMode==="testnet"?"giwa":(marketChain==="giwa"?"ethereum":marketChain);["netMenu","chainMenu","acctMenu"].forEach(id=>{const m=$(id);if(m)m.classList.remove("open")});["netBtn","chainBtn","acctBtn"].forEach(id=>{const b=$(id);if(b)b.setAttribute("aria-expanded","false")});const tg=document.querySelector('[data-set="testnet"]');if(tg)tg.classList.toggle("on",networkMode==="testnet");saveSet();render()}
 const $=id=>document.getElementById(id);const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setLogo(id,html){const e=$(id);if(e)e.innerHTML=html||""}
 function spark(pts,chg){const w=60,h=18,mn=Math.min(...pts),mx=Math.max(...pts),rg=(mx-mn)||1;const xy=pts.map((v,i)=>(i/(pts.length-1)*w).toFixed(1)+","+(h-2-(v-mn)/rg*(h-4)).toFixed(1)).join(" ");const up=chg>=0,col=up?"#178a4c":"#c8102e";return `<span class="spark" aria-hidden="true"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${xy}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><small class="${up?"up":"down"}">${up?"▲ +":"▼ "}${chg.toFixed(1)}%</small></span>`}
@@ -346,7 +348,7 @@ function renderNet(){
  $("netBtn").className="netbtn"+(test?" test":"");
  $("netBtn").innerHTML=`<span class="dot"></span><span>${test?"Testnet":"Mainnet"}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
  $("netMenu").innerHTML=[["mainnet","Mainnet","Live networks"],["testnet","Testnet","GIWA Sepolia · demo"]].map(([id,name,sub])=>`<button class="netopt ${networkMode===id?"on":""}" data-net="${id}" aria-pressed="${networkMode===id}"><span class="dot ${id==="testnet"?"test":""}"></span><span><b>${name}</b><small>${sub}</small></span></button>`).join("");
- document.querySelectorAll("[data-net]").forEach(b=>b.onclick=()=>{networkMode=b.dataset.net;chain="all";$("netMenu").classList.remove("open");$("netBtn").setAttribute("aria-expanded","false");const tg=document.querySelector('[data-set="testnet"]');if(tg)tg.classList.toggle("on",networkMode==="testnet");saveSet();render()});
+ document.querySelectorAll("[data-net]").forEach(b=>b.onclick=()=>setNetworkMode(b.dataset.net));
 }
 const EYE_OPEN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_CLOSED='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-3.2 3.7M6.6 7.3C4 9 2.5 12 2.5 12s3.5 6 9.5 6c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -354,6 +356,7 @@ function renderEye(){const b=$("eyeBtn");if(!b)return;b.innerHTML=hide?EYE_CLOSE
 function render(){
  renderEye();
  renderNet();
+ if(!visibleChains().find(x=>x.id===chain))chain="all";
  const c=CHAINS.find(x=>x.id===chain),ac=ACCOUNTS.find(a=>a.id===account);
  $("acctBtn").innerHTML=`<span class="avatar">${ac.initial}</span><span class="addr">${ac.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
  $("acctMenu").innerHTML=`<h3>MY ACCOUNTS</h3>`+ACCOUNTS.map(a=>`<button class="acctopt ${a.id===account?"on":""}" data-account="${a.id}" aria-pressed="${a.id===account}"><span class="avatar">${a.initial}</span><span class="grow"><b>${a.name}</b><small>${a.label}</small></span><span>${money(2846.20*a.scale)}</span>${a.id===account?'<span class="check">✓</span>':''}</button>`).join("")+
@@ -366,11 +369,11 @@ function render(){
   <button class="acctact" data-acct-action="settings"><span>⚙</span><b data-i18n="settings">Settings</b></button>`;
  document.querySelectorAll("[data-account]").forEach(b=>b.onclick=()=>{account=b.dataset.account;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");saveSet();render();if(window.renderConnect)renderConnect()});
  document.querySelectorAll("[data-acct-action]").forEach(b=>b.onclick=()=>{const act=b.dataset.acctAction;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");go("settings");if(act!=="settings")$("walletsDetails").open=true;if(act==="watch")setTimeout(()=>$("watchInput").focus(),80);toast(act==="add"?"Add account · demo":act==="import"?"Import wallet · demo":act==="watch"?"Watch address":act==="settings"?"Settings":"Manage wallets")});
- $("chainBtn").innerHTML=`<span class="cicon">${CHAIN_ICONS[c.id]||CHAIN_ICONS.all}</span><span>${c.name}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
- $("chainMenu").innerHTML=CHAINS.map(x=>`<button class="chainopt ${x.id===chain?"on":""}" data-chain="${x.id}" aria-pressed="${x.id===chain}"><span class="cicon">${CHAIN_ICONS[x.id]||CHAIN_ICONS.all}</span><span>${x.name}</span></button>`).join("");
- requestAnimationFrame(()=>{const a=$("acctBtn"),c=$("chainBtn");a.style.width=c.style.width="auto";const w=Math.max(a.offsetWidth,c.offsetWidth);a.style.width=c.style.width=w+"px"});
- $("recvAddr").textContent=chain==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":ac.full;{const rs=chain==="solana"?"SOL":chain==="giwa"?"mKRW":"ETH";$("recvTokSym").textContent=rs;setLogo("recvTokLogo",TOKEN_ICONS[rs])}const list=ASSETS.concat(customAssets).filter(a=>a.net===networkMode&&(chain==="all"||a.chain===chain));$("balance").textContent=money(list.reduce((s,a)=>s+a.usd,0)*ac.scale);$("change").textContent=c.chg;
- $("change").style.color=c.chg.startsWith("▼")?"#c8102e":"#178a4c";
+ $("chainBtn").innerHTML=`<span class="cicon">${CHAIN_ICONS[c.id]||CHAIN_ICONS.all}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
+ $("chainBtn").setAttribute("aria-label","Select chain · "+c.name);$("chainBtn").title=c.name;
+ $("chainMenu").innerHTML=visibleChains().map(x=>`<button class="chainopt ${x.id===chain?"on":""}" data-chain="${x.id}" aria-pressed="${x.id===chain}"><span class="cicon">${CHAIN_ICONS[x.id]||CHAIN_ICONS.all}</span><span>${x.name}</span></button>`).join("");
+ $("recvAddr").textContent=chain==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":ac.full;{const rs=chain==="solana"?"SOL":(chain==="giwa"||(chain==="all"&&networkMode==="testnet"))?"mKRW":"ETH";$("recvTokSym").textContent=rs;setLogo("recvTokLogo",TOKEN_ICONS[rs])}const list=ASSETS.concat(customAssets).filter(a=>a.net===networkMode&&(chain==="all"||a.chain===chain));$("balance").textContent=money(list.reduce((s,a)=>s+a.usd,0)*ac.scale);const chg=(chain==="all"&&networkMode==="testnet")?"▲ 0.9% today":c.chg;$("change").textContent=chg;
+ $("change").style.color=chg.startsWith("▼")?"#c8102e":"#178a4c";
  $("assets").innerHTML=list.map(a=>`<div class="asset" data-asset="${a.sym}" data-asset-chain="${a.chain}" role="button" tabindex="0" aria-label="Market ${a.sym} on ${a.name}"><div class="assetleft"><div class="coinwrap"><div class="coin logo">${TOKEN_ICONS[a.sym]||""}</div><span class="cbadge" title="${a.name}">${CHAIN_ICONS[a.chain]||""}</span></div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div></div>${spark(a.pts,a.chg)}<div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd*ac.scale)}</small></div></div>`).join("")+`<button class="addtoken" id="addTokenRow" aria-label="Add Token"><span class="plus">+</span><b>Add Token</b></button>`;
  const at=$("addTokenRow");if(at)at.onclick=()=>{$("addTokenModal").classList.add("open");setTimeout(()=>$("addSym").focus(),60)};
  document.querySelectorAll("[data-asset]").forEach(el=>{const open=()=>{const sym=el.dataset.asset;marketChain=el.dataset.assetChain||marketChain;if(PRICES[sym]){$("fromTok").value=sym;$("toTok").value=sym==="USDC"?"ETH":"USDC";quote()}go("swap")};el.onclick=open;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}});
@@ -480,7 +483,7 @@ function quote(){syncSelectLogos();const a=parseFloat($("swapAmt").value)||0;con
 ["swapAmt","fromTok","toTok"].forEach(id=>$(id).addEventListener("input",quote));
 $("flip").onclick=()=>{const f=$("fromTok").value;$("fromTok").value=$("toTok").value;$("toTok").value=f;quote()};
 $("eyeBtn").onclick=()=>{hide=!hide;saveSet();render();toast(hide?"Balances hidden":"Balances shown")};
-document.querySelectorAll(".toggle").forEach(t=>{if(t.dataset.set==="testnet")t.classList.toggle("on",networkMode==="testnet");else if(t.dataset.set in saved)t.classList.toggle("on",!!saved[t.dataset.set]);t.onclick=()=>{t.classList.toggle("on");if(t.dataset.set==="hide"){hide=t.classList.contains("on");render()}if(t.dataset.set==="testnet"){networkMode=t.classList.contains("on")?"testnet":"mainnet";chain="all";render()}saveSet();toast("Saved")}});
+document.querySelectorAll(".toggle").forEach(t=>{if(t.dataset.set==="testnet")t.classList.toggle("on",networkMode==="testnet");else if(t.dataset.set in saved)t.classList.toggle("on",!!saved[t.dataset.set]);t.onclick=()=>{t.classList.toggle("on");if(t.dataset.set==="hide"){hide=t.classList.contains("on");render()}if(t.dataset.set==="testnet"){setNetworkMode(t.classList.contains("on")?"testnet":"mainnet")}saveSet();toast("Saved")}});
 $("currency").value=currency;
 function syncCurrencyLogo(){$("currencyLogo").textContent={USD:"$",KRW:"₩",IDR:"Rp"}[currency]||"$"}syncCurrencyLogo();
 $("currency").onchange=e=>{currency=e.target.value;syncCurrencyLogo();render();saveSet()};
@@ -634,7 +637,7 @@ $("addTokenModal").addEventListener("click",e=>{if(e.target.id==="addTokenModal"
 $("addTokenSave").onclick=()=>{const sym=$("addSym").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,10);if(!sym){toast("Enter token symbol");return}
  const name=$("addName").value.trim().slice(0,28)||(sym+" · Custom");const addr=$("addAddr").value.trim().slice(0,64);
  if(customAssets.some(a=>a.sym===sym&&a.net===networkMode)){toast(sym+" already added");return}
- customAssets.push({sym,name,chain:chain==="all"?"ethereum":chain,net:networkMode,amt:"0 "+sym,usd:0,chg:0,pts:[1,1,1,1,1,1,1],custom:true,addr});
+ customAssets.push({sym,name,chain:chain==="all"?(networkMode==="testnet"?"giwa":"ethereum"):chain,net:networkMode,amt:"0 "+sym,usd:0,chg:0,pts:[1,1,1,1,1,1,1],custom:true,addr});
  saveSet();$("addTokenModal").classList.remove("open");$("addSym").value=$("addName").value=$("addAddr").value="";render();toast(sym+" added")};
 render();quote();
 </script></body></html>
