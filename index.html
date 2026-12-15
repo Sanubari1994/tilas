@@ -8,7 +8,12 @@ body{line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimize
 .balance,.change,.amt,.addr,input,select,#quote{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 :root{--cream:#f7ead7;--paper:#fff8ec;--brown:#5b3423;--red:#c8102e;--line:#e7d2b2}
 body{background:var(--cream);color:var(--brown);min-height:100vh;overflow-x:hidden}
-main{max-width:460px;margin:0 auto;padding:12px 14px 22px}
+main{max-width:460px;margin:0 auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+#home.on{display:flex;flex-direction:column;min-height:calc(100dvh - 82px)}
+#home .assets{flex:1;display:flex;flex-direction:column}
+#home .asset{flex:1}
+#home .activity.on{flex:1;display:flex;flex-direction:column}
+#home .act{flex:1}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 header img{height:30px;width:auto;display:block}.logobtn{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}.settingsbtn{display:flex;align-items:center;gap:6px;padding:7px 12px;font-size:13px}.settingsbtn svg{width:16px;height:16px;display:block}.chev{width:12px;height:12px;display:block}
 button{border:2px solid var(--brown);background:var(--paper);color:var(--brown);border-radius:999px;padding:13px 8px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--brown)}
@@ -212,7 +217,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 <details><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>Version</span><b>0.5.4 demo</b></div>
+ <div class="row"><span>Version</span><b>0.5.5 demo</b></div>
 </div></details>
 </div></section>
 </main>
@@ -293,7 +298,7 @@ $("flip").onclick=()=>{const f=$("fromTok").value;$("fromTok").value=$("toTok").
 document.querySelectorAll(".toggle").forEach(t=>{if(t.dataset.set in saved)t.classList.toggle("on",!!saved[t.dataset.set]);t.onclick=()=>{t.classList.toggle("on");if(t.dataset.set==="hide"){hide=t.classList.contains("on");render()}saveSet();toast("Saved")}});
 $("currency").value=currency;
 $("currency").onchange=e=>{currency=e.target.value;render();saveSet()};
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));$("assets").style.display=b.dataset.tab==="tokens"?"block":"none";$("activity").classList.toggle("on",b.dataset.tab==="activity")});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));$("assets").style.display=b.dataset.tab==="tokens"?"flex":"none";$("activity").classList.toggle("on",b.dataset.tab==="activity")});
 
 const I18N={en:{send:"Send",receive:"Receive",market:"Market",browser:"Browser",home:"Home",settings:"Settings"},id:{send:"Kirim",receive:"Terima",market:"Market",browser:"Browser",home:"Beranda",settings:"Pengaturan"},ko:{send:"보내기",receive:"받기",market:"마켓",browser:"브라우저",home:"홈",settings:"설정"}};
 function applyLang(v){document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=I18N[v][e.dataset.i18n]||e.textContent);saved.language=v;saveSet()}
