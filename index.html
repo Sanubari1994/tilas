@@ -275,13 +275,21 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
  <button class="wide" id="resetSet">Reset defaults</button>
  <button class="wide primary" id="eraseSet">Erase data</button>
 </div></details>
-<details><summary>About</summary><div class="setbody">
+<details open><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>Version</span><b>0.7.6 demo</b></div>
+ <div class="row"><span>APK Version</span><b id="appVersion">0.7.8</b></div>
+ <div class="row"><span>Auto update</span><button class="toggle on" data-set="autoUpdate" aria-label="Auto update"><i></i></button></div>
+ <button class="wide primary" id="checkUpdate">Check for update</button>
+ <div class="note" id="updateStatus">Auto-check on open · GitHub Pages</div>
 </div></details>
 </div></section>
 </main>
+<div class="modal" id="updateModal" role="dialog" aria-modal="true" aria-label="Update available"><div class="sheet">
+<h2>Update available</h2><div class="note" id="updateNote">New TILAS version is ready.</div>
+<button class="wide primary" id="updateDownload">Download &amp; install APK</button>
+<button class="wide" id="updateLater">Later</button>
+</div></div>
 <div class="modal" id="addTokenModal" role="dialog" aria-modal="true" aria-label="Add Token"><div class="sheet">
 <h2>Add Token</h2><div class="note">Custom token · demo, balance 0</div>
 <label for="addSym">SYMBOL</label><input id="addSym" maxlength="10" placeholder="e.g. DAI" autocomplete="off">
@@ -736,5 +744,36 @@ let pullY=null;
 $("home").addEventListener("touchstart",e=>{if($("assets").scrollTop<=0&&$("activity").scrollTop<=0)pullY=e.touches[0].clientY},{passive:true});
 $("home").addEventListener("touchmove",e=>{if(pullY==null)return;const d=e.touches[0].clientY-pullY;$("pullHint").classList.toggle("show",d>55)},{passive:true});
 $("home").addEventListener("touchend",e=>{const show=$("pullHint").classList.contains("show");$("pullHint").classList.remove("show");pullY=null;if(show)refreshWallet(true)},{passive:true});
+const APP_VERSION="0.7.8",APP_CODE=39,UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";
+let pendingUpdate=null;
+$("appVersion").textContent=APP_VERSION+" ("+APP_CODE+")";
+async function checkUpdate(manual=false){
+ const st=$("updateStatus");st.textContent="Checking update…";
+ try{
+  const r=await fetch(UPDATE_URL+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(10000)});
+  if(!r.ok)throw new Error(r.status);
+  const j=await r.json();
+  if(Number(j.versionCode)>APP_CODE&&j.apkUrl){
+   pendingUpdate=j;
+   st.textContent="Update "+j.version+" available";
+   $("updateNote").textContent="TILAS "+j.version+" is ready. You have "+APP_VERSION+"."+(j.notes?" "+j.notes:"");
+   $("updateModal").classList.add("open");
+  }else{
+   pendingUpdate=null;
+   st.textContent="Up to date · "+APP_VERSION;
+   if(manual)toast("TILAS is up to date");
+  }
+ }catch(e){st.textContent="Update check failed · try again";if(manual)toast("Update check failed")}
+}
+$("checkUpdate").onclick=()=>checkUpdate(true);
+$("updateLater").onclick=()=>$("updateModal").classList.remove("open");
+$("updateDownload").onclick=()=>{
+ if(!pendingUpdate||!pendingUpdate.apkUrl)return;
+ $("updateModal").classList.remove("open");
+ toast("Downloading APK…");
+ const w=window.open(pendingUpdate.apkUrl,"_blank");
+ if(!w)location.href=pendingUpdate.apkUrl;
+};
 render();quote();refreshWallet(false);
+if(saved.autoUpdate!==false)setTimeout(()=>checkUpdate(false),2500);
 </script></body></html>
