@@ -1,6 +1,6 @@
 {
-  "version": "0.8.7",
-  "versionCode": 48,
+  "version": "0.9.0",
+  "versionCode": 51,
   "apkUrl": "https://sanubari1994.github.io/tilas/tilas.apk",
-  "notes": "Exit/return blank fix: back keeps app alive, resume repaint, renderer recovery, splash safety."
+  "notes": "Asset detection all wallets/chains: Wallet 1/2 + Solana fetched, USDT/DAI/WETH registry, QMS/LitVM/X1 testnet, SPL Token-2022; pull refresh firmer."
 }
