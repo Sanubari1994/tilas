@@ -10,7 +10,12 @@
 body{line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .balance,.change,.amt,.addr,input,select,#quote{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 :root{--cream:#f7ead7;--paper:#fff8ec;--brown:#5b3423;--red:#c8102e;--line:#e7d2b2}
-html,body{height:100dvh;overflow:hidden}body{background:var(--cream);color:var(--brown)}
+html,body{height:100dvh;overflow:hidden}body{background:var(--cream);color:var(--brown);position:relative}
+body::before{content:"";position:fixed;inset:-18% -12%;z-index:0;pointer-events:none;background-image:url("assets/tilas-logo.png");background-repeat:repeat;background-size:104px auto;background-position:0 0;opacity:.05;transform:rotate(-7deg) scale(1.08);animation:tilasLogoWave 18s ease-in-out infinite alternate;will-change:transform,background-position}
+body.dark::before{background-image:url("assets/tilas-logo-light.png");opacity:.055}
+@keyframes tilasLogoWave{0%{transform:rotate(-7deg) translate3d(-14px,-8px,0) scale(1.08);background-position:0 0}50%{transform:rotate(-6deg) translate3d(10px,12px,0) scale(1.1);background-position:52px 26px}100%{transform:rotate(-8deg) translate3d(18px,-12px,0) scale(1.08);background-position:104px 0}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+main{position:relative;z-index:1}
 main{max-width:460px;height:100dvh;margin:0 auto;padding:3px 9px calc(6px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 #home.on{display:flex;flex-direction:column;flex:1;min-height:0}
 #home .assets{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
@@ -49,6 +54,9 @@ button:active{background:var(--cream)}.primary:active{background:#a50d26}
 .addr{font-size:12px;font-weight:800;opacity:.75}
 .balance{font-size:38px;line-height:1.02;font-weight:800;letter-spacing:-1px;margin:2px 0 1px;text-align:center}
 .change{font-size:12px;font-weight:900;color:#178a4c;text-align:center}
+.eyebtn{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;width:38px;height:30px;padding:0;border-radius:999px;display:grid;place-items:center;background:var(--paper);color:var(--brown);box-shadow:0 2px 0 var(--brown)}
+.eyebtn svg{width:21px;height:21px;display:block}.eyebtn:active{transform:translateX(-50%) translateY(1px)}
+body.hidebal .act .amt{filter:blur(5px);user-select:none}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 .actions button{border-radius:18px;padding:11px 4px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}.actions span{display:inline;font-size:15px;line-height:1;margin:0}
 h2{font-size:15px;letter-spacing:2px;margin:24px 2px 8px}
@@ -140,6 +148,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 
 <section class="view on" id="home">
  <div class="card">
+  <button class="eyebtn" id="eyeBtn" type="button" aria-label="Hide balances" aria-pressed="false" title="Hide balances"></button>
   <div class="cardtop">
    <div class="acctwrap"><button class="acctbtn" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select wallet"></button><div class="acctmenu" id="acctMenu" role="menu"></div></div>
    <div class="chainwrap"><button class="chainbtn" id="chainBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select chain"></button><div class="chainmenu" id="chainMenu" role="menu"></div></div></div>
@@ -270,7 +279,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 <details><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>Version</span><b>0.7.3 demo</b></div>
+ <div class="row"><span>Version</span><b>0.7.4 demo</b></div>
 </div></details>
 </div></section>
 </main>
@@ -326,7 +335,7 @@ let chain="all",marketChain="ethereum",hide=false,currency="USD",account="tilas"
 let saved={};try{saved=JSON.parse(localStorage.getItem("tilas")||"{}")}catch(e){}
 let customAssets=Array.isArray(saved.customAssets)?saved.customAssets:[];
 hide=!!saved.hide;currency=saved.currency||"USD";account=saved.account||"tilas";networkMode=saved.networkMode==="testnet"?"testnet":"mainnet";if(!ACCOUNTS.find(a=>a.id===account))account="tilas";
-function saveSet(){try{const o={...saved,hide,currency,account,networkMode,customAssets};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));saved=o;localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
+function saveSet(){try{const o={...saved,hide,currency,account,networkMode,customAssets};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));o.hide=hide;saved=o;localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
 const RATES={USD:["$",1],KRW:["₩",1380],IDR:["Rp",16200]};
 const $=id=>document.getElementById(id);const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setLogo(id,html){const e=$(id);if(e)e.innerHTML=html||""}
@@ -339,7 +348,11 @@ function renderNet(){
  $("netMenu").innerHTML=[["mainnet","Mainnet","Live networks"],["testnet","Testnet","GIWA Sepolia · demo"]].map(([id,name,sub])=>`<button class="netopt ${networkMode===id?"on":""}" data-net="${id}" aria-pressed="${networkMode===id}"><span class="dot ${id==="testnet"?"test":""}"></span><span><b>${name}</b><small>${sub}</small></span></button>`).join("");
  document.querySelectorAll("[data-net]").forEach(b=>b.onclick=()=>{networkMode=b.dataset.net;chain="all";$("netMenu").classList.remove("open");$("netBtn").setAttribute("aria-expanded","false");const tg=document.querySelector('[data-set="testnet"]');if(tg)tg.classList.toggle("on",networkMode==="testnet");saveSet();render()});
 }
+const EYE_OPEN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_CLOSED='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-3.2 3.7M6.6 7.3C4 9 2.5 12 2.5 12s3.5 6 9.5 6c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+function renderEye(){const b=$("eyeBtn");if(!b)return;b.innerHTML=hide?EYE_CLOSED:EYE_OPEN;b.setAttribute("aria-pressed",String(hide));b.setAttribute("aria-label",hide?"Show balances":"Hide balances");b.title=hide?"Show balances":"Hide balances";document.body.classList.toggle("hidebal",hide);const tg=document.querySelector('[data-set="hide"]');if(tg)tg.classList.toggle("on",hide)}
 function render(){
+ renderEye();
  renderNet();
  const c=CHAINS.find(x=>x.id===chain),ac=ACCOUNTS.find(a=>a.id===account);
  $("acctBtn").innerHTML=`<span class="avatar">${ac.initial}</span><span class="addr">${ac.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
@@ -466,6 +479,7 @@ const PRICES={ETH:2950,USDC:1,SOL:150,mKRW:0.00015};
 function quote(){syncSelectLogos();const a=parseFloat($("swapAmt").value)||0;const out=a*PRICES[$("fromTok").value]/PRICES[$("toTok").value];$("quote").textContent=out?out.toLocaleString("en-US",{maximumFractionDigits:6})+" "+$("toTok").value:"—"}
 ["swapAmt","fromTok","toTok"].forEach(id=>$(id).addEventListener("input",quote));
 $("flip").onclick=()=>{const f=$("fromTok").value;$("fromTok").value=$("toTok").value;$("toTok").value=f;quote()};
+$("eyeBtn").onclick=()=>{hide=!hide;saveSet();render();toast(hide?"Balances hidden":"Balances shown")};
 document.querySelectorAll(".toggle").forEach(t=>{if(t.dataset.set==="testnet")t.classList.toggle("on",networkMode==="testnet");else if(t.dataset.set in saved)t.classList.toggle("on",!!saved[t.dataset.set]);t.onclick=()=>{t.classList.toggle("on");if(t.dataset.set==="hide"){hide=t.classList.contains("on");render()}if(t.dataset.set==="testnet"){networkMode=t.classList.contains("on")?"testnet":"mainnet";chain="all";render()}saveSet();toast("Saved")}});
 $("currency").value=currency;
 function syncCurrencyLogo(){$("currencyLogo").textContent={USD:"$",KRW:"₩",IDR:"Rp"}[currency]||"$"}syncCurrencyLogo();
