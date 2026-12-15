@@ -162,6 +162,26 @@ body:not([data-view="home"]) #wallet,body:not([data-view="home"]) .section,body:
 .bridgearrow{text-align:center;font-size:24px;color:var(--red);font-weight:900;margin:8px 0}
 body[data-view="explore"] .section{display:block}
 body:not([data-view="home"]):not([data-view="explore"]) .section{display:none}
+
+/* settings system */
+.gear{border:2px solid #5b3423;background:#fffdf7;color:var(--brown);border-radius:999px;width:42px;height:42px;font-size:20px;font-weight:900;cursor:pointer}
+.setgroup{margin:22px 0 8px;font-size:12px;letter-spacing:1.2px;color:var(--red);font-weight:900}
+.setrow{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:0}.setrow .nm{font-weight:800}.setrow .sm{color:var(--mut);font-size:12px;line-height:1.45;margin-top:2px}
+.setrow .ctl{margin-left:auto;flex:0 0 auto}
+select{padding:10px 12px;border:1.5px solid #5b3423;border-radius:999px;background:var(--cream2);color:var(--brown);font-weight:800;max-width:150px}
+.switch{position:relative;width:52px;height:30px;border:2px solid #5b3423;border-radius:999px;background:#fff;cursor:pointer;padding:0}
+.switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--brown);transition:left .18s}
+.switch[aria-checked="true"]{background:var(--red)}.switch[aria-checked="true"] i{left:25px;background:#fff}
+.mini{border:1.5px solid #5b3423;background:var(--cream2);color:var(--brown);border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}
+.mini.red{background:var(--red);border-color:var(--red);color:#fff}
+body.dark{--cream:#2b1d16;--cream2:#3a281e;--paper:#332219;--brown:#f7ead7;--brown2:#e8d9bf;--line:#6b4a34;--mut:#cbb59b;background:#241812}
+body.dark header{background:#2b1d16}body.dark .wallet,body.dark .card,body.dark .feat,body.dark .panel,body.dark details,body.dark nav,body.dark .quick a{background:#332219}
+body.dark .gear,body.dark select,body.dark .mini{background:#3a281e;color:#f7ead7}
+body.no-anim .bg-art *{animation:none!important}
+body.hide-bal .bal,body.hide-bal .asset .amt{filter:none;color:transparent;text-shadow:0 0 0 var(--mut)}
+body.hide-bal .bal small{color:transparent}
+@media(max-width:640px){.gear{width:38px;height:38px}.setrow{align-items:flex-start}.setrow .ctl{max-width:46%}}
 </style></head><body><div class="bg-art" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
 <defs><filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs>
 <g filter="url(#crayon)" stroke-linecap="round" stroke-linejoin="round">
@@ -194,12 +214,12 @@ body:not([data-view="home"]):not([data-view="explore"]) .section{display:none}
 <g fill="#7a5238"><circle cx="52" cy="250" r="4"/><circle cx="352" cy="260" r="4"/><circle cx="42" cy="710" r="4"/><circle cx="362" cy="720" r="4"/></g>
 </g></svg></div>
 
-<header><div class="logo"><img src="assets/tilas-logo.png?v=3" alt="TILAS"></div><div style="display:flex;gap:10px;align-items:center"><div class="pill">GIWA Sepolia · 91342</div><button class="connect">Connect</button></div></header>
+<header><div class="logo"><img src="assets/tilas-logo.png?v=3" alt="TILAS"></div><div style="display:flex;gap:10px;align-items:center"><div class="pill" id="netPill">GIWA Sepolia · 91342</div><button class="gear" title="Settings" aria-label="Settings" onclick="openTab('settings')">⚙</button><button class="connect">Connect</button></div></header>
 <main>
 <nav id="tabs" aria-label="TILAS"></nav>
 <section class="wallet" id="wallet">
 <div class="bal-label">PORTFOLIO · GIWA SEPOLIA</div>
-<div class="bal"><small>₩</small>1,036,908</div>
+<div class="bal" id="balMain"><small>₩</small>1,036,908</div>
 <div class="addr-line"><b>sanubari.up</b> · 0x8a0b…9fa27e · testnet</div>
 <div class="actions">
 <button onclick="openTab('send')">↑ Send</button>
@@ -281,7 +301,7 @@ body:not([data-view="home"]):not([data-view="explore"]) .section{display:none}
 <div><label>MIN RECEIVE (ETH)</label><input id="limEth" type="number" step="any" value="0.01"></div></div>
 <div class="out" id="limOut"></div></section>
 <section class="card" id="more"><h2>Streak · Badge · Bridge · Referral · Merchant</h2>
-<div class="quick"><a href="#send">Send<span>mKRW to UP ID or address</span></a><a href="#receive">Receive<span>QR, UP ID and address</span></a><a href="#invoice">Invoice QR<span>create a won invoice</span></a><a href="#escrow">Escrow<span>milestone proof and release</span></a><a href="#liquidity">Liquidity<span>earn 0.3% swap fees</span></a><a href="#limit">Limit<span>sell at your price</span></a></div>
+<div class="quick"><a href="#send">Send<span>mKRW to UP ID or address</span></a><a href="#receive">Receive<span>QR, UP ID and address</span></a><a href="#invoice">Invoice QR<span>create a won invoice</span></a><a href="#escrow">Escrow<span>milestone proof and release</span></a><a href="#liquidity">Liquidity<span>earn 0.3% swap fees</span></a><a href="#limit">Limit<span>sell at your price</span></a><a href="#settings">Settings<span>network, security, language</span></a></div>
 <table>
 <tr><td>Daily streak</td><td>check-in live · GiwaStreak</td></tr>
 <tr><td>Dojang badge</td><td>placeholder flag onchain — official attestation pending GIWA</td></tr>
@@ -292,6 +312,45 @@ body:not([data-view="home"]):not([data-view="explore"]) .section{display:none}
 <div class="out" id="merchOut"></div>
 <button class="btn ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('merchOut').textContent)">Copy link</button></section>
 
+
+<section class="card" id="settings"><h2>Settings</h2><p>Demo preferences saved on this device only. No keys, seed phrase or real funds are stored here.</p>
+<div class="setgroup">GENERAL</div>
+<div class="setrow"><div><div class="nm">Language</div><div class="sm">Interface language for TILAS Web</div></div><div class="ctl"><select data-set="language"><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="ko">한국어</option></select></div></div>
+<div class="setrow"><div><div class="nm">Display currency</div><div class="sm">Portfolio values shown in this currency</div></div><div class="ctl"><select data-set="currency"><option value="KRW">₩ KRW</option><option value="USD">$ USD</option><option value="IDR">Rp IDR</option></select></div></div>
+<div class="setrow"><div><div class="nm">Hide balances</div><div class="sm">Mask portfolio and asset amounts in public</div></div><div class="ctl"><button class="switch" data-set="hideBalances" role="switch" aria-checked="false"><i></i></button></div></div>
+<div class="setrow"><div><div class="nm">Share app usage analytics</div><div class="sm">Anonymous usage statistics, off by default</div></div><div class="ctl"><button class="switch" data-set="analytics" role="switch" aria-checked="false"><i></i></button></div></div>
+<div class="setgroup">APPEARANCE</div>
+<div class="setrow"><div><div class="nm">Theme</div><div class="sm">Cream is the TILAS signature</div></div><div class="ctl"><select data-set="theme"><option value="cream">Cream</option><option value="dark">Brown dark</option></select></div></div>
+<div class="setrow"><div><div class="nm">Universe animation</div><div class="sm">Gentle sun, planet, moon and stars</div></div><div class="ctl"><button class="switch" data-set="animation" role="switch" aria-checked="true"><i></i></button></div></div>
+<div class="setgroup">NETWORKS</div>
+<div class="setrow"><div><div class="nm">Active network</div><div class="sm">GIWA Sepolia is home for TILAS testnet</div></div><div class="ctl"><select data-set="network"><option value="GIWA Sepolia · 91342">GIWA Sepolia</option><option value="Ethereum Sepolia · 11155111">Ethereum Sepolia</option></select></div></div>
+<div class="setrow"><div><div class="nm">Testnet mode</div><div class="sm">Show test networks in wallet and bridge</div></div><div class="ctl"><button class="switch" data-set="testnet" role="switch" aria-checked="true"><i></i></button></div></div>
+<div id="customNets"></div>
+<label>ADD CUSTOM NETWORK (DEMO)</label><div class="row"><input id="cnName" placeholder="Network name"><input id="cnChain" placeholder="Chain ID" inputmode="numeric"></div>
+<div class="row"><input id="cnRpc" placeholder="RPC URL"><input id="cnSym" placeholder="Symbol" value="ETH"></div>
+<button class="btn ghost" id="addNet">Add network</button>
+<div class="setgroup">SECURITY</div>
+<div class="setrow"><div><div class="nm">Auto-lock</div><div class="sm">Lock wallet after inactivity</div></div><div class="ctl"><select data-set="autolock"><option>1 minute</option><option selected>5 minutes</option><option>15 minutes</option><option>Never</option></select></div></div>
+<div class="setrow"><div><div class="nm">Passcode / biometrics</div><div class="sm">Device unlock for the mobile wallet demo</div></div><div class="ctl"><button class="switch" data-set="biometric" role="switch" aria-checked="false"><i></i></button></div></div>
+<div class="setrow"><div><div class="nm">Phishing protection</div><div class="sm">Warn before connecting to risky sites</div></div><div class="ctl"><button class="switch" data-set="phishing" role="switch" aria-checked="true"><i></i></button></div></div>
+<div class="setrow"><div><div class="nm">Transaction simulation</div><div class="sm">Preview balance changes before signing</div></div><div class="ctl"><button class="switch" data-set="simulation" role="switch" aria-checked="true"><i></i></button></div></div>
+<div class="setrow"><div><div class="nm">Backup status</div><div class="sm">Demo wallet — never enter a seed phrase here</div></div><div class="ctl"><span class="status">DEMO</span></div></div>
+<div class="setgroup">CONNECTED SITES &amp; APPROVALS</div>
+<div id="connectedSites"></div>
+<div class="setrow"><div><div class="nm">Token approvals</div><div class="sm">Review spending caps; disconnecting does not revoke approvals</div></div><div class="ctl"><button class="mini" onclick="openTab('positions')">Review</button></div></div>
+<div class="setgroup">NOTIFICATIONS</div>
+<div class="setrow"><div><div class="nm">Wallet activity</div><div class="sm">Sends, receives, swaps and mints</div></div><div class="ctl"><button class="switch" data-set="notifActivity" role="switch" aria-checked="true"><i></i></button></div></div>
+<div class="setrow"><div><div class="nm">Positions &amp; rewards</div><div class="sm">LP fees, escrow release, limit fills</div></div><div class="ctl"><button class="switch" data-set="notifPositions" role="switch" aria-checked="true"><i></i></button></div></div>
+<div class="setrow"><div><div class="nm">Watch wallets</div><div class="sm">Alerts for addresses you follow</div></div><div class="ctl"><button class="switch" data-set="notifWatch" role="switch" aria-checked="false"><i></i></button></div></div>
+<div class="setgroup">WALLETS &amp; ADDRESS BOOK</div>
+<div class="setrow"><div><div class="nm">Manage wallets</div><div class="sm">sanubari.up · 0x8a0b…9fa27e · testnet demo</div></div><div class="ctl"><button class="mini" onclick="openTab('home')">Open</button></div></div>
+<label>WATCH ADDRESS / UP ID</label><input id="watchAddr" placeholder="name.up or 0x…"><button class="btn ghost" id="addWatch">Add to watchlist</button><div class="out" id="watchOut">Watchlist is empty.</div>
+<div class="setgroup">DEVELOPER &amp; DATA</div>
+<div class="setrow"><div><div class="nm">RPC</div><div class="sm">https://sepolia-rpc.giwa.io</div></div><div class="ctl"><span class="status">GIWA</span></div></div>
+<div class="setrow"><div><div class="nm">Export settings</div><div class="sm">Watchlist and preferences only, no keys</div></div><div class="ctl"><button class="mini" id="exportSet">Export</button></div></div>
+<div class="setrow"><div><div class="nm">Reset demo settings</div><div class="sm">Restore TILAS defaults on this device</div></div><div class="ctl"><button class="mini red" id="resetSet">Reset</button></div></div>
+<div class="out" id="setOut">Settings saved locally.</div>
+<p style="text-align:center">TILAS v0.1.0 demo · GIWA Sepolia · MockKRW is not real money</p></section>
 <section class="section" id="features"><h2>One pool, <em>many won flows.</em></h2>
 <p class="lead">Everything a won payment needs on GIWA — swap, invoice, escrow and earn, in one quiet super app.</p>
 <div class="grid">
@@ -333,8 +392,8 @@ Pool <a id="fPool" target="_blank"></a> · Hub <a id="fHub" target="_blank"></a>
 const EXPL="https://sepolia-explorer.giwa.io/address/";
 const POOL="0x8778afd9e3c70dc721c70c22dfc0d1705e833f22",HUB="0x0d8a3cb1c861bee1cb60665ef7b8a46738102fb8",ESC="0xc1646247785544bdfe51f1295d5e27478eb23e57";
 let rE=0.001020110694074495,rT=1373.074475;
-const tabs=[["home","Portfolio","portfolio"],["assets","Assets","assets"],["positions","Positions","positions"],["history","History","history"],["swap","Swap","swap"],["bridge","Bridge","bridge"],["explore","Explore","explore"],["more","More","more"]];
-const routes={home:"home",wallet:"home",portfolio:"home",assets:"assets",positions:"positions",history:"history",market:"swap",swap:"swap",bridge:"bridge",explore:"explore",send:"send",receive:"receive",invoice:"invoice",escrow:"escrow",liquidity:"lp",lp:"lp",limit:"limit",more:"more"};
+const tabs=[["home","Portfolio","portfolio"],["assets","Assets","assets"],["positions","Positions","positions"],["history","History","history"],["swap","Swap","swap"],["bridge","Bridge","bridge"],["explore","Explore","explore"],["more","More","more"],["settings","Settings","settings"]];
+const routes={home:"home",wallet:"home",portfolio:"home",assets:"assets",positions:"positions",history:"history",market:"swap",swap:"swap",bridge:"bridge",explore:"explore",send:"send",receive:"receive",invoice:"invoice",escrow:"escrow",liquidity:"lp",lp:"lp",limit:"limit",more:"more",settings:"settings"};
 const nav=document.getElementById('tabs');
 function routeOf(id){const t=tabs.find(function(x){return x[0]===id});return t?t[2]:"home"}
 function render(){const raw=(location.hash||"").replace(/^#\/?/,"").toLowerCase();const id=routes[raw]||"home";
@@ -378,6 +437,40 @@ c.fillStyle='#4a2f23';for(let y=0;y<21;y++)for(let x=0;x<21;x++)if(rnd()>.52)c.f
 [[0,0],[14,0],[0,14]].forEach(function(o){c.fillStyle='#d92323';c.fillRect(o[0]*10,o[1]*10,70,70);
 c.fillStyle='#fff';c.fillRect(o[0]*10+10,o[1]*10+10,50,50);c.fillStyle='#4a2f23';c.fillRect(o[0]*10+20,o[1]*10+20,30,30)})}
 receiveQr();
+
+/* settings demo, local only */
+const SET_KEY='tilas-settings-v1';
+const defaults={language:'en',currency:'KRW',hideBalances:false,analytics:false,theme:'cream',animation:true,network:'GIWA Sepolia · 91342',testnet:true,autolock:'5 minutes',biometric:false,phishing:true,simulation:true,notifActivity:true,notifPositions:true,notifWatch:false,customNetworks:[],watchlist:[],connected:['sanubari1994.github.io/tilas','sepolia-bridge.giwa.io']};
+let settings=Object.assign({},defaults);
+try{settings=Object.assign({},defaults,JSON.parse(localStorage.getItem(SET_KEY)||'{}'))}catch(e){}
+function saveSet(msg){localStorage.setItem(SET_KEY,JSON.stringify(settings));applySet();if(msg)$('setOut').textContent=msg}
+function applySet(){
+ document.documentElement.lang=settings.language==='id'?'id':settings.language;
+ document.body.classList.toggle('dark',settings.theme==='dark');
+ document.body.classList.toggle('no-anim',!settings.animation);
+ document.body.classList.toggle('hide-bal',!!settings.hideBalances);
+ $('netPill').textContent=settings.network;
+ const bal=1036908,rates={KRW:['₩',1],USD:['$',1/1346],IDR:['Rp',11.6]};
+ const r=rates[settings.currency]||rates.KRW;
+ $('balMain').innerHTML=settings.hideBalances?'••••••':'<small>'+r[0]+'</small>'+fmt(Math.round(bal*r[1]));
+ document.querySelectorAll('[data-set]').forEach(function(el){const k=el.dataset.set;
+  if(el.classList.contains('switch'))el.setAttribute('aria-checked',settings[k]?'true':'false');else el.value=settings[k]});
+ $('customNets').innerHTML=settings.customNetworks.map(function(n){return '<div class="setrow"><div><div class="nm">'+n.name+'</div><div class="sm">Chain '+n.chain+' · '+n.symbol+' · custom demo</div></div><div class="ctl"><span class="status">ADDED</span></div></div>'}).join('');
+ $('connectedSites').innerHTML=settings.connected.length?settings.connected.map(function(site,i){return '<div class="setrow"><div><div class="nm">'+site+'</div><div class="sm">Connected address 0x8a0b…9fa27e</div></div><div class="ctl"><button class="mini" data-disc="'+i+'">Disconnect</button></div></div>'}).join(''):'<div class="out">No connected sites.</div>';
+ document.querySelectorAll('[data-disc]').forEach(function(b){b.onclick=function(){settings.connected.splice(+b.dataset.disc,1);saveSet('Site disconnected. Token approvals were not revoked.')}});
+ $('watchOut').textContent=settings.watchlist.length?('Watching: '+settings.watchlist.join(', ')):'Watchlist is empty.';
+}
+document.querySelectorAll('[data-set]').forEach(function(el){const k=el.dataset.set;
+ if(el.classList.contains('switch'))el.onclick=function(){settings[k]=!settings[k];saveSet('Saved: '+k+' '+(settings[k]?'on':'off'))};
+ else el.onchange=function(){settings[k]=el.value;saveSet('Saved: '+k+' = '+el.value)}});
+$('addNet').onclick=function(){const n={name:$('cnName').value.trim(),chain:$('cnChain').value.trim(),rpc:$('cnRpc').value.trim(),symbol:$('cnSym').value.trim()||'ETH'};
+ if(!n.name||!n.chain||!n.rpc){$('setOut').textContent='Fill network name, chain ID and RPC URL first.';return}
+ settings.customNetworks.push(n);saveSet('Custom network added (demo): '+n.name)};
+$('addWatch').onclick=function(){const v=$('watchAddr').value.trim();if(!v)return;settings.watchlist.push(v);$('watchAddr').value='';saveSet('Watch address added: '+v)};
+$('exportSet').onclick=function(){const blob=new Blob([JSON.stringify(settings,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tilas-settings.json';a.click();URL.revokeObjectURL(a.href)};
+$('resetSet').onclick=function(){settings=JSON.parse(JSON.stringify(defaults));saveSet('Demo settings reset to TILAS defaults.')};
+applySet();
+
 $('escLink').href=EXPL+ESC;
 [['fPool',POOL],['fHub',HUB],['fEsc',ESC]].forEach(function(t){$(t[0]).href=EXPL+t[1];$(t[0]).textContent=t[1].slice(0,10)+'…'});
 </script></body></html>
