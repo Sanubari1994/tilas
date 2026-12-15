@@ -11,80 +11,83 @@ body{background:var(--cream);color:var(--brown);min-height:100vh;overflow-x:hidd
 main{max-width:460px;margin:0 auto;padding:18px 16px 96px}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 header img{height:34px;width:auto;display:block}
-.gear{width:42px;height:42px;border-radius:0;padding:0;font-size:20px}
-button{border:2px solid var(--brown);background:var(--paper);color:var(--brown);border-radius:0;padding:13px 8px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:none}
+button{border:2px solid var(--brown);background:var(--paper);color:var(--brown);border-radius:999px;padding:13px 8px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--brown)}
 button:active{background:var(--cream)}.primary:active{background:#a50d26}
 .primary{background:var(--red);color:#fff}
-.chains{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 2px 12px}
-.chain{border-radius:0;padding:8px 4px;font-size:13px;box-shadow:none}
-.chain.on{background:var(--brown);color:var(--cream)}
-.card{background:var(--paper);border:2px solid var(--brown);border-radius:0;padding:22px;box-shadow:none}
+.chainwrap{position:relative}
+.chainbtn{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;font-size:13px}
+.chainbtn .cicon,.chainopt .cicon{width:28px;height:28px;border-radius:50%;overflow:hidden;border:2px solid var(--brown);display:block;flex:0 0 28px;background:#fff}
+.cicon svg{width:100%;height:100%;display:block}
+.chainmenu{position:absolute;right:0;top:calc(100% + 10px);z-index:5;width:210px;background:var(--paper);border:2px solid var(--brown);border-radius:22px;box-shadow:0 4px 0 var(--brown);padding:8px;display:none}
+.chainmenu.open{display:block}
+.chainopt{width:100%;display:flex;align-items:center;gap:10px;border:0;box-shadow:none;background:transparent;text-align:left;padding:9px 10px;font-size:14px}
+.chainopt.on{background:var(--brown);color:var(--cream)}
+.card{background:var(--paper);border:2px solid var(--brown);border-radius:28px;padding:22px;box-shadow:0 4px 0 var(--brown)}
 .addr{font-size:13px;font-weight:800;opacity:.75}
 .balance{font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:8px 0 4px}
 .change{font-size:13px;font-weight:900;color:#178a4c}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-.actions button{padding:15px 4px}.actions span{display:block;font-size:20px;margin-bottom:3px}
+.actions button{border-radius:22px;padding:15px 4px}.actions span{display:block;font-size:20px;margin-bottom:3px}
 h2{font-size:15px;letter-spacing:2px;margin:24px 2px 8px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:22px 0 10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 10px}
 .tabs button{padding:11px 4px;font-size:14px}
-.tabs button+button{border-left:0}
 .tabs button.on{background:var(--brown);color:var(--cream)}
-.activity{display:none;background:var(--paper);border:2px solid var(--brown);padding:6px 18px}
+.activity{display:none;background:var(--paper);border:2px solid var(--brown);border-radius:28px;padding:6px 18px;box-shadow:0 4px 0 var(--brown)}
 .activity.on{display:block}
 .act{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1.5px solid var(--line)}
 .act:last-child{border:0}.act .grow{flex:1}.act small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}
-.assets{background:var(--paper);border:2px solid var(--brown);border-radius:0;padding:6px 18px;box-shadow:none}
+.assets{background:var(--paper);border:2px solid var(--brown);border-radius:28px;padding:6px 18px;box-shadow:0 4px 0 var(--brown)}
 .asset{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1.5px solid var(--line)}
 .asset:last-child{border:0}
-.coin{width:42px;height:42px;flex:0 0 42px;border:2px solid var(--brown);border-radius:0;display:grid;place-items:center;font-weight:950;background:var(--cream)}
+.coin{width:42px;height:42px;flex:0 0 42px;border:2px solid var(--brown);border-radius:50%;display:grid;place-items:center;font-weight:950;background:var(--cream)}
 .coin.red{background:var(--red);color:#fff}.coin.dark{background:var(--brown);color:var(--cream)}
 .asset .grow{flex:1;min-width:0}.asset b{font-size:16px}.asset small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}
 .amt{text-align:right}.amt b{display:block}.amt small{opacity:.7;font-weight:700}
 .view{display:none}.view.on{display:block}
-.panel{background:var(--paper);border:2px solid var(--brown);border-radius:0;padding:20px;box-shadow:none}
+.panel{background:var(--paper);border:2px solid var(--brown);border-radius:28px;padding:20px;box-shadow:0 4px 0 var(--brown)}
 .panel h1{font-size:26px;margin-bottom:16px}
 label{font-size:12px;font-weight:900;letter-spacing:1.5px;display:block;margin:14px 0 7px}
-input,select{width:100%;border:2px solid var(--brown);border-radius:0;background:#fff;padding:14px;font-size:16px;font-weight:800;color:var(--brown);outline:none}
+input,select{width:100%;border:2px solid var(--brown);border-radius:16px;background:#fff;padding:14px;font-size:16px;font-weight:800;color:var(--brown);outline:none}
 .wide{width:100%;margin-top:20px;padding:16px}
-.qr{width:190px;height:190px;margin:8px auto 16px;border:3px solid var(--brown);border-radius:0;background:
+.qr{width:190px;height:190px;margin:8px auto 16px;border:3px solid var(--brown);border-radius:24px;background:
  conic-gradient(from 90deg at 20% 20%,var(--brown) 90deg,transparent 0) 0 0/46px 46px,
  conic-gradient(from 90deg at 80% 20%,var(--brown) 90deg,transparent 0) 100% 0/46px 46px,
  conic-gradient(from 90deg at 20% 80%,var(--brown) 90deg,transparent 0) 0 100%/46px 46px,
  repeating-conic-gradient(var(--brown) 0 25%,#fff 0 50%) 50%/24px 24px;background-color:#fff}
 .center{text-align:center;word-break:break-all;font-weight:800}
 .swapbox{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
-.flip{width:44px;height:44px;border-radius:0;padding:0}
+.flip{width:44px;height:44px;border-radius:50%;padding:0}
 .row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1.5px solid var(--line);font-weight:900}
 .row:last-child{border:0}
-.toggle{width:56px;height:32px;border-radius:0;padding:3px;box-shadow:none}
-.toggle i{display:block;width:22px;height:22px;border-radius:0;background:var(--brown);transition:.2s}
+.toggle{width:56px;height:32px;border-radius:999px;padding:3px;box-shadow:none}
+.toggle i{display:block;width:22px;height:22px;border-radius:50%;background:var(--brown);transition:.2s}
 .toggle.on{background:var(--red)}.toggle.on i{transform:translateX(24px);background:#fff}
-nav{position:fixed;z-index:2;border-radius:0;left:50%;transform:translateX(-50%);bottom:16px;width:min(430px,calc(100% - 32px));display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--paper);border:2px solid var(--brown);border-radius:0;padding:8px;box-shadow:none}
-nav button{border:0;box-shadow:none;background:transparent;padding:9px 4px;font-size:13px}
+nav{position:fixed;z-index:2;border-radius:32px;left:50%;transform:translateX(-50%);bottom:16px;width:min(430px,calc(100% - 32px));display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--paper);border:2px solid var(--brown);border-radius:32px;padding:8px;box-shadow:0 4px 0 var(--brown)}
+nav button{border:0;border-radius:24px;box-shadow:none;background:transparent;padding:9px 4px;font-size:13px}
 nav button.on{background:var(--brown);color:var(--cream)}
-.toast{position:fixed;z-index:3;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--brown);color:var(--cream);border-radius:0;padding:10px 16px;font-weight:900;opacity:0;pointer-events:none;transition:.2s}
+.toast{position:fixed;z-index:3;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--brown);color:var(--cream);border-radius:999px;padding:10px 16px;font-weight:900;opacity:0;pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;background:#fff;overflow:hidden}summary{padding:14px;font-weight:950;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right}details[open] summary:after{content:"–"}.setbody{border-top:1.5px solid var(--line);padding:2px 14px 14px}.setbody .row{gap:12px}.setbody select{width:128px;padding:9px}.setbody input{padding:11px}.mini{padding:9px 12px;font-size:13px}.listrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1.5px solid var(--line);font-weight:800;word-break:break-all}.note{font-size:12px;font-weight:700;opacity:.7;padding-top:10px}body.dark{--cream:#2b1a12;--paper:#3a2418;--brown:#f7ead7;--line:#6b4630}body.dark input,body.dark select,body.dark details{background:#24150e;color:#f7ead7}body.dark .chainopt.on,body.dark .tabs button.on,body.dark nav button.on{background:#f7ead7;color:#2b1a12}
 @media(min-width:760px){main{max-width:520px;padding-top:34px}.balance{font-size:56px}}
 </style></head><body>
 <main>
-<header><img src="assets/tilas-logo.png" alt="TILAS"><button class="gear" data-go="settings" aria-label="Settings">⚙</button></header>
+<header><img src="assets/tilas-logo.png" alt="TILAS"><div class="chainwrap"><button class="chainbtn" id="chainBtn" aria-haspopup="true" aria-expanded="false"></button><div class="chainmenu" id="chainMenu" role="menu"></div></div></header>
 
 <section class="view on" id="home">
- <div class="chains" id="chains"></div>
  <div class="card">
   <div class="addr" id="addr">sanubari.up · 0x8a0b…9fa27e</div>
   <div class="balance" id="balance">$0</div>
   <div class="change" id="change">▲ 2.4% today</div>
   <div class="actions">
-   <button data-go="send"><span>↑</span>Send</button>
-   <button data-go="receive"><span>↓</span>Receive</button>
-   <button class="primary" data-go="swap"><span>⇄</span>Swap</button>
+   <button data-go="send"><span>↑</span><b data-i18n="send">Send</b></button>
+   <button data-go="receive"><span>↓</span><b data-i18n="receive">Receive</b></button>
+   <button class="primary" data-go="swap"><span>↔</span><b data-i18n="market">Market</b></button>
   </div>
  </div>
  <div class="tabs"><button class="on" data-tab="tokens">Tokens</button><button data-tab="activity">Activity</button></div>
  <div class="assets" id="assets"></div>
  <div class="activity" id="activity">
-  <div class="act"><div class="coin red">⇄</div><div class="grow"><b>Swap</b><small>GIWA · today</small></div><div class="amt"><b>+1,036,000 mKRW</b></div></div>
+  <div class="act"><div class="coin red">↔</div><div class="grow"><b>Market</b><small>GIWA · today</small></div><div class="amt"><b>+1,036,000 mKRW</b></div></div>
   <div class="act"><div class="coin">↓</div><div class="grow"><b>Receive</b><small>Solana · yesterday</small></div><div class="amt"><b>+2.80 SOL</b></div></div>
   <div class="act"><div class="coin dark">↑</div><div class="grow"><b>Send</b><small>Base · yesterday</small></div><div class="amt"><b>-0.05 ETH</b></div></div>
  </div>
@@ -100,23 +103,65 @@ nav button.on{background:var(--brown);color:var(--cream)}
  <div class="qr"></div><div class="center" id="recvAddr">0x8a0b027d178129476fecc38f0293caf92c9fa27e</div>
  <button class="wide primary" id="copy">Copy</button></div></section>
 
-<section class="view" id="swap"><div class="panel"><h1>Swap</h1>
+<section class="view" id="swap"><div class="panel"><h1>Market</h1>
  <label>CHAIN</label><select id="swapChain"></select>
  <div class="swapbox"><div><label>FROM</label><select id="fromTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div>
- <button class="flip" id="flip">⇄</button>
+ <button class="flip" id="flip">↔</button>
  <div><label>TO</label><select id="toTok"><option>USDC</option><option>ETH</option><option>SOL</option><option>mKRW</option></select></div></div>
  <label>AMOUNT</label><input id="swapAmt" inputmode="decimal" value="0.01">
  <div class="row"><span>Receive</span><span id="quote">—</span></div>
- <button class="wide primary" data-toast="Demo only">Swap</button></div></section>
+ <button class="wide primary" data-toast="Demo only">Market</button></div></section>
 
-<section class="view" id="settings"><div class="panel"><h1>Settings</h1>
- <div class="row"><span>Hide balance</span><button class="toggle" data-set="hide"><i></i></button></div>
- <div class="row"><span>Testnet</span><button class="toggle on" data-set="testnet"><i></i></button></div>
- <div class="row"><span>Notifications</span><button class="toggle" data-set="notify"><i></i></button></div>
- <div class="row"><span>Currency</span><select id="currency" style="width:110px;padding:9px"><option>USD</option><option>KRW</option><option>IDR</option></select></div>
+<section class="view" id="settings"><div class="panel"><h1 data-i18n="settings">Settings</h1>
+<details open><summary>General</summary><div class="setbody">
+ <div class="row"><span>Language</span><select id="language"><option value="en">English</option><option value="id">Indonesia</option><option value="ko">한국어</option></select></div>
+ <div class="row"><span>Currency</span><select id="currency"><option>USD</option><option>KRW</option><option>IDR</option></select></div>
+ <div class="row"><span>Hide balance</span><button class="toggle" data-set="hide" aria-label="Hide balance"><i></i></button></div>
+ <div class="row"><span>Theme</span><select id="theme"><option value="cream">Cream</option><option value="brown">Brown</option></select></div>
+ <div class="row"><span>Analytics</span><button class="toggle" data-set="analytics" aria-label="Analytics"><i></i></button></div>
+</div></details>
+<details><summary>Wallets</summary><div class="setbody">
+ <label>Wallet name</label><input id="walletName" value="TILAS Wallet">
+ <div class="row"><span>Backup</span><button class="mini" data-demo="Demo backup">Check</button></div>
+ <div class="row"><span>Create / Import</span><button class="mini" data-demo="Demo only">Open</button></div>
+ <div class="row"><span>Ledger</span><button class="mini" data-demo="Demo only">Connect</button></div>
+ <label>Watch address</label><input id="watchInput" placeholder="0x… / name.up.id"><button class="wide" id="watchAdd">Add watch</button><div id="watchList"></div>
+</div></details>
+<details><summary>Networks</summary><div class="setbody">
+ <div class="row"><span>Active</span><select id="activeNetwork"></select></div>
+ <div class="row"><span>Testnet mode</span><button class="toggle on" data-set="testnet" aria-label="Testnet mode"><i></i></button></div>
+ <label>Custom network</label><input id="netName" placeholder="Name"><input id="netRpc" placeholder="RPC URL" style="margin-top:8px"><input id="netChain" placeholder="Chain ID" inputmode="numeric" style="margin-top:8px"><input id="netSymbol" placeholder="Symbol" style="margin-top:8px"><button class="wide" id="netAdd">Add network</button><div id="netList"></div>
+</div></details>
+<details><summary>Security</summary><div class="setbody">
+ <div class="row"><span>Auto-lock</span><select id="autoLock"><option>1 min</option><option>5 min</option><option>15 min</option><option>Never</option></select></div>
+ <div class="row"><span>Passcode / Biometrics</span><button class="toggle" data-set="biometric" aria-label="Passcode biometrics"><i></i></button></div>
+ <div class="row"><span>Phishing protection</span><button class="toggle on" data-set="phishing" aria-label="Phishing protection"><i></i></button></div>
+ <div class="row"><span>Transaction simulation</span><button class="toggle on" data-set="simulation" aria-label="Transaction simulation"><i></i></button></div>
+ <div class="row"><span>Approvals</span><button class="mini" data-demo="No approvals">Review</button></div>
+</div></details>
+<details><summary>Connected sites</summary><div class="setbody"><div id="siteList"></div>
+ <div class="row"><span>MetaMask mode</span><button class="toggle" data-set="metamaskMode" aria-label="MetaMask mode"><i></i></button></div>
+ <div class="note">Disconnect does not revoke onchain approvals.</div>
+</div></details>
+<details><summary>Notifications</summary><div class="setbody">
+ <div class="row"><span>Activity</span><button class="toggle on" data-set="notify" aria-label="Activity notifications"><i></i></button></div>
+ <div class="row"><span>Positions</span><button class="toggle" data-set="notifyPositions" aria-label="Position notifications"><i></i></button></div>
+ <div class="row"><span>Watch wallets</span><button class="toggle" data-set="notifyWatch" aria-label="Watch wallet notifications"><i></i></button></div>
+</div></details>
+<details><summary>Developer</summary><div class="setbody">
+ <label>RPC</label><input id="rpcInput" placeholder="https://…">
+ <button class="wide" id="exportSet">Export settings</button>
+ <button class="wide" id="resetSet">Reset defaults</button>
+ <button class="wide primary" id="eraseSet">Erase data</button>
+</div></details>
+<details><summary>About</summary><div class="setbody">
+ <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
+ <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
+ <div class="row"><span>Version</span><b>0.4.4 demo</b></div>
+</div></details>
 </div></section>
 </main>
-<nav><button class="on" data-go="home">⌂<br>Home</button><button data-go="swap">⇄<br>Swap</button><button data-go="settings">⚙<br>Settings</button></nav>
+<nav><button class="on" data-go="home">⌂<br><span data-i18n="home">Home</span></button><button data-go="swap">↔<br><span data-i18n="market">Market</span></button><button data-go="settings">⚙<br><span data-i18n="settings">Settings</span></button></nav>
 <div class="toast" id="toast"></div>
 <script>
 const CHAINS=[
@@ -132,21 +177,30 @@ const ASSETS=[
  {sym:"USDC",name:"Arbitrum",chain:"arbitrum",amt:"388.40 USDC",usd:388.40,icon:"$",cls:"red"},
  {sym:"SOL",name:"Solana",chain:"solana",amt:"2.80 SOL",usd:421.00,icon:"◎",cls:"dark"},
  {sym:"mKRW",name:"GIWA",chain:"giwa",amt:"1,036,000 mKRW",usd:154.20,icon:"₩",cls:"red"}];
+
+const CHAIN_ICONS={
+all:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#5b3423"/><rect x="6" y="6" width="8" height="8" fill="#f7ead7"/><rect x="18" y="6" width="8" height="8" fill="#c8102e"/><rect x="6" y="18" width="8" height="8" fill="#0052ff"/><rect x="18" y="18" width="8" height="8" fill="#14f195"/></svg>',
+ethereum:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#627eea"/><path d="M16 4 24 16 16 21 8 16Z" fill="#fff"/><path d="M16 23 24 18 16 28 8 18Z" fill="#dbe3ff"/></svg>',
+base:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#0052ff"/><rect x="7" y="7" width="18" height="18" fill="#fff"/><rect x="17" y="13" width="8" height="6" fill="#0052ff"/></svg>',
+arbitrum:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#213147"/><path d="M16 5 27 27h-6l-5-11-5 11H5Z" fill="#fff"/><path d="m16 16 3 7h-6Z" fill="#28a0f0"/></svg>',
+solana:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#111"/><path d="M9 7h17l-4 5H5Z" fill="#14f195"/><path d="M9 14h17l-4 5H5Z" fill="#7c5cff"/><path d="M9 21h17l-4 5H5Z" fill="#00c2ff"/></svg>',
+giwa:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#c8102e"/><path d="M4 14Q10 7 16 13Q22 7 28 14L25 17Q21 12 16 17Q11 12 7 17Z" fill="#fff"/><rect x="14" y="17" width="4" height="9" fill="#fff"/></svg>'};
 let chain="all",hide=false,currency="USD";
 let saved={};try{saved=JSON.parse(localStorage.getItem("tilas")||"{}")}catch(e){}
 hide=!!saved.hide;currency=saved.currency||"USD";
-function saveSet(){try{const o={hide,currency};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
+function saveSet(){try{const o={...saved,hide,currency};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));saved=o;localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
 const RATES={USD:["$",1],KRW:["₩",1380],IDR:["Rp",16200]};
 const $=id=>document.getElementById(id);
 function money(v){const[s,r]=RATES[currency];return hide?"••••••":s+Math.round(v*r).toLocaleString("en-US")}
 function render(){
- $("chains").innerHTML=CHAINS.map(c=>`<button class="chain ${c.id===chain?"on":""}" data-chain="${c.id}">${c.name}</button>`).join("");
  const c=CHAINS.find(x=>x.id===chain);
+ $("chainBtn").innerHTML=`<span class="cicon">${CHAIN_ICONS[c.id]||CHAIN_ICONS.all}</span><span>${c.name}</span><span aria-hidden="true">⌄</span>`;
+ $("chainMenu").innerHTML=CHAINS.map(x=>`<button class="chainopt ${x.id===chain?"on":""}" data-chain="${x.id}" aria-pressed="${x.id===chain}"><span class="cicon">${CHAIN_ICONS[x.id]||CHAIN_ICONS.all}</span><span>${x.name}</span></button>`).join("");
  $("addr").textContent=c.addr;$("balance").textContent=money(c.bal);$("change").textContent=c.chg;
  $("change").style.color=c.chg.startsWith("▼")?"#c8102e":"#178a4c";
  const list=ASSETS.filter(a=>chain==="all"||a.chain===chain);
  $("assets").innerHTML=list.map(a=>`<div class="asset"><div class="coin ${a.cls}">${a.icon}</div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div><div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd)}</small></div></div>`).join("");
- document.querySelectorAll("[data-chain]").forEach(b=>b.onclick=()=>{chain=b.dataset.chain;render()});
+ document.querySelectorAll("[data-chain]").forEach(b=>b.onclick=()=>{chain=b.dataset.chain;$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false");render()});
 }
 function go(id){
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));
@@ -167,5 +221,32 @@ document.querySelectorAll(".toggle").forEach(t=>{if(t.dataset.set in saved)t.cla
 $("currency").value=currency;
 $("currency").onchange=e=>{currency=e.target.value;render();saveSet()};
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));$("assets").style.display=b.dataset.tab==="tokens"?"block":"none";$("activity").classList.toggle("on",b.dataset.tab==="activity")});
+
+const I18N={en:{send:"Send",receive:"Receive",market:"Market",home:"Home",settings:"Settings"},id:{send:"Kirim",receive:"Terima",market:"Market",home:"Beranda",settings:"Pengaturan"},ko:{send:"보내기",receive:"받기",market:"마켓",home:"홈",settings:"설정"}};
+function applyLang(v){document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=I18N[v][e.dataset.i18n]||e.textContent);saved.language=v;saveSet()}
+$("language").value=saved.language||"en";applyLang($("language").value);$("language").onchange=e=>{applyLang(e.target.value);toast("Saved")};
+$("theme").value=saved.theme||"cream";document.body.classList.toggle("dark",$("theme").value==="brown");
+$("theme").onchange=e=>{saved.theme=e.target.value;document.body.classList.toggle("dark",e.target.value==="brown");saveSet();toast("Saved")};
+$("walletName").value=saved.walletName||"TILAS Wallet";$("walletName").onchange=e=>{saved.walletName=e.target.value;saveSet();toast("Saved")};
+$("autoLock").value=saved.autoLock||"5 min";$("autoLock").onchange=e=>{saved.autoLock=e.target.value;saveSet();toast("Saved")};
+$("rpcInput").value=saved.rpc||"";$("rpcInput").onchange=e=>{saved.rpc=e.target.value;saveSet();toast("Saved")};
+document.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>toast(b.dataset.demo));
+let watch=saved.watch||[];
+function renderWatch(){$("watchList").innerHTML=watch.map((w,i)=>`<div class="listrow"><span>${w}</span><button class="mini" data-watch-del="${i}">Remove</button></div>`).join("");document.querySelectorAll("[data-watch-del]").forEach(b=>b.onclick=()=>{watch.splice(+b.dataset.watchDel,1);saved.watch=watch;saveSet();renderWatch()})}
+$("watchAdd").onclick=()=>{const v=$("watchInput").value.trim();if(!v)return toast("Enter address");watch.push(v);saved.watch=watch;saveSet();$("watchInput").value="";renderWatch();toast("Saved")};renderWatch();
+let customNets=saved.customNets||[];
+customNets.forEach(n=>{if(!CHAINS.find(c=>c.id===n.id))CHAINS.push({id:n.id,name:n.name,addr:n.symbol+" · chain "+n.chainId,bal:0,chg:"▲ 0% today"})});
+function renderNets(){$("activeNetwork").innerHTML=CHAINS.slice(1).map(c=>`<option value="${c.id}">${c.name}</option>`).join("");$("activeNetwork").value=chain==="all"?"ethereum":chain;$("netList").innerHTML=customNets.map((n,i)=>`<div class="listrow"><span>${n.name} · ${n.chainId}</span><button class="mini" data-net-del="${i}">Remove</button></div>`).join("");document.querySelectorAll("[data-net-del]").forEach(b=>b.onclick=()=>{const n=customNets.splice(+b.dataset.netDel,1)[0];const ix=CHAINS.findIndex(c=>c.id===n.id);if(ix>0)CHAINS.splice(ix,1);if(chain===n.id)chain="all";saved.customNets=customNets;saveSet();renderNets();render()})}
+$("activeNetwork").onchange=e=>{chain=e.target.value;render();toast("Saved")};
+$("netAdd").onclick=()=>{const name=$("netName").value.trim(),rpc=$("netRpc").value.trim(),chainId=$("netChain").value.trim(),symbol=$("netSymbol").value.trim()||"ETH";if(!name||!rpc||!chainId)return toast("Fill network");const n={id:"custom-"+Date.now(),name,rpc,chainId,symbol};customNets.push(n);CHAINS.push({id:n.id,name,addr:symbol+" · chain "+chainId,bal:0,chg:"▲ 0% today"});saved.customNets=customNets;saveSet();renderNets();render();toast("Saved")};
+renderNets();render();
+$("chainBtn").onclick=e=>{e.stopPropagation();const m=$("chainMenu");m.classList.toggle("open");$("chainBtn").setAttribute("aria-expanded",m.classList.contains("open"))};
+document.addEventListener("click",e=>{if(!$("chainMenu").contains(e.target)){$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false")}});
+let sites=saved.sites||["app.uniswap.org","opensea.io","giwa.io"];
+function renderSites(){$("siteList").innerHTML=sites.length?sites.map((x,i)=>`<div class="listrow"><span>${x}</span><button class="mini" data-site-del="${i}">Disconnect</button></div>`).join(""):'<div class="note">No connected sites</div>';document.querySelectorAll("[data-site-del]").forEach(b=>b.onclick=()=>{sites.splice(+b.dataset.siteDel,1);saved.sites=sites;saveSet();renderSites();toast("Disconnected")})}
+renderSites();
+$("exportSet").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(saved,null,2)],{type:"application/json"}));a.download="tilas-settings.json";a.click();toast("Exported")};
+$("resetSet").onclick=()=>{localStorage.removeItem("tilas");location.reload()};
+$("eraseSet").onclick=()=>{localStorage.removeItem("tilas");toast("Erased");setTimeout(()=>location.reload(),500)};
 render();quote();
 </script></body></html>
