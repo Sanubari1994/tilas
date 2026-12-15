@@ -41,7 +41,7 @@ button:active{background:var(--cream)}.primary:active{background:#a50d26}
 .addr{font-size:12px;font-weight:800;opacity:.75}
 .balance{font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:8px 0 4px}
 .change{font-size:13px;font-weight:900;color:#178a4c}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 .actions button{border-radius:22px;padding:15px 4px}.actions span{display:block;font-size:20px;margin-bottom:3px}
 h2{font-size:15px;letter-spacing:2px;margin:24px 2px 8px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 10px}
@@ -80,6 +80,17 @@ input,select{width:100%;border:2px solid var(--brown);border-radius:16px;backgro
 .toast{position:fixed;z-index:3;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--brown);color:var(--cream);border-radius:999px;padding:10px 16px;font-weight:900;opacity:0;pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;background:#fff;overflow:hidden}summary{padding:14px;font-weight:950;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right}details[open] summary:after{content:"–"}.setbody{border-top:1.5px solid var(--line);padding:2px 14px 14px}.setbody .row{gap:12px}.setbody select{width:128px;padding:9px}.setbody input{padding:11px}.mini{padding:9px 12px;font-size:13px}.listrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1.5px solid var(--line);font-weight:800;word-break:break-all}.note{font-size:12px;font-weight:700;opacity:.7;padding-top:10px}body.dark{--cream:#2b1a12;--paper:#3a2418;--brown:#f7ead7;--line:#6b4630}body.dark input,body.dark select,body.dark details{background:#24150e;color:#f7ead7}body.dark .chainopt.on,body.dark .tabs button.on{background:#f7ead7;color:#2b1a12}
+.browserbar{display:grid;grid-template-columns:38px 38px 38px 1fr 52px;gap:7px;align-items:center}
+.browserbar button{height:46px;padding:0;border-radius:16px;font-size:18px}
+.browserbar button:disabled{opacity:.35;box-shadow:none;cursor:default}
+.browserbar input{height:46px;padding:10px 12px;font-size:14px;min-width:0}
+.browsertools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.browsertools button{padding:9px 13px;font-size:13px;box-shadow:0 2px 0 var(--brown)}
+.framewrap{border:2px solid var(--brown);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 0 var(--brown)}
+#browserFrame{display:block;width:100%;height:56vh;min-height:380px;border:0;background:#fff}
+.browsernote{font-size:12px;font-weight:800;opacity:.75;margin-top:10px;line-height:1.5}
+.favrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.favrow::-webkit-scrollbar{display:none}
+.favrow button{flex:0 0 auto;padding:9px 13px;font-size:13px;box-shadow:0 2px 0 var(--brown)}
 @media(min-width:760px){main{max-width:520px;padding-top:34px}.balance{font-size:56px}}
 </style></head><body>
 <main>
@@ -94,6 +105,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
   </div><div class="chainwrap"><button class="chainbtn" id="chainBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select chain"></button><div class="chainmenu" id="chainMenu" role="menu"></div></div></div>
   <div class="actions">
    <button data-go="send"><span>↑</span><b data-i18n="send">Send</b></button>
+   <button data-go="browser"><span>◎</span><b data-i18n="browser">Browser</b></button>
    <button data-go="receive"><span>↓</span><b data-i18n="receive">Receive</b></button>
    <button class="primary" data-go="swap"><span>↔</span><b data-i18n="market">Market</b></button>
   </div>
@@ -104,14 +116,15 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
   <div class="act"><div class="coin red">↔</div><div class="grow"><b>Market</b><small>GIWA · today</small></div><div class="amt"><b>+1,036,000 mKRW</b></div></div>
   <div class="act"><div class="coin">↓</div><div class="grow"><b>Receive</b><small>Solana · yesterday</small></div><div class="amt"><b>+2.80 SOL</b></div></div>
   <div class="act"><div class="coin dark">↑</div><div class="grow"><b>Send</b><small>Base · yesterday</small></div><div class="amt"><b>-0.05 ETH</b></div></div>
+  <div class="act"><div class="coin red">◎</div><div class="grow"><b>Live GIWA read</b><small id="liveRead">Wallet Agent · tap refresh</small></div><button class="mini" id="liveBtn">Refresh</button></div>
  </div>
 </section>
 
 <section class="view" id="send"><div class="panel"><button class="back" data-go="home">← Home</button><h1>Send</h1>
  <label>CHAIN</label><select id="sendChain"></select>
- <label>TO</label><input placeholder="0x… / name.up.id">
- <label>AMOUNT</label><input inputmode="decimal" placeholder="0.00">
- <button class="wide primary" data-toast="Demo only">Send</button></div></section>
+ <label>TO</label><input id="sendTo" placeholder="0x… / name.up.id">
+ <label>AMOUNT</label><input id="sendAmt" inputmode="decimal" placeholder="0.00">
+ <button class="wide primary" id="sendBtn">Send</button></div></section>
 
 <section class="view" id="receive"><div class="panel"><button class="back" data-go="home">← Home</button><h1>Receive</h1>
  <div class="qr"></div><div class="center" id="recvAddr">0x8a0b027d178129476fecc38f0293caf92c9fa27e</div>
@@ -125,6 +138,25 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
  <label>AMOUNT</label><input id="swapAmt" inputmode="decimal" value="0.01">
  <div class="row"><span>Receive</span><span id="quote">—</span></div>
  <button class="wide primary" data-toast="Demo only">Market</button></div></section>
+
+<section class="view" id="browser"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="browser">Browser</h1>
+ <form class="browserbar" id="browserForm">
+  <button type="button" id="browserBack" aria-label="Back">‹</button>
+  <button type="button" id="browserForward" aria-label="Forward">›</button>
+  <button type="button" id="browserReload" aria-label="Reload">↻</button>
+  <input id="browserAddr" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Search or enter URL" aria-label="Search or enter URL">
+  <button class="primary" type="submit" aria-label="Go">Go</button>
+ </form>
+ <div class="browsertools">
+  <button type="button" id="browserHome">⌂ Start</button>
+  <button type="button" id="browserStar">☆ Bookmark</button>
+  <button type="button" id="browserConnect">Connect</button>
+  <button type="button" id="browserExternal">Open external ↗</button>
+ </div>
+ <div class="favrow" id="browserFavs"></div>
+ <div class="framewrap"><iframe id="browserFrame" title="TILAS Browser" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+ <div class="browsernote" id="browserNote">Demo browser. Some sites block in-app frames — use Open external if the page stays blank. Never enter a seed phrase.</div>
+</div></section>
 
 <section class="view" id="settings"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="settings">Settings</h1>
 <details open><summary>General</summary><div class="setbody">
@@ -162,6 +194,11 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
  <div class="row"><span>Positions</span><button class="toggle" data-set="notifyPositions" aria-label="Position notifications"><i></i></button></div>
  <div class="row"><span>Watch wallets</span><button class="toggle" data-set="notifyWatch" aria-label="Watch wallet notifications"><i></i></button></div>
 </div></details>
+<details><summary>Browser</summary><div class="setbody">
+ <div class="row"><span>Search engine</span><select id="searchEngine"><option value="bing">Bing</option><option value="duck">DuckDuckGo</option><option value="google">Google</option></select></div>
+ <div class="row"><span>Open links in app</span><button class="toggle on" data-set="browserInApp" aria-label="Open links in app"><i></i></button></div>
+ <button class="wide" id="clearBrowser">Clear browser history</button>
+</div></details>
 <details><summary>Developer</summary><div class="setbody">
  <label>RPC</label><input id="rpcInput" placeholder="https://…">
  <button class="wide" id="exportSet">Export settings</button>
@@ -171,7 +208,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 <details><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>Version</span><b>0.4.6 demo</b></div>
+ <div class="row"><span>Version</span><b>0.5.0 demo</b></div>
 </div></details>
 </div></section>
 </main>
@@ -208,7 +245,7 @@ let saved={};try{saved=JSON.parse(localStorage.getItem("tilas")||"{}")}catch(e){
 hide=!!saved.hide;currency=saved.currency||"USD";account=saved.account||"tilas";if(!ACCOUNTS.find(a=>a.id===account))account="tilas";
 function saveSet(){try{const o={...saved,hide,currency,account};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));saved=o;localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
 const RATES={USD:["$",1],KRW:["₩",1380],IDR:["Rp",16200]};
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function money(v){const[s,r]=RATES[currency];return hide?"••••••":s+Math.round(v*r).toLocaleString("en-US")}
 function render(){
  const c=CHAINS.find(x=>x.id===chain),ac=ACCOUNTS.find(a=>a.id===account);
@@ -223,10 +260,11 @@ function render(){
  document.querySelectorAll("[data-acct-action]").forEach(b=>b.onclick=()=>{const act=b.dataset.acctAction;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");go("settings");$("walletsDetails").open=true;if(act==="watch")setTimeout(()=>$("watchInput").focus(),80);toast(act==="add"?"Add account · demo":act==="import"?"Import wallet · demo":act==="watch"?"Watch address":"Manage wallets")});
  $("chainBtn").innerHTML=`<span class="cicon">${CHAIN_ICONS[c.id]||CHAIN_ICONS.all}</span><span>${c.name}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
  $("chainMenu").innerHTML=CHAINS.map(x=>`<button class="chainopt ${x.id===chain?"on":""}" data-chain="${x.id}" aria-pressed="${x.id===chain}"><span class="cicon">${CHAIN_ICONS[x.id]||CHAIN_ICONS.all}</span><span>${x.name}</span></button>`).join("");
- $("balance").textContent=money(c.bal*ac.scale);$("change").textContent=c.chg;
+ $("recvAddr").textContent=chain==="solana"||account==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":"0x8a0b027d178129476fecc38f0293caf92c9fa27e";$("balance").textContent=money(c.bal*ac.scale);$("change").textContent=c.chg;
  $("change").style.color=c.chg.startsWith("▼")?"#c8102e":"#178a4c";
  const list=ASSETS.filter(a=>chain==="all"||a.chain===chain);
- $("assets").innerHTML=list.map(a=>`<div class="asset"><div class="coin ${a.cls}">${a.icon}</div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div><div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd*ac.scale)}</small></div></div>`).join("");
+ $("assets").innerHTML=list.map(a=>`<div class="asset" data-asset="${a.sym}" role="button" tabindex="0" aria-label="Market ${a.sym}"><div class="coin ${a.cls}">${a.icon}</div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div><div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd*ac.scale)}</small></div></div>`).join("");
+ document.querySelectorAll("[data-asset]").forEach(el=>{const open=()=>{const sym=el.dataset.asset;if(PRICES[sym]){$("fromTok").value=sym;$("toTok").value=sym==="USDC"?"ETH":"USDC";quote()}go("swap")};el.onclick=open;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}});
  document.querySelectorAll("[data-chain]").forEach(b=>b.onclick=()=>{chain=b.dataset.chain;$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false");render()});
 }
 function go(id){
@@ -248,7 +286,7 @@ $("currency").value=currency;
 $("currency").onchange=e=>{currency=e.target.value;render();saveSet()};
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));$("assets").style.display=b.dataset.tab==="tokens"?"block":"none";$("activity").classList.toggle("on",b.dataset.tab==="activity")});
 
-const I18N={en:{send:"Send",receive:"Receive",market:"Market",home:"Home",settings:"Settings"},id:{send:"Kirim",receive:"Terima",market:"Market",home:"Beranda",settings:"Pengaturan"},ko:{send:"보내기",receive:"받기",market:"마켓",home:"홈",settings:"설정"}};
+const I18N={en:{send:"Send",receive:"Receive",market:"Market",browser:"Browser",home:"Home",settings:"Settings"},id:{send:"Kirim",receive:"Terima",market:"Market",browser:"Browser",home:"Beranda",settings:"Pengaturan"},ko:{send:"보내기",receive:"받기",market:"마켓",browser:"브라우저",home:"홈",settings:"설정"}};
 function applyLang(v){document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=I18N[v][e.dataset.i18n]||e.textContent);saved.language=v;saveSet()}
 $("language").value=saved.language||"en";applyLang($("language").value);$("language").onchange=e=>{applyLang(e.target.value);toast("Saved")};
 $("theme").value=saved.theme||"cream";document.body.classList.toggle("dark",$("theme").value==="brown");
@@ -258,11 +296,11 @@ $("autoLock").value=saved.autoLock||"5 min";$("autoLock").onchange=e=>{saved.aut
 $("rpcInput").value=saved.rpc||"";$("rpcInput").onchange=e=>{saved.rpc=e.target.value;saveSet();toast("Saved")};
 document.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>toast(b.dataset.demo));
 let watch=saved.watch||[];
-function renderWatch(){$("watchList").innerHTML=watch.map((w,i)=>`<div class="listrow"><span>${w}</span><button class="mini" data-watch-del="${i}">Remove</button></div>`).join("");document.querySelectorAll("[data-watch-del]").forEach(b=>b.onclick=()=>{watch.splice(+b.dataset.watchDel,1);saved.watch=watch;saveSet();renderWatch()})}
+function renderWatch(){$("watchList").innerHTML=watch.map((w,i)=>`<div class="listrow"><span>${esc(w)}</span><button class="mini" data-watch-del="${i}">Remove</button></div>`).join("");document.querySelectorAll("[data-watch-del]").forEach(b=>b.onclick=()=>{watch.splice(+b.dataset.watchDel,1);saved.watch=watch;saveSet();renderWatch()})}
 $("watchAdd").onclick=()=>{const v=$("watchInput").value.trim();if(!v)return toast("Enter address");watch.push(v);saved.watch=watch;saveSet();$("watchInput").value="";renderWatch();toast("Saved")};renderWatch();
 let customNets=saved.customNets||[];
 customNets.forEach(n=>{if(!CHAINS.find(c=>c.id===n.id))CHAINS.push({id:n.id,name:n.name,addr:n.symbol+" · chain "+n.chainId,bal:0,chg:"▲ 0% today"})});
-function renderNets(){$("activeNetwork").innerHTML=CHAINS.slice(1).map(c=>`<option value="${c.id}">${c.name}</option>`).join("");$("activeNetwork").value=chain==="all"?"ethereum":chain;$("netList").innerHTML=customNets.map((n,i)=>`<div class="listrow"><span>${n.name} · ${n.chainId}</span><button class="mini" data-net-del="${i}">Remove</button></div>`).join("");document.querySelectorAll("[data-net-del]").forEach(b=>b.onclick=()=>{const n=customNets.splice(+b.dataset.netDel,1)[0];const ix=CHAINS.findIndex(c=>c.id===n.id);if(ix>0)CHAINS.splice(ix,1);if(chain===n.id)chain="all";saved.customNets=customNets;saveSet();renderNets();render()})}
+function renderNets(){$("activeNetwork").innerHTML=CHAINS.slice(1).map(c=>`<option value="${c.id}">${c.name}</option>`).join("");$("activeNetwork").value=chain==="all"?"ethereum":chain;$("netList").innerHTML=customNets.map((n,i)=>`<div class="listrow"><span>${esc(n.name)} · ${esc(n.chainId)}</span><button class="mini" data-net-del="${i}">Remove</button></div>`).join("");document.querySelectorAll("[data-net-del]").forEach(b=>b.onclick=()=>{const n=customNets.splice(+b.dataset.netDel,1)[0];const ix=CHAINS.findIndex(c=>c.id===n.id);if(ix>0)CHAINS.splice(ix,1);if(chain===n.id)chain="all";saved.customNets=customNets;saveSet();renderNets();render()})}
 $("activeNetwork").onchange=e=>{chain=e.target.value;render();toast("Saved")};
 $("netAdd").onclick=()=>{const name=$("netName").value.trim(),rpc=$("netRpc").value.trim(),chainId=$("netChain").value.trim(),symbol=$("netSymbol").value.trim()||"ETH";if(!name||!rpc||!chainId)return toast("Fill network");const n={id:"custom-"+Date.now(),name,rpc,chainId,symbol};customNets.push(n);CHAINS.push({id:n.id,name,addr:symbol+" · chain "+chainId,bal:0,chg:"▲ 0% today"});saved.customNets=customNets;saveSet();renderNets();render();toast("Saved")};
 renderNets();render();
@@ -270,10 +308,87 @@ $("chainBtn").onclick=e=>{e.stopPropagation();const m=$("chainMenu");m.classList
 $("acctBtn").onclick=e=>{e.stopPropagation();const m=$("acctMenu");m.classList.toggle("open");$("acctBtn").setAttribute("aria-expanded",m.classList.contains("open"));$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false")};
 document.addEventListener("click",e=>{if(!$("chainMenu").contains(e.target)){$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false")}if(!$("acctMenu").contains(e.target)){$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false")}});
 let sites=saved.sites||["app.uniswap.org","opensea.io","giwa.io"];
-function renderSites(){$("siteList").innerHTML=sites.length?sites.map((x,i)=>`<div class="listrow"><span>${x}</span><button class="mini" data-site-del="${i}">Disconnect</button></div>`).join(""):'<div class="note">No connected sites</div>';document.querySelectorAll("[data-site-del]").forEach(b=>b.onclick=()=>{sites.splice(+b.dataset.siteDel,1);saved.sites=sites;saveSet();renderSites();toast("Disconnected")})}
+function renderSites(){$("siteList").innerHTML=sites.length?sites.map((x,i)=>`<div class="listrow"><span>${esc(x)}</span><button class="mini" data-site-del="${i}">Disconnect</button></div>`).join(""):'<div class="note">No connected sites</div>';document.querySelectorAll("[data-site-del]").forEach(b=>b.onclick=()=>{sites.splice(+b.dataset.siteDel,1);saved.sites=sites;saveSet();renderSites();toast("Disconnected")})}
 renderSites();
 $("exportSet").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(saved,null,2)],{type:"application/json"}));a.download="tilas-settings.json";a.click();toast("Exported")};
 $("resetSet").onclick=()=>{localStorage.removeItem("tilas");location.reload()};
 $("eraseSet").onclick=()=>{localStorage.removeItem("tilas");toast("Erased");setTimeout(()=>location.reload(),500)};
+
+// ---- In-app browser (lightweight, iframe + fallback) ----
+const START_HTML="<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><style>body{font-family:Inter,system-ui,sans-serif;background:#fff8ec;color:#5b3423;margin:0;padding:26px}h1{font-size:28px;margin:0 0 8px}p{font-weight:700;opacity:.75;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}a{display:block;background:#f7ead7;border:2px solid #5b3423;border-radius:20px;padding:18px;color:#5b3423;text-decoration:none;font-weight:950;box-shadow:0 3px 0 #5b3423}small{display:block;opacity:.65;margin-top:4px;font-weight:800}</style></head><body><h1>TILAS Browser</h1><p>Search above, or open a dApp.</p><div class=grid><a href='https://app.uniswap.org'>Uniswap<small>Swap</small></a><a href='https://opensea.io'>OpenSea<small>NFT</small></a><a href='https://giwa.io'>GIWA<small>Chain</small></a><a href='https://zerion.io'>Zerion<small>Wallet</small></a></div><p style='margin-top:22px'>Never enter a seed phrase.</p></body></html>";
+const SEARCH={duck:"https://html.duckduckgo.com/html/?q=",bing:"https://www.bing.com/search?q=",google:"https://www.google.com/search?q="};
+let bHist=(saved.browserHistory&&saved.browserHistory.length)?saved.browserHistory:["tilas://start"],bIx=bHist.length-1,bUrl=bHist[bIx],bTimer=null;
+let bookmarks=saved.bookmarks||[{name:"Uniswap",url:"https://app.uniswap.org"},{name:"OpenSea",url:"https://opensea.io"},{name:"GIWA",url:"https://giwa.io"}];
+function normalizeUrl(v){
+ v=(v||"").trim();if(!v)return "tilas://start";
+ if(v==="tilas://start")return v;
+ if(/^https?:\/\//i.test(v))return v;
+ if(/^[^\s]+\.[^\s]{2,}(\/\S*)?$/.test(v))return "https://"+v;
+ return (SEARCH[saved.searchEngine]||SEARCH.bing)+encodeURIComponent(v);
+}
+function hostOf(u){try{return new URL(u).hostname}catch(e){return ""}}
+function renderBrowser(){
+ $("browserAddr").value=bUrl;
+ $("browserBack").disabled=bIx<=0;$("browserForward").disabled=bIx>=bHist.length-1;
+ const marked=bookmarks.some(b=>b.url===bUrl);
+ $("browserStar").textContent=marked?"★ Bookmarked":"☆ Bookmark";
+ const host=hostOf(bUrl);
+ $("browserConnect").textContent=host&&sites.includes(host)?"Connected ✓":"Connect";
+ $("browserFavs").innerHTML=bookmarks.map((b,i)=>`<button type="button" data-fav="${i}">${esc(b.name)}</button>`).join("");
+ document.querySelectorAll("[data-fav]").forEach(el=>el.onclick=()=>navigate(bookmarks[+el.dataset.fav].url));
+}
+function loadFrame(){
+ const f=$("browserFrame");clearTimeout(bTimer);
+ $("browserNote").textContent=bUrl==="tilas://start"?"Demo browser. Some sites block in-app frames — use Open external if the page stays blank. Never enter a seed phrase.":"Loading "+bUrl+" … if it stays blank, the site blocks in-app frames — use Open external.";
+ if(bUrl==="tilas://start"){f.removeAttribute("src");f.srcdoc=START_HTML}
+ else{f.removeAttribute("srcdoc");f.src=bUrl;
+  bTimer=setTimeout(()=>{if(bUrl!=="tilas://start")$("browserNote").textContent="Still blank? "+hostOf(bUrl)+" may block in-app frames (X-Frame-Options). Tap Open external ↗."},4500);}
+ renderBrowser();
+}
+function navigate(v,push=true){
+ const u=normalizeUrl(v);
+ if(push){bHist=bHist.slice(0,bIx+1);if(bHist[bIx]!==u)bHist.push(u);bIx=bHist.length-1;
+  if(bHist.length>50){bHist=bHist.slice(-50);bIx=bHist.length-1}
+  saved.browserHistory=bHist;saveSet();}
+ bUrl=u;loadFrame();
+}
+$("browserFrame").addEventListener("load",()=>{clearTimeout(bTimer);
+ if(bUrl!=="tilas://start")$("browserNote").textContent="Loaded "+hostOf(bUrl)+". Blank page? The site blocks in-app frames — use Open external ↗. Never enter a seed phrase.";});
+$("browserForm").addEventListener("submit",e=>{e.preventDefault();navigate($("browserAddr").value);$("browserAddr").blur()});
+$("browserBack").onclick=()=>{if(bIx>0){bIx--;bUrl=bHist[bIx];saved.browserHistory=bHist;saveSet();loadFrame()}};
+$("browserForward").onclick=()=>{if(bIx<bHist.length-1){bIx++;bUrl=bHist[bIx];loadFrame()}};
+$("browserReload").onclick=()=>loadFrame();
+$("browserHome").onclick=()=>navigate("tilas://start");
+$("browserExternal").onclick=()=>{if(bUrl==="tilas://start")return toast("Enter a URL first");window.open(bUrl,"_blank","noopener,noreferrer")};
+$("browserStar").onclick=()=>{if(bUrl==="tilas://start")return toast("Open a site first");
+ const i=bookmarks.findIndex(b=>b.url===bUrl);
+ if(i>=0){bookmarks.splice(i,1);toast("Bookmark removed")}else{bookmarks.push({name:hostOf(bUrl)||bUrl,url:bUrl});toast("Bookmarked")}
+ saved.bookmarks=bookmarks;saveSet();renderBrowser()};
+$("browserConnect").onclick=()=>{const host=hostOf(bUrl);if(!host)return toast("Open a site first");
+ if(sites.includes(host)){sites=sites.filter(x=>x!==host);toast("Disconnected "+host)}else{sites.push(host);toast("Connected "+host+" · demo")}
+ saved.sites=sites;saveSet();renderSites();renderBrowser()};
+$("searchEngine").value=saved.searchEngine||"bing";
+$("searchEngine").onchange=e=>{saved.searchEngine=e.target.value;saveSet();toast("Saved")};
+$("clearBrowser").onclick=()=>{bHist=[];bIx=-1;saved.browserHistory=[];saveSet();navigate("tilas://start",false);bHist=["tilas://start"];bIx=0;saved.browserHistory=bHist;saveSet();renderBrowser();toast("History cleared")};
+loadFrame();
+// Send validation (demo, no signing)
+$("sendBtn").onclick=()=>{const to=$("sendTo").value.trim(),amt=parseFloat($("sendAmt").value);
+ if(!to)return toast("Enter recipient");
+ if(!(amt>0))return toast("Enter amount");
+ toast("Demo only · no funds sent")};
+
+
+// Live onchain read (GIWA Sepolia, read-only, no signing)
+$("liveBtn").onclick=async()=>{const el=$("liveRead");el.textContent="Reading GIWA Sepolia…";
+ const rpc=async(method,params)=>{const r=await fetch("https://sepolia-rpc.giwa.io",{signal:AbortSignal.timeout(12000),method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();if(j.error)throw new Error(j.error.message||"RPC error");return j.result};
+ try{const addr="0x8a0b027d178129476fecc38f0293caf92c9fa27e";
+  const[eth,mkrw,block]=await Promise.all([rpc("eth_getBalance",[addr,"latest"]),
+   rpc("eth_call",[{to:"0x36223f0ef446f90ed2c9c1fea4100a7df5bfd440",data:"0x70a08231000000000000000000000000"+addr.slice(2)},"latest"]),
+   rpc("eth_blockNumber",[])]);
+  const ethV=Number(BigInt(eth))/1e18,mV=Number(BigInt(mkrw))/1e6;
+  el.textContent=ethV.toFixed(6)+" ETH · "+Math.round(mV).toLocaleString("en-US")+" mKRW · block "+Number(BigInt(block)).toLocaleString("en-US");
+  toast("Live read updated");
+ }catch(e){el.textContent="RPC unavailable · demo data shown";toast("RPC unavailable")}};
+
 render();quote();
 </script></body></html>
