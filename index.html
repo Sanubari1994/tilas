@@ -15,7 +15,7 @@ main{max-width:460px;margin:0 auto;padding:3px 9px calc(6px + env(safe-area-inse
 #home .activity.on{flex:1;display:flex;flex-direction:column}
 #home .act{flex:1}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
-header img{height:26px;width:auto;display:block}.logobtn{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}.connectbtn{display:flex;align-items:center;gap:6px;padding:8px 13px;font-size:13px;background:var(--red);color:#fff}.connectbtn svg{width:16px;height:16px;display:block}.connectbtn.on{background:var(--brown);color:var(--cream)}body.dark .connectbtn.on{background:#f7ead7;color:#2b1a12}.wopt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:20px;margin-top:10px;font-size:15px}.wopt .wicon{width:38px;height:38px;flex:0 0 38px;border:2px solid var(--brown);border-radius:50%;display:grid;place-items:center;font-weight:950;background:var(--cream);color:#5b3423}.wopt small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}.wopt .grow{flex:1}.wopt.on{background:var(--brown);color:var(--cream)}body.dark .wopt.on{background:#f7ead7;color:#2b1a12}.chev{width:12px;height:12px;display:block}
+header img{height:26px;width:auto;display:block}.logobtn{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}.connectbtn{display:flex;align-items:center;gap:6px;padding:8px 13px;font-size:13px;background:var(--red);color:#fff}.connectbtn svg{width:16px;height:16px;display:block}#connectBtn{width:calc(50% - 16px);justify-content:center;background:var(--red);color:#fff}#connectBtn.on{background:var(--red);color:#fff}body.dark #connectBtn.on{background:var(--red);color:#fff}.wopt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:20px;margin-top:10px;font-size:15px}.wopt .wicon{width:38px;height:38px;flex:0 0 38px;border:2px solid var(--brown);border-radius:50%;display:grid;place-items:center;font-weight:950;background:var(--cream);color:#5b3423}.wopt small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}.wopt .grow{flex:1}.wopt.on{background:var(--brown);color:var(--cream)}body.dark .wopt.on{background:#f7ead7;color:#2b1a12}.chev{width:12px;height:12px;display:block}
 button{border:2px solid var(--brown);background:var(--paper);color:var(--brown);border-radius:999px;padding:13px 8px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--brown)}
 button:active{background:var(--cream)}.primary:active{background:#a50d26}
 .primary{background:var(--red);color:#fff}
@@ -117,6 +117,9 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 #swap .row{padding:11px 0}
 #swap .wide{margin-top:12px;padding:13px}
 #swap .flip{width:40px;height:40px}
+#swapPanel .chainfield{width:50%}
+#swapPanel .swapbox{display:block}
+#swapPanel .flip{display:block;margin:10px auto 2px}
 #trendWrapMarket .trendhead{margin:9px 2px 5px}.markettabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 2px}.markettabs button{padding:10px 4px;font-size:14px}.markettabs button.on{background:var(--brown);color:var(--cream)}
 #swap.on{display:flex;flex-direction:column;min-height:calc(100dvh - 48px)}
 #trendWrapMarket{flex:1;display:flex;flex-direction:column}
@@ -164,7 +167,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 <section class="view" id="swap"><div class="panel"><div class="markethead"><button class="back" data-go="home" aria-label="Back">‹</button></div>
  <div class="markettabs"><button class="on" data-market-tab="swap">Swap</button><button data-market-tab="bridge">Bridge</button></div>
  <div id="swapPanel">
- <label>CHAIN</label><div class="selectwrap"><span class="toklogo" id="swapChainLogo"></span><select id="swapChain"></select></div>
+ <label>CHAIN</label><div class="selectwrap chainfield"><span class="toklogo" id="swapChainLogo"></span><select id="swapChain"></select></div>
  <div class="swapbox"><div><label>FROM</label><div class="selectwrap"><span class="toklogo" id="fromTokLogo"></span><select id="fromTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div></div></div>
  <button class="flip" id="flip">↔</button>
  <div><label>TO</label><div class="selectwrap"><span class="toklogo" id="toTokLogo"></span><select id="toTok"><option>USDC</option><option>ETH</option><option>SOL</option><option>mKRW</option></select></div></div>
@@ -258,7 +261,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 <details><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>Version</span><b>0.6.7 demo</b></div>
+ <div class="row"><span>Version</span><b>0.6.9 demo</b></div>
 </div></details>
 </div></section>
 </main>
