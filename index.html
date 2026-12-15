@@ -147,14 +147,14 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 /* v0.8 revisions */
 #splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 18% 22%,rgba(91,52,35,.16) 0 7px,transparent 8px),radial-gradient(circle at 82% 18%,rgba(91,52,35,.12) 0 5px,transparent 6px),radial-gradient(circle at 72% 78%,rgba(200,16,46,.10) 0 6px,transparent 7px),radial-gradient(circle at 24% 84%,rgba(91,52,35,.13) 0 4px,transparent 5px),var(--cream);background-size:92px 92px,118px 118px,104px 104px,76px 76px,auto;transition:opacity .22s,visibility .22s}
 #splash.done{opacity:0;visibility:hidden}.splashword{display:flex;align-items:flex-start;justify-content:center;width:min(84vw,360px)}
-.splashword img{display:block;height:auto;animation:splashJoin .72s cubic-bezier(.2,.9,.25,1.25) both}
+.splashword img{display:block;height:auto;animation:splashJoin .95s cubic-bezier(.2,.9,.25,1.25) both}
 .splashword img:nth-child(1){width:41.78%;--x:-90px;--y:-70px;--r:-38deg}.splashword img:nth-child(2){width:3.85%;margin-left:2.43%;--x:70px;--y:-95px;--r:28deg}.splashword img:nth-child(3){width:10.14%;margin-left:5.27%;--x:-65px;--y:85px;--r:24deg}.splashword img:nth-child(4){width:14.81%;margin-left:2.43%;--x:95px;--y:65px;--r:-30deg}.splashword img:nth-child(5){width:11.16%;margin-left:3.25%;--x:0px;--y:-120px;--r:16deg}
 @keyframes splashJoin{0%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.55);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
 .asset .amt b{font-size:16px!important;line-height:1.15}.asset .amt small{font-size:11px}
 .toast{font-size:12px;padding:7px 11px;bottom:18px;z-index:60;white-space:nowrap}
 .chainmenu{max-height:min(430px,62dvh);overflow-y:auto;width:238px}.chainsearch{position:sticky;top:0;z-index:2;background:var(--paper);padding-bottom:7px}.chainsearch input{height:38px;padding:8px 11px;font-size:13px}.chaingroup{font-size:10px;letter-spacing:1.4px;font-weight:1000;opacity:.6;padding:8px 9px 3px}
 .ownedline{font-size:11px;font-weight:900;opacity:.72;margin:5px 2px 0;text-align:right}
-.pctrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:8px}.pctrow input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0;box-shadow:none;background:transparent}.pctbtns{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.pctbtns button{padding:5px 8px;font-size:11px;box-shadow:none;border-radius:999px}.pctbtns button.on{background:var(--brown);color:var(--cream)}
+.pctrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:8px}.pctrow input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0;box-shadow:none;background:transparent}.pctlabels{display:grid;grid-template-columns:repeat(5,1fr);margin:1px 54px 0 0}.pctlabels button{border:0;background:transparent;box-shadow:none;padding:3px 0;font-size:11px;font-weight:900;opacity:.62;border-radius:0}.pctlabels button:first-child{text-align:left}.pctlabels button:last-child{text-align:right}.pctlabels button.on{color:var(--red);opacity:1}
 .slipgrid{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line);font-weight:900}.slipgrid small{display:block;opacity:.68;font-size:11px}.slipgrid input[type=range]{width:118px;accent-color:var(--red)}
 #trendWrapMarket{margin-top:8px}.trending{max-height:238px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--brown) transparent}.trendchain{font-size:10px;letter-spacing:1.3px;font-weight:1000;opacity:.62;padding:8px 0 2px}
 #browser.on{display:flex;flex-direction:column;overflow:hidden}.browserpanel{flex:1;min-height:0;display:flex;flex-direction:column;background:transparent;border:0;box-shadow:none;padding:2px 0 0;position:relative}
@@ -165,7 +165,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 #pullHint{transition:transform .12s,opacity .12s}
 @media(prefers-reduced-motion:reduce){#splash{display:none}}
 
-/* v0.8.4 Browser planets + Market wave + trade popup */
+/* v0.8.7 Browser planets + Market wave + trade popup */
 #swap{position:relative;isolation:isolate}
 #swap::before{content:"";position:absolute;inset:-6% -10%;z-index:0;pointer-events:none;background-image:url("assets/tilas-logo.png");background-repeat:repeat;background-size:118px auto;opacity:.055;animation:tilasLogoWave 22s ease-in-out infinite alternate;transition:opacity .35s}
 body.dark #swap::before{background-image:url("assets/tilas-logo-light.png");opacity:.07}
@@ -213,7 +213,7 @@ body.dark #swap::before{background-image:url("assets/tilas-logo-light.png");opac
 .tradeClose{width:100%;margin-top:16px;padding:13px}
 .cicon,.toklogo,.cbadge,.coin,.avatar,.wicon{border-radius:50%!important;overflow:hidden!important}.cicon img,.toklogo img,.cbadge img,.coin img,.avatar img,.wicon img{border-radius:50%!important}
 
-/* v0.8.4 lightweight: animations only on active view, cheap compositing */
+/* v0.8.7 lightweight: animations only on active view, cheap compositing */
 body::before{animation-play-state:paused}
 body:has(#home.on)::before{animation-play-state:running}
 #browser:not(.on)::before,#browser:not(.on)::after{animation-play-state:paused}
@@ -221,6 +221,38 @@ body:has(#home.on)::before{animation-play-state:running}
 .panel,.card,.assets,.activity,.trending{contain:layout paint}
 .catalogrow,.trend,.asset,.act{content-visibility:auto;contain-intrinsic-size:auto 44px}
 @media(prefers-reduced-motion:reduce){#browser::before,#browser::after,#swap::before,#swap.chainpulse .panel,.tradeCard,.tradeBadge{animation:none!important}}
+.native-hidden{display:none!important}.pickerbtn{width:128px;padding:9px 12px;border-radius:16px;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px}.pickerbtn:after{content:"⌄";font-size:18px;line-height:1}.currencylogo{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;font-weight:950;background:var(--cream);border:1.5px solid var(--brown);font-size:16px;line-height:1}.currencylogo[data-cur="IDR"]{font-size:11px;letter-spacing:-.5px}.currencylogo[data-cur="KRW"]{font-size:15px}.pickermodal{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(43,26,18,.45);padding:14px}.pickermodal.open{display:flex}.pickercard{width:min(100%,420px);background:var(--paper);color:var(--brown);border:1.5px solid var(--brown);border-radius:26px;box-shadow:0 3px 0 var(--brown);padding:16px}.pickercard h2{font-size:20px;margin:2px 4px 12px}.pickeropt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 14px;margin-top:8px;border-radius:18px;background:#fff;text-align:left;font-size:16px}body.dark .pickeropt{background:#24150e}.pickeropt .radio{width:24px;height:24px;flex:0 0 24px;border:2px solid var(--brown);border-radius:50%;display:grid;place-items:center}.pickeropt.on .radio:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--red)}.pickercancel{width:100%;margin-top:12px;padding:13px;border-radius:18px}
+
+/* v0.8.7 Browser full-screen + lightest */
+body.browserfull::before{display:none}
+body.browserfull main{max-width:none;padding:0}
+body.browserfull header{display:none}
+#browser.on{position:fixed;inset:0;z-index:4;width:100vw;height:100dvh;contain:strict;background:var(--cream)}
+#browser::before,#browser::after{animation:none!important;will-change:auto}
+#browser::before{inset:0;opacity:.55}
+#browser .browserpanel{height:100%;padding:calc(6px + env(safe-area-inset-top)) 0 0}
+#browser .browserTop{margin:0 6px;grid-template-columns:38px 1fr 38px 38px;gap:6px}
+#browser .browserTop button{height:38px;border-radius:14px;box-shadow:0 1px 0 var(--brown)}
+#browser .browserTop input{height:38px;padding:8px 12px;border-radius:14px}
+#browser .browsertabs{margin:0 6px;padding:6px 0 6px;gap:6px;flex:0 0 auto}
+#browser .btab{padding:6px 7px 6px 11px;box-shadow:0 1px 0 var(--brown)}
+#browser .framewrap{flex:1;min-height:0;border:0;border-radius:0;box-shadow:none;contain:strict}
+#browser.startpage .browserStart{display:grid!important}
+#browser .browserMenu{top:calc(52px + env(safe-area-inset-top));right:6px}
+#browser .browsernote{position:absolute;left:50%;bottom:calc(7px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;max-width:calc(100% - 20px);margin:0;padding:4px 10px;border-radius:999px;background:rgba(255,248,236,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+body.dark #browser .browsernote{background:rgba(36,21,14,.88)}
+
+/* v0.8.7 smooth light buttons + touch response (transform/opacity only) */
+button,input,select,[role="tab"]{touch-action:manipulation}
+button{user-select:none;-webkit-user-select:none;transition:transform .12s ease,background-color .12s ease,color .12s ease,box-shadow .12s ease,opacity .12s ease}
+button:active{transform:translateY(1px) scale(.98);box-shadow:0 1px 0 var(--brown)}
+button:disabled{transition:none}
+input,select{transition:border-color .12s ease,box-shadow .12s ease}
+input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(200,16,46,.16)}
+.view.on{animation:viewIn .16s ease both}
+#browser.on{animation:none}
+@keyframes viewIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){button,input,select{transition:none!important}.view.on{animation:none!important}button:active{transform:none}}
 </style></head><body><div id="splash" aria-hidden="true"><div class="splashword"><img src="data:image/png;base64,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" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAACtCAYAAABSkETJAAAAzUlEQVR4nO3YOwrCQBRA0Ts6RtDCTzmLcgFuzR24JxuLlFZa+YmFo9hY+AI23gMhEHiXzJQPJEmSJEmSJP1EAiilpL6htm27/r/zJpVSRsAU6FNOwCkDK2ADHIBhIHQFZsA6Aw2wqPVobA40mcfxbsC5viOxM9Dl+iG9Pd96zQ0Cwx8ZM2bMmDFjxowZM2bMmDFjxowZMxby3J9deOzBIq51vsvAGBgByxr/1qXONxnYAVvgSOzYN2AC7AOzn6W68B3Sf7UavXNJkiT9nTsMqiAeWpfgKwAAAABJRU5ErkJggg==" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAACtCAYAAADyDywnAAABoUlEQVR4nO3bMVLbQBhA4beWIEWYSUj5H4cD5ABUOQZ34Ai5AVfIWVKk2ZImQIERUEieoQNbO9Jv5n0zHjXWep8s2SpWIEmSJEmSJEmSJEmSJEmSJEmSJB2BAhARZe5AtdaX+dMRJSJOgK/AnCNagPta67bNtPbXAz+B38At0B0wxgB8Ay6BPxHR1VqHdlP8mB44Bc4Zj+qhId+ncVbTM55Sz8B22u5rmPZd9WLvp21589rXofs1tVl7Aq0Yko0h2RiSjSHZGJKNIdkYko0h2RiSjSHZGJKNIdkYko0h2RiSjSHZGJKNIdkYko0h2RiSjSHZGJKNIdn077/lwzYR0QFdRDQc9l0FGFqFFOD/tLp08RWm0OYb2QAPwFVE/GKMWmqh5jNwBly3CCmMq0wvgBPGiKUWaz5Nn3nT9NRi+SWzA+Oa5cemF3vDsfbRA+XT/Pwako0h2RiSze75kSdWukeaaWCc+0sPfGH8m/9B27vhJexuUU574C9wA9xxfKfa7qbx39oTaaZMD1N2rPyM1AyF47y+JUmSJEmSJEmS9Km8ArhJPHhn/XO5AAAAAElFTkSuQmCC" alt=""><img src="data:image/png;base64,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" alt=""><img src="data:image/png;base64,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" alt=""></div></div>
 <main>
 <header><button class="logobtn" data-go="home" aria-label="TILAS home"><img id="brandLogo" src="assets/tilas-logo.png" data-dark-logo="assets/tilas-logo.png" data-light-logo="assets/tilas-logo-light.png" alt="TILAS"></button><div class="netwrap"><button class="netbtn" id="netBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select network"></button><div class="netmenu" id="netMenu" role="menu"></div></div><button class="connectbtn" id="settingsBtn" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button><button class="connectbtn" id="connectBtn" data-go="connect" style="display:none" aria-label="Connect Wallet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg><b id="connectLabel" data-i18n="connect">Connect Wallet</b></button></header>
@@ -267,7 +299,7 @@ body:has(#home.on)::before{animation-play-state:running}
  <div class="swapbox"><div><label>FROM</label><div class="selectwrap"><span class="toklogo" id="fromTokLogo"></span><select id="fromTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div></div></div>
  <button class="flip" id="flip">↔</button>
  <div><label>TO</label><div class="selectwrap"><span class="toklogo" id="toTokLogo"></span><select id="toTok"><option>USDC</option><option>ETH</option><option>SOL</option><option>mKRW</option></select></div></div>
- <label>AMOUNT</label><input id="swapAmt" inputmode="decimal" value="0.01"><div class="ownedline" id="swapOwned"></div><div class="pctrow"><input type="range" id="swapPct" min="0" max="100" step="10" value="0" aria-label="Swap amount percent"><b id="swapPctLabel">0%</b></div><div class="pctbtns" data-pct-for="swap"></div><div class="slipgrid"><span>Slippage realtime<small id="swapSlipNote">estimated price impact</small></span><span><b id="swapSlipVal">0.50%</b><br><input type="range" id="swapSlip" min="0.1" max="5" step="0.1" value="0.5" aria-label="Swap slippage"></span></div>
+ <label>AMOUNT</label><input id="swapAmt" inputmode="decimal" value="0.01"><div class="ownedline" id="swapOwned"></div><div class="pctrow"><input type="range" id="swapPct" min="0" max="100" step="25" value="0" aria-label="Swap amount percent"><b id="swapPctLabel">0%</b></div><div class="pctlabels" data-pct-for="swap"></div><div class="slipgrid"><span>Slippage realtime<small id="swapSlipNote">estimated price impact</small></span><span><b id="swapSlipVal">0.50%</b><br><input type="range" id="swapSlip" min="0.1" max="5" step="0.1" value="0.5" aria-label="Swap slippage"></span></div>
  <div class="row"><span>Receive</span><span class="tok"><span class="toklogo" id="quoteLogo"></span><span id="quote">—</span></span></div>
  <button class="wide primary" id="swapBtn">Swap · disabled</button></div>
  <div id="bridgePanel" style="display:none">
@@ -275,7 +307,7 @@ body:has(#home.on)::before{animation-play-state:running}
  <button class="flip" id="bridgeFlip" aria-label="Flip chains">↔</button>
  <div><label>TO CHAIN</label><div class="selectwrap"><span class="toklogo" id="bridgeToLogo"></span><select id="bridgeTo"></select></div></div></div>
  <label>TOKEN</label><div class="selectwrap"><span class="toklogo" id="bridgeTokLogo"></span><select id="bridgeTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div>
- <label>AMOUNT</label><input id="bridgeAmt" inputmode="decimal" value="0.01"><div class="ownedline" id="bridgeOwned"></div><div class="pctrow"><input type="range" id="bridgePct" min="0" max="100" step="10" value="0" aria-label="Bridge amount percent"><b id="bridgePctLabel">0%</b></div><div class="pctbtns" data-pct-for="bridge"></div><div class="slipgrid"><span>Slippage realtime<small id="bridgeSlipNote">estimated bridge impact</small></span><span><b id="bridgeSlipVal">0.50%</b><br><input type="range" id="bridgeSlip" min="0.1" max="5" step="0.1" value="0.5" aria-label="Bridge slippage"></span></div>
+ <label>AMOUNT</label><input id="bridgeAmt" inputmode="decimal" value="0.01"><div class="ownedline" id="bridgeOwned"></div><div class="pctrow"><input type="range" id="bridgePct" min="0" max="100" step="25" value="0" aria-label="Bridge amount percent"><b id="bridgePctLabel">0%</b></div><div class="pctlabels" data-pct-for="bridge"></div><div class="slipgrid"><span>Slippage realtime<small id="bridgeSlipNote">estimated bridge impact</small></span><span><b id="bridgeSlipVal">0.50%</b><br><input type="range" id="bridgeSlip" min="0.1" max="5" step="0.1" value="0.5" aria-label="Bridge slippage"></span></div>
  <div class="row"><span>Receive</span><span class="tok"><span class="toklogo" id="bridgeQuoteLogo"></span><span id="bridgeQuote">—</span></span></div>
  <div class="row"><span>Fee · Time</span><span id="bridgeFee">—</span></div>
  <button class="wide primary" id="bridgeBtn">Bridge · disabled</button></div></div>
@@ -301,8 +333,8 @@ body:has(#home.on)::before{animation-play-state:running}
 
 <section class="view" id="settings"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="settings">Settings</h1>
 <details open><summary>General</summary><div class="setbody">
- <div class="row"><span>Language</span><select id="language"><option value="en">English</option><option value="id">Indonesia</option><option value="ko">한국어</option></select></div>
- <div class="row"><span>Currency</span><span class="tok"><span class="toklogo" id="currencyLogo" style="display:grid;place-items:center;font-weight:950;background:var(--cream)">$</span><select id="currency"><option>USD</option><option>KRW</option><option>IDR</option></select></span></div>
+ <div class="row"><span>Language</span><button type="button" class="pickerbtn" data-picker="language" data-picker-title="Language"><span data-picker-label="language">English</span></button><select id="language" class="native-hidden" aria-hidden="true" tabindex="-1"><option value="en">English</option><option value="id">Indonesia</option><option value="ko">한국어</option></select></div>
+ <div class="row"><span>Currency</span><span class="tok"><span class="currencylogo" id="currencyLogo" data-cur="USD" aria-hidden="true">$</span><button type="button" class="pickerbtn" data-picker="currency" data-picker-title="Currency"><span data-picker-label="currency">USD</span></button><select id="currency" class="native-hidden" aria-hidden="true" tabindex="-1"><option>USD</option><option>KRW</option><option>IDR</option></select></span></div>
  <div class="row"><span>Hide balance</span><button class="toggle" data-set="hide" aria-label="Hide balance"><i></i></button></div>
  <div class="row"><span>Theme</span><select id="theme"><option value="cream">Cream</option><option value="brown">Brown</option></select></div>
  <div class="row"><span>Analytics</span><button class="toggle" data-set="analytics" aria-label="Analytics"><i></i></button></div>
@@ -336,7 +368,7 @@ body:has(#home.on)::before{animation-play-state:running}
  <div class="row"><span>Watch wallets</span><button class="toggle" data-set="notifyWatch" aria-label="Watch wallet notifications"><i></i></button></div>
 </div></details>
 <details><summary>Browser</summary><div class="setbody">
- <div class="row"><span>Search engine</span><select id="searchEngine"><option value="bing">Bing</option><option value="duck">DuckDuckGo</option><option value="google">Google</option></select></div>
+ <div class="row"><span>Search engine</span><button type="button" class="pickerbtn" data-picker="searchEngine" data-picker-title="Search engine"><span data-picker-label="searchEngine">Bing</span></button><select id="searchEngine" class="native-hidden" aria-hidden="true" tabindex="-1"><option value="bing">Bing</option><option value="duck">DuckDuckGo</option><option value="google">Google</option></select></div>
  <div class="row"><span>Open links in app</span><button class="toggle on" data-set="browserInApp" aria-label="Open links in app"><i></i></button></div>
  <button class="wide" id="clearBrowser">Clear browser history</button>
 </div></details>
@@ -349,7 +381,7 @@ body:has(#home.on)::before{animation-play-state:running}
 <details open><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>APK Version</span><b id="appVersion">0.8.4</b></div>
+ <div class="row"><span>APK Version</span><b id="appVersion">0.8.7</b></div>
  <div class="row"><span>Auto update</span><button class="toggle on" data-set="autoUpdate" aria-label="Auto update"><i></i></button></div>
  <button class="wide primary" id="checkUpdate">Check for update</button>
  <div class="note" id="updateStatus">Auto-check on open · GitHub Pages</div>
@@ -381,7 +413,7 @@ body:has(#home.on)::before{animation-play-state:running}
 <button class="wide" id="addChainCancel">Cancel</button>
 </div></div>
 <div class="tradePop" id="tradePop" role="dialog" aria-modal="true" aria-labelledby="tradeTitle"><div class="tradeCard"><div class="tradeRing"><img src="assets/tilas-logo.png" alt="TILAS"><span class="tradeBadge" id="tradeBadge"></span></div><h2 id="tradeTitle">Processing</h2><p id="tradeDetail"></p><div class="tradeTokens" id="tradeTokens"></div><button class="tradeClose primary" id="tradeClose">Close</button></div></div>
-<div class="toast" id="toast"></div>
+<div class="pickermodal" id="pickerModal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div class="pickercard"><h2 id="pickerTitle">Select</h2><div id="pickerOptions"></div><button type="button" class="pickercancel" id="pickerCancel">Cancel</button></div></div><div class="toast" id="toast"></div>
 <script>
 const CHAINS=[
  {id:"all",net:"both",name:"All chains",addr:"sanubari.up · 0x8a0b…9fa27e",bal:2846.20,chg:"▲ 2.4% today"},
@@ -437,7 +469,10 @@ const EYE_CLOSED='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke
 function renderEye(){const b=$("eyeBtn");if(!b)return;b.innerHTML=hide?EYE_CLOSED:EYE_OPEN;b.setAttribute("aria-pressed",String(hide));b.setAttribute("aria-label",hide?"Show balances":"Hide balances");b.title=hide?"Show balances":"Hide balances";document.body.classList.toggle("hidebal",hide);const tg=document.querySelector('[data-set="hide"]');if(tg)tg.classList.toggle("on",hide)}
 
 const EXPLORERS={ethereum:"https://etherscan.io/tx/",base:"https://basescan.org/tx/",arbitrum:"https://arbiscan.io/tx/",solana:"https://solscan.io/tx/",giwa:"https://sepolia-explorer.giwa.io/tx/"};
-let liveActivity=[],liveLoaded=false,enabledChains=null;const LIVE={balances:{},prices:{ETH:0,SOL:0,USDC:1,DAI:1},status:"Onchain · connecting RPC…"}
+let liveActivity=[],liveLoaded=false,enabledChains=null;const LIVE={balances:{},prices:{ETH:0,SOL:0,USDC:1,DAI:1},status:"Onchain · connecting RPC…"};
+// Instant cache: last balances/prices render immediately, refresh updates in background
+try{const _c=JSON.parse(localStorage.getItem("tilas-live-v1")||"null");if(_c){if(_c.balances)LIVE.balances=_c.balances;if(_c.prices)Object.assign(LIVE.prices,_c.prices);if(_c.chg)ASSETS.forEach(a=>{if(typeof _c.chg[a.sym]==="number")a.chg=_c.chg[a.sym]});liveLoaded=Object.keys(LIVE.balances).length>0;LIVE.status="Cached · updating…"}}catch(e){}
+function saveLiveCache(){try{const chg={};ASSETS.forEach(a=>chg[a.sym]=a.chg);localStorage.setItem("tilas-live-v1",JSON.stringify({balances:LIVE.balances,prices:LIVE.prices,chg,at:Date.now()}))}catch(e){}}
 function acctKind(a){return a?.kind||"evm"}
 function assetKey(a,x){return a.id+"|"+x.chain+"|"+x.sym+"|"+(x.contract||x.mint||x.addr||"native")}
 function accountAssets(a,mode=networkMode,chainFilter="all"){
@@ -450,7 +485,7 @@ let shownBalance=null,balanceFrame=0;
 function animateBalance(rawUsd){
  const el=$("balance");cancelAnimationFrame(balanceFrame);
  if(hide){el.textContent="••••••";shownBalance=rawUsd;return}
- const from=shownBalance==null?0:shownBalance,to=rawUsd,start=performance.now(),dur=650;
+ const from=shownBalance==null?0:shownBalance,to=rawUsd,start=performance.now(),dur=420;if(shownBalance!=null&&Math.abs(to-from)<0.005){shownBalance=to;const[s,r]=RATES[currency];el.textContent=s+Math.round(to*r).toLocaleString("en-US");return}
  const step=now=>{const t=Math.min(1,(now-start)/dur),e=1-Math.pow(1-t,3),v=from+(to-from)*e;shownBalance=v;const[s,r]=RATES[currency];el.textContent=s+Math.round(v*r).toLocaleString("en-US");if(t<1)balanceFrame=requestAnimationFrame(step);else shownBalance=to};
  balanceFrame=requestAnimationFrame(step);
 }
@@ -535,7 +570,7 @@ function trendRowsHTML(rows){
  return rows.length?rows.map((t,i)=>`<div class="trend" data-trend="${esc(t.sym)}" data-trend-chain="${esc(t.chain)}" role="button" tabindex="0" aria-label="Market ${esc(t.sym)}"><span class="rank">${i+1}</span><div class="coinwrap"><div class="coin logo">${t.icon?(TOKEN_ICONS[t.icon]||""):`<span class="trendinit">${esc(String(t.sym||"?").slice(0,2).toUpperCase())}</span><img src="${esc(t.img||"")}" alt="" loading="lazy" onerror="this.remove()">`}</div><span class="cbadge">${CHAIN_ICONS[t.chain]||""}</span></div><div class="grow"><b>${esc(t.sym)}</b><small>${esc(t.name||"")}</small></div><div class="amt"><b>${fmtPrice(t.price)}</b><small class="${t.chg>=0?"up":"down"}">${fmtChg(t.chg)} 24h</small></div></div>`).join(""):'<div class="trend"><div class="grow"><b>No trending data</b><small>Custom network</small></div></div>';
 }
 function renderTrending(){
- const mc=CHAINS.find(x=>x.id===marketChain);
+ const mc=CHAINS.find(x=>x.id===marketChain)||CHAINS.find(x=>x.id===(networkMode==="testnet"?"giwa":"ethereum"))||CHAINS[1];marketChain=mc.id;
  $("trendTitleMarket").textContent="🔥 TRENDING · "+mc.name.toUpperCase();
  $("trendLiveMarket").textContent=trendCache[marketChain]?"LIVE":"SNAPSHOT";
  $("trendingMarket").innerHTML=trendRowsHTML(trendCache[marketChain]||TREND_FALLBACK[marketChain]||[]);
@@ -591,13 +626,13 @@ function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setT
 document.querySelectorAll("[data-toast]").forEach(b=>b.onclick=()=>toast(b.dataset.toast));
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("recvAddr").textContent)}catch(e){}toast("Copied")};
 const PRICES={ETH:2950,USDC:1,SOL:150,mKRW:0.00015};
-function quote(){syncSelectLogos();const a=parseFloat($("swapAmt").value)||0;const out=a*PRICES[$("fromTok").value]/PRICES[$("toTok").value];$("quote").textContent=out?out.toLocaleString("en-US",{maximumFractionDigits:6})+" "+$("toTok").value:"—"}
+function quote(){syncSelectLogos();const a=parseFloat($("swapAmt").value)||0;const out=a*(PRICES[$("fromTok").value]||LIVE.prices[$("fromTok").value]||1)/(PRICES[$("toTok").value]||LIVE.prices[$("toTok").value]||1);$("quote").textContent=out?out.toLocaleString("en-US",{maximumFractionDigits:6})+" "+$("toTok").value:"—"}
 ["swapAmt","fromTok","toTok"].forEach(id=>$(id).addEventListener("input",quote));
 $("flip").onclick=()=>{const f=$("fromTok").value;$("fromTok").value=$("toTok").value;$("toTok").value=f;quote()};
 $("eyeBtn").onclick=()=>{hide=!hide;saveSet();render();toast(hide?"Balances hidden":"Balances shown")};
 document.querySelectorAll(".toggle").forEach(t=>{if(t.dataset.set==="testnet")t.classList.toggle("on",networkMode==="testnet");else if(t.dataset.set in saved)t.classList.toggle("on",!!saved[t.dataset.set]);t.onclick=()=>{t.classList.toggle("on");if(t.dataset.set==="hide"){hide=t.classList.contains("on");render()}if(t.dataset.set==="testnet"){setNetworkMode(t.classList.contains("on")?"testnet":"mainnet")}saveSet();toast("Saved")}});
 $("currency").value=currency;
-function syncCurrencyLogo(){$("currencyLogo").textContent={USD:"$",KRW:"₩",IDR:"Rp"}[currency]||"$"}syncCurrencyLogo();
+function syncCurrencyLogo(){const e=$("currencyLogo");e.textContent={USD:"$",KRW:"₩",IDR:"Rp"}[currency]||"$";e.dataset.cur=currency}syncCurrencyLogo();
 $("currency").onchange=e=>{currency=e.target.value;syncCurrencyLogo();render();saveSet()};
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));$("assets").style.display=b.dataset.tab==="tokens"?"flex":"none";$("activity").classList.toggle("on",b.dataset.tab==="activity");{const tw=$("trendWrap");if(tw)tw.style.display=b.dataset.tab==="tokens"?"block":"none"}});
 
@@ -632,7 +667,7 @@ $("resetSet").onclick=()=>{localStorage.removeItem("tilas");location.reload()};
 $("eraseSet").onclick=()=>{localStorage.removeItem("tilas");toast("Erased");setTimeout(()=>location.reload(),500)};
 
 // ---- In-app browser (lightweight, iframe + fallback) ----
-const START_HTML="<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><style>body{font-family:system-ui,sans-serif;color:#5b3423;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 16% 20%,#c8102e 0 17px,#8f0b21 18px 24px,transparent 25px),radial-gradient(circle at 84% 14%,#5b3423 0 12px,#3a2418 13px 18px,transparent 19px),radial-gradient(circle at 78% 72%,#e8a13a 0 21px,#b8731d 22px 29px,transparent 30px),radial-gradient(circle at 12% 82%,#178a4c 0 10px,#0f6336 11px 15px,transparent 16px),radial-gradient(circle at 58% 38%,rgba(91,52,35,.5) 0 3px,transparent 4px),radial-gradient(circle at 34% 62%,rgba(91,52,35,.45) 0 2.5px,transparent 3.5px),#fff8ec;background-size:340px 420px;animation:drift 16s ease-in-out infinite alternate}@keyframes drift{from{background-position:0 0}to{background-position:64px 34px}}h1{font-size:26px;margin:0}p{font-weight:700;opacity:.6;margin:8px 0 0}</style></head><body><div><h1>TILAS Browser</h1><p>Search or enter URL above</p></div></body></html>";
+const START_HTML="";
 const SEARCH={duck:"https://html.duckduckgo.com/html/?q=",bing:"https://www.bing.com/search?q=",google:"https://www.google.com/search?q="};
 let bHist=(saved.browserHistory&&saved.browserHistory.length)?saved.browserHistory:["tilas://start"],bIx=bHist.length-1,bUrl=bHist[bIx],bTimer=null;
 let bTabs=(saved.browserTabs&&saved.browserTabs.length)?saved.browserTabs:[{hist:bHist,ix:bIx}],bTab=Math.min(saved.browserTab||0,bTabs.length-1);
@@ -681,7 +716,7 @@ function navigate(v,push=true){
 }
 $("browserFrame").addEventListener("load",()=>{clearTimeout(bTimer);
  if(bUrl!=="tilas://start")$("browserNote").textContent="Loaded "+hostOf(bUrl)+". Blank page? The site blocks in-app frames — use Open external ↗. Never enter a seed phrase.";});
-$("browserForm").addEventListener("submit",e=>{e.preventDefault();navigate($("browserAddr").value);$("browserAddr").blur()});
+$("browserForm").addEventListener("submit",e=>{e.preventDefault();$("browserAddr").blur();navigate($("browserAddr").value)});
 $("browserBack").onclick=()=>{if(bIx>0){bIx--;bUrl=bHist[bIx];syncTab();loadFrame()}};
 $("browserForward").onclick=()=>{if(bIx<bHist.length-1){bIx++;bUrl=bHist[bIx];loadFrame()}};
 $("browserReload").onclick=()=>loadFrame();
@@ -790,25 +825,32 @@ $("addChainSave").onclick=async()=>{
  $("addChainModal").classList.remove("open");renderNets();render();toast(name+" added · "+(networkMode==="testnet"?"Testnet":"Mainnet"));
 };
 // ---- Real onchain (read RPC + user-wallet signing only; no keys in app) ----
-async function nativeJson(url,body){try{if(window.TILASNative&&window.TILASNative.fetchText){const t=window.TILASNative.fetchText(url,body||"");if(t)return JSON.parse(t)}}catch(e){}return null}
-async function rpcCall(url,method,params){const payload=JSON.stringify({jsonrpc:"2.0",id:Date.now(),method,params});const nj=await nativeJson(url,payload);if(nj){if(nj.error)throw new Error(nj.error.message||"RPC error");return nj.result}const r=await fetch(url,{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify({jsonrpc:"2.0",id:Date.now(),method,params}),signal:AbortSignal.timeout(2500)});if(!r.ok)throw new Error("RPC "+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message||"RPC error");return j.result}
+const _fetchCbs={};let _fetchSeq=1;
+window.__tilasFetchDone=function(id,text){const cb=_fetchCbs[id];if(cb){delete _fetchCbs[id];cb(text)}};
+async function nativeJson(url,body){try{
+ if(window.TILASNative&&window.TILASNative.fetchTextAsync){const id=String(_fetchSeq++);const t=await new Promise(res=>{const to=setTimeout(()=>{delete _fetchCbs[id];res("")},3500);_fetchCbs[id]=v=>{clearTimeout(to);res(v)};try{window.TILASNative.fetchTextAsync(id,url,body||"")}catch(e){clearTimeout(to);delete _fetchCbs[id];res("")}});if(t)return JSON.parse(t);return null}
+ if(window.TILASNative&&window.TILASNative.fetchText){const t=window.TILASNative.fetchText(url,body||"");if(t)return JSON.parse(t)}
+}catch(e){}return null}
+async function rpcCall(url,method,params){const payload=JSON.stringify({jsonrpc:"2.0",id:Date.now(),method,params});const nj=await nativeJson(url,payload);if(nj){if(nj.error)throw new Error(nj.error.message||"RPC error");return nj.result}const r=await fetch(url,{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify({jsonrpc:"2.0",id:Date.now(),method,params}),signal:AbortSignal.timeout(1800)});if(!r.ok)throw new Error("RPC "+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message||"RPC error");return j.result}
 async function rpcBatch(url,calls){const urls=Array.isArray(url)?url:[url];const out=new Array(calls.length).fill(null);
  for(let s=0;s<calls.length;s+=6){const part=calls.slice(s,s+6);
-  let done=false;for(const u of urls){try{const payload=JSON.stringify(part.map((c,i)=>({jsonrpc:"2.0",id:i,method:c[0],params:c[1]})));const nj=await nativeJson(u,payload);if(nj){(Array.isArray(nj)?nj:[nj]).forEach(x=>{if(!x.error)out[s+x.id]=x.result});done=true;break}const r=await fetch(u,{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify(part.map((c,i)=>({jsonrpc:"2.0",id:i,method:c[0],params:c[1]}))),signal:AbortSignal.timeout(2500)});
-   if(!r.ok)throw new Error("RPC "+r.status);const j=await r.json();(Array.isArray(j)?j:[j]).forEach(x=>{if(!x.error)out[s+x.id]=x.result});done=true;break}catch(e){}}if(!done){for(let i=0;i<part.length;i++){for(const u of urls){try{out[s+i]=await rpcCall(u,part[i][0],part[i][1]);break}catch(_){}}}}
+  const payload=JSON.stringify(part.map((c,i)=>({jsonrpc:"2.0",id:i,method:c[0],params:c[1]})));
+  const tryUrl=async u=>{const nj=await nativeJson(u,payload);if(nj)return nj;const r=await fetch(u,{method:"POST",headers:{"content-type":"text/plain"},body:payload,signal:AbortSignal.timeout(1800)});if(!r.ok)throw new Error("RPC "+r.status);return r.json()};
+  let done=false;try{const j=Promise.any&&urls.length>1?await Promise.any(urls.map(tryUrl)):await tryUrl(urls[0]);(Array.isArray(j)?j:[j]).forEach(x=>{if(!x.error)out[s+x.id]=x.result});done=true}catch(e){}
+  if(!done){for(let i=0;i<part.length;i++){try{out[s+i]=await rpcCallAny(urls,part[i][0],part[i][1])}catch(_){}}}
  }
  return out}
-async function rpcCallAny(urls,method,params){let e;for(const u of urls){try{return await rpcCall(u,method,params)}catch(x){e=x}}throw e}
+async function rpcCallAny(urls,method,params){if(Promise.any&&urls.length>1)return Promise.any(urls.map(u=>rpcCall(u,method,params)));let e;for(const u of urls){try{return await rpcCall(u,method,params)}catch(x){e=x}}throw e}
 const padAddr=a=>a.toLowerCase().replace(/^0x/,"").padStart(64,"0");
 function units(v,dec){if(v==null)return null;try{return Number(BigInt(v))/10**dec}catch(e){return null}}
 async function fetchBalances(){
  const jobs=[];
- for(const c of CHAINS.filter(x=>x.rpc&&chainFamily(x)==="evm"&&(!enabledChains||enabledChains.has(x.id)))){
+ for(const c of CHAINS.filter(x=>x.rpc&&x.net===networkMode&&chainFamily(x)==="evm"&&(!enabledChains||enabledChains.has(x.id)))){
   const accts=ACCOUNTS.filter(a=>(a.id===account||a.id==="tilas")&&accountAddress(a,c));
   const toks=ASSETS.concat(customAssets).filter(x=>x.chain===c.id&&(x.native||x.contract||x.addr));
   const calls=[],meta=[];
   for(const a of accts)for(const t of toks){meta.push([a,t]);calls.push(t.native?["eth_getBalance",[accountAddress(a,c),"latest"]]:["eth_call",[{to:t.contract||t.addr,data:"0x70a08231"+padAddr(accountAddress(a,c))},"latest"]])}
-  if(calls.length)jobs.push({id:c.id,fn:async()=>{const res=await rpcBatch(c.rpcs||[c.rpc],calls);res.forEach((v,i)=>{const[a,t]=meta[i];const q=units(v,t.decimals??18);if(q!=null)LIVE.balances[assetKey(a,t)]=q});scheduleBalanceRender()}});
+  if(calls.length)jobs.push({id:c.id,fn:async()=>{const res=await rpcBatch(c.rpcs||[c.rpc],calls);res.forEach((v,i)=>{const[a,t]=meta[i];const q=units(v,t.decimals??18);if(q!=null)LIVE.balances[assetKey(a,t)]=q});void 0}});
  }
  const sol=CHAINS.find(x=>x.id===(networkMode==="testnet"?"solana-devnet":"solana")),sa=ACCOUNTS.find(a=>accountAddress(a,sol));
  if(sol&&sa){jobs.push({id:sol.id,fn:async()=>{try{
@@ -819,7 +861,7 @@ async function fetchBalances(){
  const coreIds=["ethereum","base","arbitrum","polygon","bsc","avalanche","optimism","solana","giwa","sepolia","base-sepolia","solana-devnet"];
  const runJobs=async(list)=>{let ji=0;await Promise.allSettled(Array.from({length:Math.min(3,list.length)},async()=>{while(ji<list.length){const j=list[ji++];try{await j.fn()}catch(e){}}}))};
  await runJobs(jobs.filter(j=>coreIds.includes(j.id)));
- runJobs(jobs.filter(j=>!coreIds.includes(j.id))).then(()=>scheduleBalanceRender()).catch(()=>{});
+ runJobs(jobs.filter(j=>!coreIds.includes(j.id))).then(()=>{saveLiveCache();if(document.querySelector("#home.on"))render()}).catch(()=>{});
 }
 async function fetchActivity(){
  const ac=ACCOUNTS.find(a=>a.id===account),rows=[];
@@ -900,15 +942,15 @@ async function refreshWallet(manual=false){
  finally{refreshing=false}
 }
 
-setInterval(()=>{if(!document.hidden&&document.querySelector("#home.on"))refreshWallet(false)},45000);
+setInterval(()=>{if(!document.hidden&&document.querySelector("#home.on"))refreshWallet(false)},30000);
 
-const APP_VERSION="0.8.4",APP_CODE=45,UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";
+const APP_VERSION="0.8.7",APP_CODE=48,UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";
 let pendingUpdate=null;
 $("appVersion").textContent=APP_VERSION+" ("+APP_CODE+")";
 async function checkUpdate(manual=false){
  const st=$("updateStatus");st.textContent="Checking update…";
  try{
-  const r=await fetch(UPDATE_URL+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(10000)});
+  const r=await fetch(UPDATE_URL+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(3500)});
   if(!r.ok)throw new Error(r.status);
   const j=await r.json();
   if(Number(j.versionCode)>APP_CODE&&j.apkUrl){
@@ -1051,7 +1093,8 @@ function supportsChain(a,c){return c.id==="all"||!!accountAddress(a,c)}
 function ownedQty(a,x){const q=LIVE.balances[assetKey(a,x)];return typeof q==="number"&&isFinite(q)?q:null}
 function fiat(v){const[s,r]=RATES[currency];return hide?"••••••":s+(v*r).toLocaleString("en-US",{minimumFractionDigits:v*r<10?2:0,maximumFractionDigits:v*r<10?2:0})}
 document.documentElement.dataset.enhStage="splash";
-setTimeout(()=>$("splash")?.classList.add("done"),880);
+window.__hideSplash=function(){const s=$("splash");if(s&&!s.classList.contains("done")){s.classList.add("done");setTimeout(()=>{s.style.display="none"},300)}};
+setTimeout(window.__hideSplash,1120);setTimeout(window.__hideSplash,2000);setTimeout(window.__hideSplash,3500);
 
 document.documentElement.dataset.enhStage="// Account pages";
 // Account pages + connect only TILAS Wallet
@@ -1107,7 +1150,7 @@ function applyPct(kind,pct){
 }
 ["swap","bridge"].forEach(kind=>{
  const box=document.querySelector(`[data-pct-for="${kind}"]`);
- box.innerHTML=[0,10,20,30,40,50,60,70,80,90,100].map(p=>`<button type="button" data-pct="${p}">${p===0?"Min":p===100?"Max":p+"%"}</button>`).join("");
+ box.innerHTML=[0,25,50,75,100].map(p=>`<button type="button" data-pct="${p}">${p===0?"Min":p===100?"Max":p+"%"}</button>`).join("");
  box.querySelectorAll("button").forEach(b=>b.onclick=()=>applyPct(kind,+b.dataset.pct));
  $(kind+"Pct").addEventListener("input",e=>applyPct(kind,+e.target.value));
  $(kind+"Slip").addEventListener("input",()=>kind==="swap"?quote():bridgeQuote());
@@ -1225,48 +1268,62 @@ function syncNativeBounds(){
  try{window.TILASNative.showBrowser(String(bTab),r.left,r.top,r.width,r.height,bUrl)}catch(e){}
 }
 go=function(id,push=true){
- currentView=id;
+ currentView=id;document.body.classList.toggle("browserfull",id==="browser");
  if(push&&viewStack[viewStack.length-1]!==id){viewStack.push(id);try{history.pushState({view:id},"","#"+id)}catch(e){}}
  if(id!=="browser")nativeBrowserHide();
  _goOrig(id);
  if(id==="manageWallets")renderManage();
  if(id==="connect")renderConnect();
- if(id==="browser")setTimeout(syncNativeBounds,60);
+ if(id==="browser")requestAnimationFrame(syncNativeBounds);
  if(id==="swap"){quote();bridgeQuote();loadTrending()}
 };
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 window.addEventListener("popstate",e=>{const id=e.state?.view||"home";viewStack.pop();go(id,false)});
 window.__tilasBack=function(){
+ for(const id of ["pickerModal","tradePop","addTokenModal","addChainModal","updateModal","chainMenu","acctMenu","netMenu"]){const m=$(id);if(m?.classList.contains("open")){m.classList.remove("open");if(currentView==="browser")syncNativeBounds();return true}}
  if($("browserMenu")?.classList.contains("open")){$("browserMenu").classList.remove("open");syncNativeBounds();return true}
  if(currentView==="browser"&&bIx>0){$("browserBack").click();return true}
  if(currentView!=="home"){history.back();return true}
  return false;
 };
 try{history.replaceState({view:"home"},"","#home")}catch(e){}
+// Exit/return lifecycle: splash off, repaint from cache, native Browser resync or hide
+let _resumeAt=0;
+window.__tilasResume=function(){
+ window.__hideSplash&&window.__hideSplash();
+ try{render()}catch(e){}
+ if(currentView==="browser"&&bUrl!=="tilas://start")requestAnimationFrame(syncNativeBounds);else nativeBrowserHide();
+ const now=Date.now();if(now-_resumeAt>4000){_resumeAt=now;setTimeout(()=>{try{refreshWallet(false)}catch(e){}},250)}
+ return true;
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden){nativeBrowserHide()}else{window.__tilasResume()}});
+window.addEventListener("pageshow",()=>window.__tilasResume());
+window.addEventListener("focus",()=>{if(!document.hidden)window.__hideSplash&&window.__hideSplash()});
 
 document.documentElement.dataset.enhStage="// Browser full";
 // Browser full + native WebView bridge (iframe only on web)
 $("browserMenuBtn").onclick=e=>{e.stopPropagation();const m=$("browserMenu"),open=!m.classList.contains("open");m.classList.toggle("open",open);$("browserMenuBtn").setAttribute("aria-expanded",open);if(open)nativeBrowserHide();else syncNativeBounds()};
 document.addEventListener("click",e=>{if(!$("browserMenu").contains(e.target)&&e.target.id!=="browserMenuBtn"){$("browserMenu").classList.remove("open");if(currentView==="browser")syncNativeBounds()}});
 const _renderBrowserOrig=renderBrowser;
+let _bTabSig="",_bFavSig="";
 renderBrowser=function(){
- renderTabs();$("browserAddr").value=bUrl==="tilas://start"?"":bUrl;
+ const tabSig=bTab+"|"+bTabs.map(t=>(t.hist||[])[t.ix]||"").join("|");if(tabSig!==_bTabSig){_bTabSig=tabSig;renderTabs()}
+ const addr=bUrl==="tilas://start"?"":bUrl;if(document.activeElement!==$("browserAddr")&&$("browserAddr").value!==addr)$("browserAddr").value=addr;
  $("browserBack").disabled=false;$("browserForward").disabled=!window.TILASNative&&bIx>=bHist.length-1;
  const marked=bookmarks.some(b=>b.url===bUrl);
  $("browserStar").textContent=marked?"★ Bookmarked":"☆ Bookmark";
  const host=hostOf(bUrl);
  $("browserConnect").textContent=host&&sites.includes(host)?"Connected ✓ · TILAS Wallet":"Connect TILAS Wallet";
- $("browserFavs").innerHTML=bookmarks.map((b,i)=>`<button type="button" data-fav="${i}">${esc(b.name)}</button>`).join("");
- document.querySelectorAll("[data-fav]").forEach(el=>el.onclick=()=>{$("browserMenu").classList.remove("open");navigate(bookmarks[+el.dataset.fav].url)});
- $("browserStart").style.display=bUrl==="tilas://start"?"grid":"none";
- $("browserFrame").style.visibility=window.TILASNative?"hidden":"visible";
+ const favSig=bookmarks.map(b=>b.name+"|"+b.url).join("|");if(favSig!==_bFavSig){_bFavSig=favSig;$("browserFavs").innerHTML=bookmarks.map((b,i)=>`<button type="button" data-fav="${i}">${esc(b.name)}</button>`).join("");document.querySelectorAll("[data-fav]").forEach(el=>el.onclick=()=>{$("browserMenu").classList.remove("open");navigate(bookmarks[+el.dataset.fav].url)})}
+ $("browser").classList.toggle("startpage",bUrl==="tilas://start");
+ $("browserFrame").style.display=(window.TILASNative||bUrl==="tilas://start")?"none":"block";
 };
 loadFrame=function(){
  clearTimeout(bTimer);renderBrowser();
- if(bUrl==="tilas://start"){nativeBrowserHide();const f=$("browserFrame");f.removeAttribute("src");f.srcdoc=START_HTML;$("browserNote").textContent="TILAS provider ready · never enter a seed phrase.";return}
+ if(bUrl==="tilas://start"){nativeBrowserHide();const f=$("browserFrame");f.removeAttribute("src");f.removeAttribute("srcdoc");$("browserNote").textContent="TILAS provider ready · never enter a seed phrase.";return}
  $("browserNote").textContent=window.TILASNative?"Native WebView · TILAS provider injected":"Loading "+hostOf(bUrl)+" · web frame fallback";
- if(window.TILASNative){const f=$("browserFrame");f.removeAttribute("src");f.srcdoc=START_HTML;syncNativeBounds()}
- else{const f=$("browserFrame");f.removeAttribute("srcdoc");f.src=bUrl}
+ if(window.TILASNative){const f=$("browserFrame");f.removeAttribute("src");f.removeAttribute("srcdoc");requestAnimationFrame(syncNativeBounds)}
+ else{const f=$("browserFrame");f.removeAttribute("srcdoc");if(f.src!==bUrl)f.src=bUrl}
 };
 window.__nativeBrowserEvent=function(type,tab,url,title){
  if(String(tab)!==String(bTab))return;
@@ -1277,7 +1334,8 @@ window.__nativeBrowserEvent=function(type,tab,url,title){
 $("browserBack").onclick=()=>{if(window.TILASNative&&bUrl!=="tilas://start"){try{window.TILASNative.browserBack(String(bTab));return}catch(e){}}if(bIx>0){bIx--;bUrl=bHist[bIx];syncTab();loadFrame()}else go("home")};
 $("browserForward").onclick=()=>{$("browserMenu").classList.remove("open");if(window.TILASNative){try{window.TILASNative.browserForward(String(bTab));return}catch(e){}}if(bIx<bHist.length-1){bIx++;bUrl=bHist[bIx];syncTab();loadFrame()}};
 $("browserReload").onclick=()=>{$("browserMenu").classList.remove("open");if(window.TILASNative&&bUrl!=="tilas://start"){try{window.TILASNative.browserReload(String(bTab));return}catch(e){}}loadFrame()};
-const _addTabOrig=addTab,_closeTabOrig=closeTab;
+const _addTabOrig=addTab,_closeTabOrig=closeTab,_switchTabOrig=switchTab;
+switchTab=function(i){$("browserAddr").blur();_switchTabOrig(i)};
 addTab=function(){_addTabOrig();setTimeout(()=>$("browserAddr").focus(),60)};
 closeTab=function(i){try{window.TILASNative?.closeBrowserTab(String(i))}catch(e){}_closeTabOrig(i)};
 $("browserAddTab").onclick=addTab;
@@ -1287,11 +1345,11 @@ $("browserConnect").onclick=()=>{
  if(window.TILASNative){try{window.TILASNative.connectWallet(String(bTab));syncNativeBounds();return}catch(e){}}
  if(!sites.includes(host))sites.push(host);saved.sites=sites;saveSet();renderSites();renderBrowser();toast("Connected · TILAS Wallet");
 };
-window.addEventListener("resize",()=>setTimeout(syncNativeBounds,80));
+let _bResize=null;window.addEventListener("resize",()=>{clearTimeout(_bResize);_bResize=setTimeout(syncNativeBounds,60)},{passive:true});
 
 document.documentElement.dataset.enhStage="// Realtime non-EVM";
 // Realtime non-EVM balances + activity adapters
-async function fetchJson(url,opt={}){const nj=await nativeJson(url,opt.body||"");if(nj)return nj;const r=await fetch(url,{...opt,signal:AbortSignal.timeout(10000)});if(!r.ok)throw new Error(r.status);return r.json()}
+async function fetchJson(url,opt={}){const nj=await nativeJson(url,opt.body||"");if(nj)return nj;const r=await fetch(url,{...opt,signal:AbortSignal.timeout(3500)});if(!r.ok)throw new Error(r.status);return r.json()}
 async function nonEvmBalance(c,addr){
  const f=chainFamily(c);
  if(f==="bitcoin"){const base=c.net==="testnet"?"https://mempool.space/testnet/api":"https://mempool.space/api";const j=await fetchJson(base+"/address/"+addr);return ((j.chain_stats.funded_txo_sum-j.chain_stats.spent_txo_sum)+(j.mempool_stats.funded_txo_sum-j.mempool_stats.spent_txo_sum))/1e8}
@@ -1314,7 +1372,7 @@ async function nonEvmBalance(c,addr){
 }
 async function fetchNonEvmBalances(){
  const jobs=[];
- for(const c of CHAINS.filter(x=>x.id!=="all"&&!["evm","solana"].includes(chainFamily(x)))){
+ for(const c of CHAINS.filter(x=>x.id!=="all"&&x.net===networkMode&&!["evm","solana"].includes(chainFamily(x)))){
   for(const a of ACCOUNTS){const addr=accountAddress(a,c);if(!addr)continue;
    const t=ASSETS.find(x=>x.chain===c.id&&x.native);if(!t)continue;
    jobs.push((async()=>{try{const q=await nonEvmBalance(c,addr);if(q!=null&&isFinite(q))LIVE.balances[assetKey(a,t)]=q}catch(e){}})());
@@ -1324,12 +1382,11 @@ async function fetchNonEvmBalances(){
 }
 const _fetchBalancesOrig=fetchBalances;
 let balanceRenderTimer=0;
-function scheduleBalanceRender(){clearTimeout(balanceRenderTimer);balanceRenderTimer=setTimeout(()=>{const sc=$("assets").scrollTop;render();$("assets").scrollTop=sc},250)}
+function scheduleBalanceRender(){}
 fetchBalances=async function(){
  const before=JSON.stringify(LIVE.balances);
- const core=_fetchBalancesOrig().then(()=>scheduleBalanceRender());
- fetchNonEvmBalances().then(()=>scheduleBalanceRender()).catch(()=>{});
- await core;
+ fetchNonEvmBalances().then(()=>{saveLiveCache();if(document.querySelector("#home.on"))render()}).catch(()=>{});
+ await _fetchBalancesOrig();
  return JSON.stringify(LIVE.balances)!==before;
 };
 const _fetchActivityOrig=fetchActivity;
@@ -1349,23 +1406,19 @@ refreshOnchain=async function(manual=false){
    const rows=await fetchJson("https://data-api.binance.vision/api/v3/ticker/24hr?symbols="+q);
    (rows||[]).forEach(r=>{const sym=r.symbol.replace(/USDT$/,""),v=parseFloat(r.lastPrice);if(v>0){LIVE.prices[sym]=v;if(PRICES[sym]!=null)PRICES[sym]=v;ASSETS.filter(a=>a.sym===sym).forEach(a=>a.chg=parseFloat(r.priceChangePercent)??a.chg)}});
   }catch(e){}
-  (async()=>{try{const ids=[...new Set(Object.values(PRICE_IDS).filter(Boolean))];
-   for(let i=0;i<ids.length;i+=12){const j=await fetchJson("https://api.coingecko.com/api/v3/simple/price?ids="+ids.slice(i,i+12).join(",")+"&vs_currencies=usd&include_24hr_change=true");
-    for(const[sym,id]of Object.entries(PRICE_IDS))if(id&&j[id]?.usd){LIVE.prices[sym]=j[id].usd;if(PRICES[sym]!=null)PRICES[sym]=j[id].usd;ASSETS.filter(a=>a.sym===sym).forEach(a=>a.chg=j[id].usd_24h_change??a.chg)}}
-  }catch(e){}})();
  })();
  const balP=fetchBalances();if(manual||document.querySelector("#activity.on"))fetchActivity().then(()=>renderActivity()).catch(()=>{});
  await Promise.allSettled([priceP,balP]);
- liveLoaded=true;LIVE.status="Realtime · "+Object.keys(LIVE.balances).length+" balances · "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ liveLoaded=true;saveLiveCache();LIVE.status="Realtime · "+Object.keys(LIVE.balances).length+" balances · "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
  const el=$("liveRead");if(el)el.textContent=LIVE.status;
  if(manual)toast("✓ Prices updated · live");
 };
 refreshWallet=async function(manual=false){
- if(refreshing)return;refreshing=true;
+ if(refreshing){window.__refreshQueued=true;return}refreshing=true;const modeAtStart=networkMode;
  const aScroll=$("assets").scrollTop,actScroll=$("activity").scrollTop;
- try{await refreshOnchain(manual);render();quote();bridgeQuote();$("assets").scrollTop=aScroll;$("activity").scrollTop=actScroll}
+ try{await refreshOnchain(manual);if(networkMode===modeAtStart){render();quote();bridgeQuote();$("assets").scrollTop=aScroll;$("activity").scrollTop=actScroll}}
  catch(e){if(manual)toast("Refresh failed")}
- finally{refreshing=false}
+ finally{refreshing=false;if(window.__refreshQueued){window.__refreshQueued=false;setTimeout(()=>refreshWallet(false),60)}}
 };
 // Sensitive light pull-to-refresh
 let pullStart=null,pullDist=0;
@@ -1400,19 +1453,26 @@ function renderChainCatalog(){
 })();
 // Rebuild chain/token selectors for all chains
 function rebuildSelectors(){
- const modeChains=CHAINS.filter(c=>c.id!=="all"&&c.net===networkMode&&(!enabledChains||enabledChains.has(c.id)));
+ let modeChains=CHAINS.filter(c=>c.id!=="all"&&c.net===networkMode&&(!enabledChains||enabledChains.has(c.id)));if(!modeChains.length){const core=CHAINS.find(c=>c.id===(networkMode==="testnet"?"giwa":"ethereum"));if(core){enabledChains?.add(core.id);modeChains=[core]}}
  const opts=modeChains.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
  ["sendChain","swapChain","bridgeFrom","bridgeTo"].forEach(id=>{const el=$(id),v=el.value;el.innerHTML=opts;el.value=modeChains.find(c=>c.id===v)?v:modeChains[0]?.id});
  if(!modeChains.find(c=>c.id===marketChain))marketChain=modeChains[0]?.id||"ethereum";
  $("swapChain").value=marketChain;
- const toks=[...new Set(ASSETS.concat(customAssets).filter(a=>a.net===networkMode).map(a=>a.sym))];
+ let toks=[...new Set(ASSETS.concat(customAssets).filter(a=>a.net===networkMode).map(a=>a.sym))];if(!toks.length)toks=["ETH"];
  ["sendTok","fromTok","toTok","bridgeTok"].forEach(id=>{const el=$(id),v=el.value;el.innerHTML=toks.map(t=>`<option>${esc(t)}</option>`).join("");el.value=toks.includes(v)?v:toks[0]});
  fillAddChains();syncSelectLogos();
 }
 const _setNetworkModeOrig=setNetworkMode;
-setNetworkMode=function(mode){_setNetworkModeOrig(mode);rebuildSelectors();renderTrending();refreshWallet(false)};
+setNetworkMode=function(mode){const target=mode==="testnet"?"testnet":"mainnet";if(target===networkMode&&document.querySelector("#home.on"))return;try{_setNetworkModeOrig(target);rebuildSelectors();renderTrending();quote();bridgeQuote();render()}catch(e){chain="all";marketChain=target==="testnet"?"giwa":"ethereum";try{rebuildSelectors();render()}catch(_){}}clearTimeout(window.__modeRefresh);window.__modeRefresh=setTimeout(()=>refreshWallet(false),60)};
 rebuildSelectors();renderConnect();loadFrame();window.__tilasDebug={get live(){return LIVE},get chains(){return CHAINS},get assets(){return ASSETS},get accounts(){return ACCOUNTS},owned:()=>accountAssets(ACCOUNTS.find(a=>a.id===account)),tradeResult:showTradeResult};
 
-render();quote();bridgeQuote();setTimeout(()=>refreshWallet(false),1400);
-if(saved.autoUpdate!==false)setTimeout(()=>checkUpdate(false),9000);
+// In-app styled pickers (no native Android select popup)
+function syncPickers(){document.querySelectorAll("[data-picker-label]").forEach(l=>{const sel=$(l.dataset.pickerLabel);if(sel)l.textContent=sel.options[sel.selectedIndex]?.text||sel.value})}
+function closePicker(){$("pickerModal").classList.remove("open")}
+document.querySelectorAll("[data-picker]").forEach(btn=>btn.onclick=()=>{const sel=$(btn.dataset.picker);if(!sel)return;$("pickerTitle").textContent=btn.dataset.pickerTitle||"Select";$("pickerOptions").innerHTML=[...sel.options].map(o=>`<button type="button" class="pickeropt ${o.value===sel.value?"on":""}" data-picker-value="${esc(o.value)}" aria-pressed="${o.value===sel.value}"><span>${esc(o.text)}</span><span class="radio" aria-hidden="true"></span></button>`).join("");$("pickerOptions").querySelectorAll("[data-picker-value]").forEach(o=>o.onclick=()=>{sel.value=o.dataset.pickerValue;sel.dispatchEvent(new Event("change",{bubbles:true}));syncPickers();closePicker()});$("pickerModal").classList.add("open")});
+$("pickerCancel").onclick=closePicker;$("pickerModal").addEventListener("click",e=>{if(e.target.id==="pickerModal")closePicker()});
+syncPickers();
+
+render();quote();bridgeQuote();requestAnimationFrame(()=>refreshWallet(false));
+if(saved.autoUpdate!==false)setTimeout(()=>checkUpdate(false),20000);
 </script></body></html>
