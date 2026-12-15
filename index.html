@@ -19,7 +19,7 @@ main{position:relative;z-index:1}
 main{max-width:460px;height:100dvh;margin:0 auto;padding:11px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 #home.on{display:flex;flex-direction:column;flex:1;min-height:0}
 #home .assets{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--brown) transparent;-webkit-overflow-scrolling:touch}
-#home .asset{flex:0 0 auto}
+#home  .asset{font-size:15px;flex:0 0 auto}
 #home .activity.on{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--brown) transparent;-webkit-overflow-scrolling:touch}
 #home .act{flex:0 0 auto}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-bottom:4px}header .logobtn{justify-self:start}
@@ -68,7 +68,7 @@ h2{font-size:15px;letter-spacing:2px;margin:24px 2px 8px}
 .act{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);align-items:center;column-gap:5px;padding:4px 0;min-height:56px;border-bottom:1px solid var(--line);animation:assetIn .45s ease both}.act .mini{justify-self:end}.act .amt b{font-size:12px;white-space:nowrap}.txlink{display:inline-block;margin-top:2px;font-size:10px;font-weight:900;color:var(--red);text-decoration:none;border-bottom:1.5px dotted var(--red)}.status{position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--paper);display:grid;place-items:center;font-size:10px;font-weight:950;color:#fff}.status.ok{background:#178a4c}.status.fail{background:#c8102e}.acticon{position:relative;flex:0 0 24px;width:24px;height:24px}
 .act:last-child{border:0}.act .grow{flex:1}.act small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}
 .assets{background:var(--paper);border:1.5px solid var(--brown);border-radius:22px;padding:2px 10px;box-shadow:0 2px 0 var(--brown)}
-.asset{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);align-items:center;column-gap:5px;padding:2px 0;min-height:44px;flex:0 0 auto;border-bottom:1px solid var(--line);cursor:pointer;animation:assetIn .45s ease both}@keyframes assetIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}.assetleft,.actleft{display:flex;align-items:center;gap:8px;min-width:0}
+ .asset{font-size:15px;display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);align-items:center;column-gap:5px;padding:2px 0;min-height:44px;flex:0 0 auto;border-bottom:1px solid var(--line);cursor:pointer;animation:assetIn .45s ease both}@keyframes assetIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}.assetleft,.actleft{display:flex;align-items:center;gap:8px;min-width:0}
 .asset:last-child{border:0}
 .coin{width:24px;height:24px;flex:0 0 24px;border:1.5px solid var(--brown);border-radius:50%;display:grid;place-items:center;font-weight:950;background:var(--cream)}
 .coin.red{background:var(--red);color:#fff}.coin.dark{background:var(--brown);color:var(--cream)}
@@ -142,6 +142,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 .modal.open{display:flex}.sheet{background:var(--paper);color:var(--brown);border:1.5px solid var(--brown);border-radius:26px 26px 0 0;width:min(460px,100%);max-height:92dvh;overflow-y:auto;padding:18px;box-shadow:0 -2px 0 var(--brown)}
 .sheet h2{margin:0 0 4px;letter-spacing:0}.sheet .note{padding-top:2px}
 @media(min-width:760px){main{max-width:520px;padding-top:24px}.balance{font-size:44px}}
+.asset{padding-top:7px;padding-bottom:7px}.asset b{font-size:15px}.asset small{font-size:12px}.asset .coin{width:30px;height:30px}.avatar,.wicon{border-radius:50%!important;overflow:hidden!important}.avatar img,.wicon img{border-radius:50%!important}
 </style></head><body>
 <main>
 <header><button class="logobtn" data-go="home" aria-label="TILAS home"><img id="brandLogo" src="assets/tilas-logo.png" data-dark-logo="assets/tilas-logo.png" data-light-logo="assets/tilas-logo-light.png" alt="TILAS"></button><div class="netwrap"><button class="netbtn" id="netBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select network"></button><div class="netmenu" id="netMenu" role="menu"></div></div><button class="connectbtn" id="settingsBtn" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button><button class="connectbtn" id="connectBtn" data-go="connect" style="display:none" aria-label="Connect Wallet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg><b id="connectLabel" data-i18n="connect">Connect Wallet</b></button></header>
@@ -149,7 +150,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 <div id="pullHint">↓ Release to refresh</div>
 <section class="view on" id="home">
  <div class="card">
-  <button class="eyebtn" id="eyeBtn" type="button" aria-label="Hide balances" aria-pressed="false" title="Hide balances"></button><button class="refreshbtn" id="refreshBtn" type="button" aria-label="Refresh wallet" title="Refresh wallet">↻</button>
+  <button class="eyebtn" id="eyeBtn" type="button" aria-label="Hide balances" aria-pressed="false" title="Hide balances"></button>
   <div class="cardtop">
    <div class="acctwrap"><button class="acctbtn" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select wallet"></button><div class="acctmenu" id="acctMenu" role="menu"></div></div>
    <div class="chainwrap"><button class="chainbtn" id="chainBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select chain"></button><div class="chainmenu" id="chainMenu" role="menu"></div></div></div>
@@ -157,7 +158,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
   <div class="change" id="change">▲ 2.4% today</div></div>
   <div class="actions">
    <button data-go="send"><span>↑</span><b data-i18n="send">Send</b></button>
-   <button data-go="browser"><span>◎</span><b data-i18n="browser">Browser</b></button>
+   <button data-go="browser"><b data-i18n="browser">Browser</b></button>
    <button data-go="receive"><span>↓</span><b data-i18n="receive">Receive</b></button>
    <button class="primary" data-go="swap"><span>↔</span><b data-i18n="market">Market</b></button>
   </div>
@@ -178,7 +179,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
  <button class="wide primary" id="sendBtn">Send</button></div></section>
 
 <section class="view" id="receive"><div class="panel"><button class="back" data-go="home">← Home</button><h1>Receive</h1>
- <div class="center recvTok"><span class="tok"><span class="toklogo" id="recvTokLogo"></span><b id="recvTokSym">ETH</b></span></div><div class="qr"></div><div class="center" id="recvAddr">0x8a0b027d178129476fecc38f0293caf92c9fa27e</div>
+ <div class="center recvTok"><span class="tok"><span class="toklogo" id="recvTokLogo"></span><b id="recvTokSym">ETH</b></span></div><div class="qr"><img id="recvQr" alt="Receive QR" width="180" height="180"></div><div class="center" id="recvAddr">0x8a0b027d178129476fecc38f0293caf92c9fa27e</div>
  <button class="wide primary" id="copy">Copy</button></div></section>
 
 <section class="view" id="swap"><div class="panel"><div class="markethead"><button class="back" data-go="home" aria-label="Back">‹</button></div>
@@ -190,7 +191,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
  <div><label>TO</label><div class="selectwrap"><span class="toklogo" id="toTokLogo"></span><select id="toTok"><option>USDC</option><option>ETH</option><option>SOL</option><option>mKRW</option></select></div></div>
  <label>AMOUNT</label><input id="swapAmt" inputmode="decimal" value="0.01">
  <div class="row"><span>Receive</span><span class="tok"><span class="toklogo" id="quoteLogo"></span><span id="quote">—</span></span></div>
- <button class="wide primary" data-toast="Demo only">Swap</button></div>
+ <button class="wide primary" disabled aria-disabled="true">Swap · disabled</button></div>
  <div id="bridgePanel" style="display:none">
  <div class="swapbox"><div><label>FROM CHAIN</label><div class="selectwrap"><span class="toklogo" id="bridgeFromLogo"></span><select id="bridgeFrom"></select></div></div>
  <button class="flip" id="bridgeFlip" aria-label="Flip chains">↔</button>
@@ -199,7 +200,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
  <label>AMOUNT</label><input id="bridgeAmt" inputmode="decimal" value="0.01">
  <div class="row"><span>Receive</span><span class="tok"><span class="toklogo" id="bridgeQuoteLogo"></span><span id="bridgeQuote">—</span></span></div>
  <div class="row"><span>Fee · Time</span><span id="bridgeFee">—</span></div>
- <button class="wide primary" id="bridgeBtn">Bridge</button></div></div>
+ <button class="wide primary" id="bridgeBtn" disabled aria-disabled="true">Bridge · disabled</button></div></div>
  <div id="trendWrapMarket"><div class="trendhead"><b id="trendTitleMarket">🔥 TRENDING</b><span id="trendLiveMarket">LIVE</span></div><div class="trending" id="trendingMarket"></div></div></section>
 
 <section class="view" id="browser"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="browser">Browser</h1>
@@ -278,7 +279,7 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 <details open><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>APK Version</span><b id="appVersion">0.7.8</b></div>
+ <div class="row"><span>APK Version</span><b id="appVersion">0.7.9</b></div>
  <div class="row"><span>Auto update</span><button class="toggle on" data-set="autoUpdate" aria-label="Auto update"><i></i></button></div>
  <button class="wide primary" id="checkUpdate">Check for update</button>
  <div class="note" id="updateStatus">Auto-check on open · GitHub Pages</div>
@@ -291,10 +292,10 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 <button class="wide" id="updateLater">Later</button>
 </div></div>
 <div class="modal" id="addTokenModal" role="dialog" aria-modal="true" aria-label="Add Token"><div class="sheet">
-<h2>Add Token</h2><div class="note">Custom token · demo, balance 0</div>
+<h2>Add Token</h2><div class="note">Custom token · verified onchain</div>
 <label for="addSym">SYMBOL</label><input id="addSym" maxlength="10" placeholder="e.g. DAI" autocomplete="off">
 <label for="addName">NAME / NETWORK</label><input id="addName" maxlength="28" placeholder="e.g. Dai · Ethereum" autocomplete="off">
-<label for="addAddr">CONTRACT ADDRESS (OPTIONAL)</label><input id="addAddr" maxlength="64" placeholder="0x…" autocomplete="off">
+<label for="addAddr">CONTRACT / MINT ADDRESS</label><input id="addAddr" maxlength="64" placeholder="0x… / Solana mint" autocomplete="off">
 <button class="wide primary" id="addTokenSave">Add Token</button>
 <button class="wide" id="addTokenCancel">Cancel</button>
 </div></div>
@@ -312,33 +313,13 @@ details{border:1.5px solid var(--brown);border-radius:20px;margin-top:10px;backg
 <script>
 const CHAINS=[
  {id:"all",net:"both",name:"All chains",addr:"sanubari.up · 0x8a0b…9fa27e",bal:2846.20,chg:"▲ 2.4% today"},
- {id:"ethereum",net:"mainnet",name:"Ethereum",addr:"0x8a0b…9fa27e",bal:1240.50,chg:"▲ 1.8% today"},
- {id:"base",net:"mainnet",name:"Base",addr:"0x8a0b…9fa27e",bal:642.10,chg:"▲ 3.1% today"},
- {id:"arbitrum",net:"mainnet",name:"Arbitrum",addr:"0x8a0b…9fa27e",bal:388.40,chg:"▼ 0.6% today"},
- {id:"solana",net:"mainnet",name:"Solana",addr:"5GoU…ZE6NS",bal:421.00,chg:"▲ 4.2% today"},
- {id:"giwa",net:"testnet",name:"GIWA",addr:"sanubari.up",bal:154.20,chg:"▲ 0.9% today"}];
+ {id:"ethereum",net:"mainnet",name:"Ethereum",chainId:1,rpc:"https://ethereum-rpc.publicnode.com",rpcs:["https://eth.drpc.org","https://ethereum-rpc.publicnode.com","https://cloudflare-eth.com"],explorer:"https://etherscan.io/tx/",native:"ETH",chg:"▲ 1.8% today"},
+ {id:"base",net:"mainnet",name:"Base",chainId:8453,rpc:"https://mainnet.base.org",rpcs:["https://base.drpc.org","https://mainnet.base.org","https://base-rpc.publicnode.com"],explorer:"https://basescan.org/tx/",native:"ETH",chg:"▲ 3.1% today"},
+ {id:"arbitrum",net:"mainnet",name:"Arbitrum",chainId:42161,rpc:"https://arb1.arbitrum.io/rpc",rpcs:["https://arbitrum.drpc.org","https://arb1.arbitrum.io/rpc"],explorer:"https://arbiscan.io/tx/",native:"ETH",chg:"▼ 0.6% today"},
+ {id:"solana",net:"mainnet",name:"Solana",rpc:"https://solana-rpc.publicnode.com",rpcs:["https://solana-rpc.publicnode.com","https://api.mainnet-beta.solana.com"],explorer:"https://solscan.io/tx/",native:"SOL",chg:"▲ 4.2% today"},
+ {id:"giwa",net:"testnet",name:"GIWA",chainId:91342,rpc:"https://sepolia-rpc.giwa.io",explorer:"https://sepolia-explorer.giwa.io/tx/",native:"ETH",chg:"▲ 0.9% today"}];
 const ASSETS=[
- {sym:"ETH",name:"Ethereum",chain:"ethereum",net:"mainnet",amt:"0.30 ETH",usd:885.00,chg:1.8,pts:[2810,2845,2820,2880,2905,2890,2950]},
- {sym:"USDC",name:"Ethereum",chain:"ethereum",net:"mainnet",amt:"355.50 USDC",usd:355.50,chg:0.1,pts:[0.999,1.000,1.001,1.000,1.000,1.001,1.000]},
- {sym:"ETH",name:"Base",chain:"base",net:"mainnet",amt:"0.15 ETH",usd:442.10,chg:3.1,pts:[2790,2830,2875,2860,2910,2940,2950]},
- {sym:"USDC",name:"Base",chain:"base",net:"mainnet",amt:"200.00 USDC",usd:200.00,chg:-0.2,pts:[1.001,1.000,0.999,1.000,0.999,0.999,0.998]},
- {sym:"ETH",name:"Arbitrum",chain:"arbitrum",net:"mainnet",amt:"0.05 ETH",usd:150.00,chg:2.2,pts:[2800,2825,2850,2840,2895,2920,2950]},
- {sym:"USDC",name:"Arbitrum",chain:"arbitrum",net:"mainnet",amt:"238.40 USDC",usd:238.40,chg:-0.6,pts:[1.002,1.001,1.000,0.999,1.000,0.999,0.998]},
- {sym:"SOL",name:"Solana",chain:"solana",net:"mainnet",amt:"2.80 SOL",usd:421.00,chg:4.2,pts:[138,141,140,144,146,148,150]},
- {sym:"USDC",name:"Solana",chain:"solana",net:"mainnet",amt:"120.00 USDC",usd:120.00,chg:0.0,pts:[1.000,1.000,0.999,1.000,1.001,1.000,1.000]},
- {sym:"ETH",name:"Base · WETH",chain:"base",net:"mainnet",amt:"0.04 ETH",usd:118.00,chg:2.6,pts:[2800,2835,2815,2870,2900,2925,2950]},
- {sym:"ETH",name:"Ethereum · wstETH",chain:"ethereum",net:"mainnet",amt:"0.03 ETH",usd:96.00,chg:1.5,pts:[3050,3070,3060,3100,3120,3135,3150]},
- {sym:"ETH",name:"GIWA Sepolia",chain:"giwa",net:"testnet",amt:"0.0007 ETH",usd:2.00,chg:0.9,pts:[2900,2910,2895,2925,2940,2935,2950]},
- {sym:"DAI",name:"Ethereum",chain:"ethereum",net:"mainnet",amt:"120.00 DAI",usd:120.00,chg:0.0,pts:[1,1,0.999,1,1.001,1,1]},
- {sym:"LINK",name:"Ethereum",chain:"ethereum",net:"mainnet",amt:"8.00 LINK",usd:110.40,chg:2.4,pts:[12.8,13.0,12.9,13.3,13.5,13.6,13.8]},
- {sym:"ARB",name:"Arbitrum",chain:"arbitrum",net:"mainnet",amt:"250.00 ARB",usd:98.00,chg:-4.0,pts:[0.42,0.41,0.40,0.405,0.395,0.398,0.392]},
- {sym:"DEGEN",name:"Base",chain:"base",net:"mainnet",amt:"1,000 DEGEN",usd:3.10,chg:8.2,pts:[0.0027,0.0028,0.00275,0.0029,0.003,0.00295,0.0031]},
- {sym:"BONK",name:"Solana",chain:"solana",net:"mainnet",amt:"500,000 BONK",usd:4.05,chg:6.7,pts:[0.0000072,0.0000075,0.0000074,0.0000078,0.000008,0.0000079,0.0000081]},
- {sym:"JUP",name:"Solana",chain:"solana",net:"mainnet",amt:"40.00 JUP",usd:7.20,chg:2.9,pts:[0.16,0.165,0.162,0.17,0.175,0.172,0.18]},
- {sym:"mKRW",name:"GIWA Sepolia",chain:"giwa",net:"testnet",amt:"1,022,000 mKRW",usd:152.20,chg:-1.4,pts:[0.000152,0.000151,0.000152,0.000150,0.000149,0.000150,0.000148]},
- {sym:"USDC",name:"GIWA Sepolia",chain:"giwa",net:"testnet",amt:"250.00 USDC",usd:250.00,chg:0.0,pts:[1,1,1,1,1,1,1]},
- {sym:"ETH",name:"GIWA Sepolia · WETH",chain:"giwa",net:"testnet",amt:"0.0100 ETH",usd:29.50,chg:0.9,pts:[2900,2910,2895,2925,2940,2935,2950]},
- {sym:"DAI",name:"GIWA Sepolia",chain:"giwa",net:"testnet",amt:"75.00 DAI",usd:75.00,chg:0.1,pts:[1,0.999,1,1,1.001,1,1]}];
+ {sym:"ETH",name:"Ethereum",chain:"ethereum",net:"mainnet",amt:"—",usd:0,chg:1.8,pts:[2810,2845,2820,2880,2905,2890,2950],native:true,decimals:18}, {sym:"USDC",name:"Ethereum",chain:"ethereum",net:"mainnet",amt:"—",usd:0,chg:0.1,pts:[0.999,1.000,1.001,1.000,1.000,1.001,1.000],contract:"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",decimals:6}, {sym:"ETH",name:"Base",chain:"base",net:"mainnet",amt:"—",usd:0,chg:3.1,pts:[2790,2830,2875,2860,2910,2940,2950],native:true,decimals:18}, {sym:"USDC",name:"Base",chain:"base",net:"mainnet",amt:"—",usd:0,chg:-0.2,pts:[1.001,1.000,0.999,1.000,0.999,0.999,0.998],contract:"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",decimals:6}, {sym:"ETH",name:"Arbitrum",chain:"arbitrum",net:"mainnet",amt:"—",usd:0,chg:2.2,pts:[2800,2825,2850,2840,2895,2920,2950],native:true,decimals:18}, {sym:"USDC",name:"Arbitrum",chain:"arbitrum",net:"mainnet",amt:"—",usd:0,chg:-0.6,pts:[1.002,1.001,1.000,0.999,1.000,0.999,0.998],contract:"0xaf88d065e77c8cC2239327C5EDb3A432268e5831",decimals:6}, {sym:"SOL",name:"Solana",chain:"solana",net:"mainnet",amt:"—",usd:0,chg:4.2,pts:[138,141,140,144,146,148,150],native:true,decimals:9}, {sym:"USDC",name:"Solana",chain:"solana",net:"mainnet",amt:"—",usd:0,chg:0.0,pts:[1.000,1.000,0.999,1.000,1.001,1.000,1.000],mint:"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",decimals:6}, {sym:"ETH",name:"Base · WETH",chain:"base",net:"mainnet",amt:"—",usd:0,chg:2.6,pts:[2800,2835,2815,2870,2900,2925,2950],contract:"0x4200000000000000000000000000000000000006",decimals:18}, {sym:"ETH",name:"Ethereum · wstETH",chain:"ethereum",net:"mainnet",amt:"—",usd:0,chg:1.5,pts:[3050,3070,3060,3100,3120,3135,3150],contract:"0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",decimals:18}, {sym:"DAI",name:"GIWA Sepolia",chain:"giwa",net:"testnet",amt:"—",usd:0,chg:0.1,pts:[1,0.999,1,1,1.001,1,1]}];
 
 const ETH_SVG='<img src="data:image/png;base64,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" alt="ETH">';
 const USDC_SVG='<img src="data:image/png;base64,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" alt="USDC">';
@@ -354,8 +335,8 @@ solana:SOL_SVG,
 giwa:'<img src="data:image/png;base64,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1QeHh2VZj8djs9keeeSRgoKCHj16oEZvJ27jmDEHrBwilQghh8PxzTffLF269ODBg0lJSTqdDkmW313j8fegqIaGhnfeeWf69OkxD/s0Ie4EgNMMb9iwYeLEiWq1GuL0V/2g2LijVBAEj8djMBjGjBnz4osv9urVCzW+tnhwOpsFODyNELLb7WvXrl2yZMmJEydABtfVLcPA94knnli2bBmsaY0f60dxKAC8poCiqHnz5k2fPv1alsrh2XWv18vz/NChQ6dNmzZ48GDU6OgT078BpDKoqan55JNPli1bVllZCWtaryX3MyR06d2797fffpuRkQHD7vjxf1B8CgA8Gaj9p556avXq1Var9Y/m7fEYC9z9Hj16/PWvf3344YfVajUMqcObV1mGwKpSWO134sSJefPmrV27NhQKGQwGJDkP/FJgntFms33//fc9e/aEdxEnwR9M3AkAA4OBurq6cePG7du3z2QyMQxzae+JXUyTyfT000+/9NJLmZmZ+OMxKHeCIg0WFRUVvffee5ATUaPRsCzb5GK4ErzZZcuWPfzwwzDPE4uCX4X4FQAeDBw7dmz48OH19fVNcg9Dwx8IBPx+/3333Tdz5sx+/fohhGBHabz5mgmA2HjUn0Kh8Hq9n3zyyfz582tra2Fbn7QrgGscDsdbb701c+ZMaPvj9HWI8YogCDzPsywriuLGjRstFotarbbZbBaLxWazWa1Ws9lMUVRGRsb777/v8/lEUcRbVfAGK0IYgVrleR4qWRTFAwcODB8+nKZprVZrbcRmsyUnJyOEnnrqqVAoBLtD4/Z1xK8AMKCB77//vlu3bnjvn1Kp1Gq1Y8aM2b9/P1yG3wohCgiCABXu9/sXLFjQrl07hBDs9kQIpaSkvP7669Aqxa3pA/HrAmHExlhETU3Npk2b9u/f7/F4srKyhg4deuedd6pUqrjuYRMXURIjKi8v3759++HDhzmOa9eu3ZAhQ7p3744alznGuqRXohkIAPijqoz/Kk5soB299BWIUTnY8OZpNgJAjU0OXptFlvHED02WzTWjiZfmJAACIew0D5kSCBGCCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga4gACLKGCIAga/4f79u5fvcMfSgAAAAASUVORK5CYII=" alt="GIWA">'};
 const ACCOUNTS=[
  {id:"tilas",name:"Wallet Agent",label:"sanubari.up",addr:"0x8a0b…9fa27e",full:"0x8a0b027d178129476fecc38f0293caf92c9fa27e",initial:"A",kind:"evm",scale:1},
- {id:"wallet1",name:"Wallet 1",label:"0x8432…11ff",addr:"0x8432…11ff",full:"0x843271f08C24308FC45A6A72CB4f9326249911ff",initial:"1",kind:"evm",scale:.42},
- {id:"wallet2",name:"Wallet 2",label:"0x3304…060a",addr:"0x3304…060a",full:"0x33040F78D517449e6e5a71dF708b21270299060a",initial:"2",kind:"evm",scale:.18},
+ {id:"wallet1",name:"Wallet 1",label:"0x8432…11ff",addr:"0x8432…11ff",full:"0x843271f08C24308FC45A6A72CB4f9326249911ff",initial:"1",kind:"evm",scale:1},
+ {id:"wallet2",name:"Wallet 2",label:"0x3304…060a",addr:"0x3304…060a",full:"0x33040F78D517449e6e5a71dF708b21270299060a",initial:"2",kind:"evm",scale:1},
  {id:"solana",name:"Solana Wallet",label:"5GoU…ZE6NS",addr:"5GoU…ZE6NS",full:"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS",initial:"◎",kind:"solana",scale:1}];
 let chain="all",marketChain="ethereum",hide=false,currency="USD",account="tilas",networkMode="mainnet";
 let saved={};try{saved=JSON.parse(localStorage.getItem("tilas")||"{}")}catch(e){}
@@ -373,7 +354,7 @@ function renderNet(){
  const test=networkMode==="testnet";
  $("netBtn").className="netbtn"+(test?" test":"");
  $("netBtn").innerHTML=`<span class="dot"></span><span>${test?"Testnet":"Mainnet"}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
- $("netMenu").innerHTML=[["mainnet","Mainnet","Live networks"],["testnet","Testnet","GIWA Sepolia · demo"]].map(([id,name,sub])=>`<button class="netopt ${networkMode===id?"on":""}" data-net="${id}" aria-pressed="${networkMode===id}"><span class="dot ${id==="testnet"?"test":""}"></span><span><b>${name}</b><small>${sub}</small></span></button>`).join("");
+ $("netMenu").innerHTML=[["mainnet","Mainnet","Live networks"],["testnet","Testnet","GIWA Sepolia · onchain"]].map(([id,name,sub])=>`<button class="netopt ${networkMode===id?"on":""}" data-net="${id}" aria-pressed="${networkMode===id}"><span class="dot ${id==="testnet"?"test":""}"></span><span><b>${name}</b><small>${sub}</small></span></button>`).join("");
  document.querySelectorAll("[data-net]").forEach(b=>b.onclick=()=>setNetworkMode(b.dataset.net));
 }
 const EYE_OPEN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -381,20 +362,14 @@ const EYE_CLOSED='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke
 function renderEye(){const b=$("eyeBtn");if(!b)return;b.innerHTML=hide?EYE_CLOSED:EYE_OPEN;b.setAttribute("aria-pressed",String(hide));b.setAttribute("aria-label",hide?"Show balances":"Hide balances");b.title=hide?"Show balances":"Hide balances";document.body.classList.toggle("hidebal",hide);const tg=document.querySelector('[data-set="hide"]');if(tg)tg.classList.toggle("on",hide)}
 
 const EXPLORERS={ethereum:"https://etherscan.io/tx/",base:"https://basescan.org/tx/",arbitrum:"https://arbiscan.io/tx/",solana:"https://solscan.io/tx/",giwa:"https://sepolia-explorer.giwa.io/tx/"};
-const ACTIVITY=[
- {type:"Market",chain:"giwa",net:"testnet",when:"today",sym:"mKRW",amt:"+1,036,000 mKRW",chg:-0.9,pts:[0.000152,0.000150,0.000151,0.000149,0.000150,0.000148,0.000148],ok:true,hash:"0x5ba8acb3cf123e929f20befdbb20468a6e3379c064077ad8f5d4b290cebb8285"},
- {type:"Receive",chain:"solana",net:"mainnet",when:"yesterday",sym:"SOL",amt:"+2.80 SOL",chg:4.2,pts:[138,141,140,144,146,148,150],ok:true,hash:"5xKz9mPqR4tVwYbN8cD3fG6hJ2sL7aQ9eR1uT4wX6yZ8bC3dF5gH7jK9mN2pQ4rS6tU8vW"},
- {type:"Send",chain:"base",net:"mainnet",when:"yesterday",sym:"ETH",amt:"-0.05 ETH",chg:1.8,pts:[2810,2845,2820,2880,2905,2890,2950],ok:true,hash:"0x8f3a91c2d4e5b60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b"},
- {type:"Swap",chain:"ethereum",net:"mainnet",when:"2 days ago",sym:"USDC",amt:"+295.00 USDC",chg:0.1,pts:[1,1,0.999,1,1,1.001,1],ok:false,hash:"0x1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b"},
- {type:"Bridge",chain:"arbitrum",net:"mainnet",when:"3 days ago",sym:"ETH",amt:"+0.02 ETH",chg:2.2,pts:[2800,2825,2850,2840,2895,2920,2950],ok:true,hash:"0x9e8d7c6b5a493827160f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d"},
- {type:"Receive",chain:"solana",net:"mainnet",when:"4 days ago",sym:"USDC",amt:"+120.00 USDC",chg:0.0,pts:[1,1,0.999,1,1.001,1,1],ok:true,hash:"3mN8pQ2rS5tU7vW9xY1zA4bC6dE8fG0hJ2kL4mN6pQ8rS0tU2vW4xY6zA8bC0dE2fG4h"},
- {type:"Send",chain:"giwa",net:"testnet",when:"yesterday",sym:"ETH",amt:"-0.0005 ETH",chg:0.9,pts:[2900,2910,2895,2925,2940,2935,2950],ok:false,hash:"0x2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c"},
- {type:"Receive",chain:"ethereum",net:"mainnet",when:"5 days ago",sym:"ETH",amt:"+0.10 ETH",chg:1.5,pts:[2750,2790,2770,2830,2870,2910,2950],ok:true,hash:"0x7c6b5a493827160f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e"}];
+let liveActivity=[];const LIVE={balances:{},prices:{ETH:0,SOL:0,USDC:1,DAI:1},status:"Onchain · connecting RPC…"}
 function acctKind(a){return a&&a.kind==="solana"?"solana":"evm"}
+function assetKey(a,x){return a.id+"|"+x.chain+"|"+x.sym+"|"+(x.contract||x.mint||x.addr||"native")}
 function accountAssets(a,mode=networkMode,chainFilter="all"){
- return ASSETS.concat(customAssets).filter(x=>x.net===mode&&(chainFilter==="all"||x.chain===chainFilter)&&(acctKind(a)!=="solana"||x.chain==="solana"));
+ return ASSETS.concat(customAssets).filter(x=>x.net===mode&&(chainFilter==="all"||x.chain===chainFilter)&&(acctKind(a)!=="solana"||x.chain==="solana")).map(x=>{const q=LIVE.balances[assetKey(a,x)];const price=LIVE.prices[x.sym]||(x.sym==="mKRW"?0.00067:0);return {...x,qty:q,amt:q==null?"— "+x.sym:fmtQty(q)+" "+x.sym,usd:q==null?0:q*price}});
 }
-function accountTotal(a,mode=networkMode){return accountAssets(a,mode).reduce((s,x)=>s+x.usd,0)*(acctKind(a)==="solana"?1:a.scale)}
+function fmtQty(q){return q===0?"0":q<0.000001?q.toExponential(2):q.toLocaleString("en-US",{maximumFractionDigits:q<1?6:4})}
+function accountTotal(a,mode=networkMode){return accountAssets(a,mode).reduce((s,x)=>s+x.usd,0)}
 function walletLogo(a){return acctKind(a)==="solana"?SOL_SVG:ETH_SVG}
 let shownBalance=null,balanceFrame=0;
 function animateBalance(rawUsd){
@@ -406,7 +381,7 @@ function animateBalance(rawUsd){
 }
 function renderActivity(){
  const ac=ACCOUNTS.find(a=>a.id===account);
- const rows=ACTIVITY.filter(x=>x.net===networkMode&&(chain==="all"||x.chain===chain)&&(acctKind(ac)!=="solana"||x.chain==="solana"));
+ const rows=liveActivity.filter(x=>x.net===networkMode&&(chain==="all"||x.chain===chain)&&(acctKind(ac)!=="solana"||x.chain==="solana"));
  const icon={Market:"↔",Receive:"↓",Send:"↑",Swap:"⇄",Bridge:"⛓"};
  $("activityList").innerHTML=rows.length?rows.map((x,i)=>{
   const c=CHAINS.find(y=>y.id===x.chain),base=(c&&c.explorer)||EXPLORERS[x.chain]||"";
@@ -434,9 +409,9 @@ function render(){
  $("chainBtn").setAttribute("aria-label","Select chain · "+c.name);$("chainBtn").title=c.name;
  $("chainMenu").innerHTML=visibleChains().map(x=>`<button class="chainopt ${x.id===chain?"on":""}" data-chain="${x.id}" aria-pressed="${x.id===chain}"><span class="cicon">${CHAIN_ICONS[x.id]||CHAIN_ICONS.all}</span><span>${esc(x.name)}</span></button>`).join("")+`<button class="chainopt addchain" id="addChainRow" aria-label="Add Chain"><span>＋</span><span>Add Chain</span></button>`;
  const acr=$("addChainRow");if(acr)acr.onclick=e=>{e.stopPropagation();$("chainMenu").classList.remove("open");$("addChainNote").textContent=(networkMode==="testnet"?"Testnet":"Mainnet")+" · custom network";$("addChainModal").classList.add("open");setTimeout(()=>$("acName").focus(),60)};
- $("recvAddr").textContent=acctKind(ac)==="solana"||chain==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":ac.full;{const rs=acctKind(ac)==="solana"||chain==="solana"?"SOL":(chain==="giwa"||(chain==="all"&&networkMode==="testnet"))?"mKRW":"ETH";$("recvTokSym").textContent=rs;setLogo("recvTokLogo",TOKEN_ICONS[rs])}const list=accountAssets(ac,networkMode,chain);animateBalance(list.reduce((s,a)=>s+a.usd,0)*(acctKind(ac)==="solana"?1:ac.scale));renderActivity();const chg=(chain==="all"&&networkMode==="testnet")?"▲ 0.9% today":c.chg;$("change").textContent=chg;
+ {const _ra=acctKind(ac)==="solana"||chain==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":ac.full;$("recvQr").src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data="+encodeURIComponent(_ra)}$("recvAddr").textContent=acctKind(ac)==="solana"||chain==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":ac.full;{const rs=acctKind(ac)==="solana"||chain==="solana"?"SOL":(chain==="giwa"||(chain==="all"&&networkMode==="testnet"))?"mKRW":"ETH";$("recvTokSym").textContent=rs;setLogo("recvTokLogo",TOKEN_ICONS[rs])}const list=accountAssets(ac,networkMode,chain);animateBalance(list.reduce((s,a)=>s+a.usd,0));renderActivity();const chg=(chain==="all"&&networkMode==="testnet")?"▲ 0.9% today":c.chg;$("change").textContent=chg;
  $("change").style.color=chg.startsWith("▼")?"#c8102e":"#178a4c";
- $("assets").innerHTML=(list.length?list.map((a,i)=>`<div class="asset" style="animation-delay:${i*35}ms" data-asset="${a.sym}" data-asset-chain="${a.chain}" role="button" tabindex="0" aria-label="Market ${a.sym} on ${a.name}"><div class="assetleft"><div class="coinwrap"><div class="coin logo">${TOKEN_ICONS[a.sym]||`<span class="trendinit">${esc(a.sym.slice(0,2))}</span>`}</div><span class="cbadge" title="${a.name}">${CHAIN_ICONS[a.chain]||""}</span></div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div></div>${spark(a.pts,a.chg)}<div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd*(acctKind(ac)==="solana"?1:ac.scale))}</small></div></div>`).join(""):'<div class="asset"><div class="grow"><b>No assets</b><small>This wallet · this network</small></div></div>')+`<button class="addtoken" id="addTokenRow" aria-label="Add Token"><span class="plus">+</span><b>Add Token</b></button>`;
+ $("assets").innerHTML=(list.length?list.map((a,i)=>`<div class="asset" style="animation-delay:${i*35}ms" data-asset="${a.sym}" data-asset-chain="${a.chain}" role="button" tabindex="0" aria-label="Market ${a.sym} on ${a.name}"><div class="assetleft"><div class="coinwrap"><div class="coin logo">${TOKEN_ICONS[a.sym]||`<span class="trendinit">${esc(a.sym.slice(0,2))}</span>`}</div><span class="cbadge" title="${a.name}">${CHAIN_ICONS[a.chain]||""}</span></div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div></div>${spark(a.pts,a.chg)}<div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd)}</small></div></div>`).join(""):'<div class="asset"><div class="grow"><b>No assets</b><small>This wallet · this network</small></div></div>')+`<button class="addtoken" id="addTokenRow" aria-label="Add Token"><span class="plus">+</span><b>Add Token</b></button>`;
  const at=$("addTokenRow");if(at)at.onclick=()=>{$("addTokenModal").classList.add("open");setTimeout(()=>$("addSym").focus(),60)};
  document.querySelectorAll("[data-asset]").forEach(el=>{const open=()=>{const sym=el.dataset.asset;marketChain=el.dataset.assetChain||marketChain;if(PRICES[sym]){$("fromTok").value=sym;$("toTok").value=sym==="USDC"?"ETH":"USDC";quote()}go("swap")};el.onclick=open;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}});
  document.querySelectorAll("[data-chain]").forEach(b=>b.onclick=()=>{chain=b.dataset.chain;$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false");render()});
@@ -648,11 +623,6 @@ $("searchEngine").value=saved.searchEngine||"bing";
 $("searchEngine").onchange=e=>{saved.searchEngine=e.target.value;saveSet();toast("Saved")};
 $("clearBrowser").onclick=()=>{bTabs=[{hist:["tilas://start"],ix:0}];bTab=0;bHist=bTabs[0].hist;bIx=0;bUrl="tilas://start";syncTab();loadFrame();toast("History cleared")};
 loadFrame();
-// Send validation (demo, no signing)
-$("sendBtn").onclick=()=>{const to=$("sendTo").value.trim(),amt=parseFloat($("sendAmt").value);
- if(!to)return toast("Enter recipient");
- if(!(amt>0))return toast("Enter amount");
- toast("Demo only · no funds sent")};
 
 
 // Live onchain read (GIWA Sepolia, read-only, no signing)
@@ -678,7 +648,7 @@ function bridgeQuote(){setLogo("bridgeFromLogo",CHAIN_ICONS[$("bridgeFrom").valu
  $("bridgeFee").textContent=same?"—":"0.1% · ~1-3 min"}
 ["bridgeFrom","bridgeTo","bridgeTok","bridgeAmt"].forEach(id=>$(id).addEventListener("input",bridgeQuote));
 $("bridgeFlip").onclick=()=>{const f=$("bridgeFrom").value;$("bridgeFrom").value=$("bridgeTo").value;$("bridgeTo").value=f;bridgeQuote()};
-$("bridgeBtn").onclick=()=>{if($("bridgeFrom").value===$("bridgeTo").value)return toast("Pick different chains");if(!(parseFloat($("bridgeAmt").value)>0))return toast("Enter amount");toast("Demo only · no funds bridged")};
+$("bridgeBtn").onclick=()=>{if($("bridgeFrom").value===$("bridgeTo").value)return toast("Pick different chains");if(!(parseFloat($("bridgeAmt").value)>0))return toast("Enter amount");toast("Bridge disabled")};
 document.querySelectorAll("[data-market-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-market-tab]").forEach(x=>x.classList.toggle("on",x===b));const br=b.dataset.marketTab==="bridge";$("bridgePanel").style.display=br?"block":"none";$("swapPanel").style.display=br?"none":"block";if(br)bridgeQuote()});
 bridgeQuote();
 
@@ -696,55 +666,146 @@ renderConnect();
 
 $("addTokenCancel").onclick=()=>$("addTokenModal").classList.remove("open");
 $("addTokenModal").addEventListener("click",e=>{if(e.target.id==="addTokenModal")e.target.classList.remove("open")});
-$("addTokenSave").onclick=()=>{const sym=$("addSym").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,10);if(!sym){toast("Enter token symbol");return}
+$("addTokenSave").onclick=async()=>{const sym=$("addSym").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,10);if(!sym){toast("Enter token symbol");return}
  const name=$("addName").value.trim().slice(0,28)||(sym+" · Custom");const addr=$("addAddr").value.trim().slice(0,64);
  if(customAssets.some(a=>a.sym===sym&&a.net===networkMode)){toast(sym+" already added");return}
- customAssets.push({sym,name,chain:chain==="all"?(networkMode==="testnet"?"giwa":"ethereum"):chain,net:networkMode,amt:"0 "+sym,usd:0,chg:0,pts:[1,1,1,1,1,1,1],custom:true,addr});
+ const tchain=chain==="all"?(networkMode==="testnet"?"giwa":"ethereum"):chain;const cc=CHAINS.find(x=>x.id===tchain);let decimals=18;
+ if(!addr)return toast("Contract / mint address required");
+ try{if(tchain==="solana"){const info=await rpcCall(cc.rpc,"getAccountInfo",[addr,{encoding:"jsonParsed"}]);if(!info?.value)throw new Error("mint");decimals=info.value.data.parsed.info.decimals}
+ else{if(!/^0x[0-9a-fA-F]{40}$/.test(addr))throw new Error("address");const d=await rpcCall(cc.rpc,"eth_call",[{to:addr,data:"0x313ce567"},"latest"]);decimals=Number(BigInt(d));if(!(decimals>=0&&decimals<=36))throw new Error("decimals")}}
+ catch(e){return toast("Token not verified onchain")}
+ customAssets.push({sym,name,chain:tchain,net:networkMode,amt:"— "+sym,usd:0,chg:0,pts:[1,1,1,1,1,1,1],custom:true,addr,contract:tchain==="solana"?undefined:addr,mint:tchain==="solana"?addr:undefined,decimals});
  saveSet();$("addTokenModal").classList.remove("open");$("addSym").value=$("addName").value=$("addAddr").value="";render();toast(sym+" added")};
 
 $("addChainCancel").onclick=()=>$("addChainModal").classList.remove("open");
 $("addChainModal").addEventListener("click",e=>{if(e.target.id==="addChainModal")e.target.classList.remove("open")});
-$("addChainSave").onclick=()=>{
+$("addChainSave").onclick=async()=>{
  const name=$("acName").value.trim().slice(0,32),chainId=$("acId").value.trim(),rpc=$("acRpc").value.trim(),symbol=($("acSymbol").value.trim()||"ETH").toUpperCase().slice(0,10);let explorer=$("acExplorer").value.trim();
  if(!name||!/^\d+$/.test(chainId)||!/^https?:\/\//i.test(rpc))return toast("Fill name, chain ID, RPC");
  if(explorer&&!/^https?:\/\//i.test(explorer))return toast("Explorer must be a URL");
  if(explorer&&!explorer.endsWith("/tx/"))explorer=explorer.replace(/\/+$/,"")+"/tx/";
  if(customNets.some(n=>(n.net||"mainnet")===networkMode&&String(n.chainId)===chainId))return toast("Chain ID already added");
+ try{const liveId=Number(BigInt(await rpcCall(rpc,"eth_chainId",[])));if(String(liveId)!==chainId)return toast("RPC chain ID is "+liveId)}catch(e){return toast("RPC not reachable")}
  const n={id:"custom-"+Date.now(),name,rpc,chainId,symbol,net:networkMode,explorer};
- customNets.push(n);CHAINS.push({id:n.id,name,net:networkMode,explorer,addr:symbol+" · chain "+chainId,bal:0,chg:"▲ 0% today"});
+ customNets.push(n);CHAINS.push({id:n.id,name,net:networkMode,explorer,rpc,chainId:Number(chainId),native:symbol,chg:"▲ 0% today"});ASSETS.push({sym:symbol,name,chain:n.id,net:networkMode,amt:"— "+symbol,usd:0,chg:0,pts:[1,1,1,1,1,1,1],native:true,decimals:18});
  saved.customNets=customNets;saveSet();chain=n.id;
  ["acName","acId","acRpc","acSymbol","acExplorer"].forEach(id=>$(id).value="");
  $("addChainModal").classList.remove("open");renderNets();render();toast(name+" added · "+(networkMode==="testnet"?"Testnet":"Mainnet"));
 };
+// ---- Real onchain (read RPC + user-wallet signing only; no keys in app) ----
+async function rpcCall(url,method,params){const r=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:Date.now(),method,params}),signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error("RPC "+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message||"RPC error");return j.result}
+async function rpcBatch(url,calls){const urls=Array.isArray(url)?url:[url];const out=new Array(calls.length).fill(null);
+ for(let s=0;s<calls.length;s+=6){const part=calls.slice(s,s+6);
+  let done=false;for(const u of urls){try{const r=await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(part.map((c,i)=>({jsonrpc:"2.0",id:i,method:c[0],params:c[1]}))),signal:AbortSignal.timeout(8000)});
+   if(!r.ok)throw new Error("RPC "+r.status);const j=await r.json();(Array.isArray(j)?j:[j]).forEach(x=>{if(!x.error)out[s+x.id]=x.result});done=true;break}catch(e){}}if(!done){for(let i=0;i<part.length;i++){for(const u of urls){try{out[s+i]=await rpcCall(u,part[i][0],part[i][1]);break}catch(_){}}}}
+ }
+ for(let i=0;i<calls.length;i++){if(out[i]==null){for(const u of urls){try{out[i]=await rpcCall(u,calls[i][0],calls[i][1]);break}catch(_){}}}}
+ return out}
+async function rpcCallAny(urls,method,params){let e;for(const u of urls){try{return await rpcCall(u,method,params)}catch(x){e=x}}throw e}
+const padAddr=a=>a.toLowerCase().replace(/^0x/,"").padStart(64,"0");
+function units(v,dec){if(v==null)return null;try{return Number(BigInt(v))/10**dec}catch(e){return null}}
+async function fetchBalances(){
+ const jobs=[];
+ for(const c of CHAINS.filter(x=>x.rpc&&x.id!=="solana")){
+  const accts=ACCOUNTS.filter(a=>acctKind(a)==="evm");
+  const toks=ASSETS.concat(customAssets).filter(x=>x.chain===c.id&&(x.native||x.contract||x.addr));
+  const calls=[],meta=[];
+  for(const a of accts)for(const t of toks){meta.push([a,t]);calls.push(t.native?["eth_getBalance",[a.full,"latest"]]:["eth_call",[{to:t.contract||t.addr,data:"0x70a08231"+padAddr(a.full)},"latest"]])}
+  if(calls.length)jobs.push(async()=>{const res=await rpcBatch(c.rpcs||c.rpc,calls);res.forEach((v,i)=>{const[a,t]=meta[i];const q=units(v,t.decimals??18);if(q!=null)LIVE.balances[assetKey(a,t)]=q});render()});
+ }
+ const sol=CHAINS.find(x=>x.id==="solana"),sa=ACCOUNTS.find(a=>acctKind(a)==="solana");
+ if(sol&&sa){jobs.push((async()=>{try{
+   const bal=await rpcCallAny(sol.rpcs||[sol.rpc],"getBalance",[sa.full]);LIVE.balances[assetKey(sa,ASSETS.find(x=>x.chain==="solana"&&x.native))]=bal.value/1e9;render();let toks={value:[]};try{toks=await rpcCallAny(sol.rpcs||[sol.rpc],"getTokenAccountsByOwner",[sa.full,{programId:"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"},{encoding:"jsonParsed"}])}catch(e){}
+   const byMint={};(toks.value||[]).forEach(x=>{const i=x.account.data.parsed.info;byMint[i.mint]=(byMint[i.mint]||0)+Number(i.tokenAmount.uiAmount||0)});
+   ASSETS.concat(customAssets).filter(x=>x.chain==="solana"&&x.mint).forEach(t=>LIVE.balances[assetKey(sa,t)]=byMint[t.mint]||0);
+ }catch(e){}})())}
+ for(const j of jobs){try{await j()}catch(e){}}
+}
+async function fetchActivity(){
+ const ac=ACCOUNTS.find(a=>a.id===account),rows=[];
+ try{
+  if(acctKind(ac)==="solana"){
+   const c=CHAINS.find(x=>x.id==="solana"),sigs=await rpcCallAny(c.rpcs||[c.rpc],"getSignaturesForAddress",[ac.full,{limit:12}]);
+   (sigs||[]).forEach(x=>rows.push({type:x.err?"Failed":"Transaction",chain:"solana",net:"mainnet",when:x.blockTime?new Date(x.blockTime*1000).toLocaleDateString():"recent",sym:"SOL",amt:"SOL",chg:0,pts:[1,1,1,1,1,1,1],ok:!x.err,hash:x.signature}));
+  }else{
+   for(const c of CHAINS.filter(x=>x.rpc&&x.id!=="solana"&&(x.net===networkMode))){
+    try{const head=Number(BigInt(await rpcCall(c.rpc,"eth_blockNumber",[])));const from="0x"+Math.max(0,head-8000).toString(16);
+     const topic="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+     const logs=await rpcCall(c.rpc,"eth_getLogs",[{fromBlock:from,toBlock:"latest",topics:[topic,null,"0x"+padAddr(ac.full)]}]);
+     (logs||[]).slice(-8).reverse().forEach(l=>rows.push({type:"Receive",chain:c.id,net:c.net,when:"block "+Number(BigInt(l.blockNumber)).toLocaleString(),sym:c.native||"ETH",amt:"Token",chg:0,pts:[1,1,1,1,1,1,1],ok:true,hash:l.transactionHash}));
+    }catch(e){}
+   }
+  }
+ }catch(e){}
+ liveActivity=rows;
+}
+async function refreshOnchain(manual=false){
+ const balP=fetchBalances();fetchActivity().then(()=>renderActivity()).catch(()=>{});
+ try{
+  const ids="ethereum,solana,usd-coin,dai,chainlink,arbitrum,degen-base,bonk,jupiter-exchange-solana";
+  const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids="+ids+"&vs_currencies=usd&include_24hr_change=true",{signal:AbortSignal.timeout(12000)});
+  if(r.ok){const j=await r.json();const map={ETH:"ethereum",SOL:"solana",USDC:"usd-coin",DAI:"dai",LINK:"chainlink",ARB:"arbitrum",DEGEN:"degen-base",BONK:"bonk",JUP:"jupiter-exchange-solana"};
+   for(const[sym,id]of Object.entries(map))if(j[id]?.usd)LIVE.prices[sym]=j[id].usd;
+   if(j.ethereum?.usd){PRICES.ETH=j.ethereum.usd;ASSETS.filter(a=>a.sym==="ETH").forEach(a=>a.chg=j.ethereum.usd_24h_change??a.chg)} if(j.solana?.usd){PRICES.SOL=j.solana.usd;ASSETS.filter(a=>a.sym==="SOL").forEach(a=>a.chg=j.solana.usd_24h_change??a.chg)}}
+ }catch(e){}
+ await balP;
+ LIVE.status="Onchain · "+Object.keys(LIVE.balances).length+" balances · live RPC "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+ const el=$("liveRead");if(el)el.textContent=LIVE.status;
+ if(manual)toast("Onchain balances updated");
+}
+// Send: signs only in user's injected wallet; app never sees keys
+function parseUnits(v,dec){const[s,f=""]=String(v).split(".");return (BigInt(s||"0")*10n**BigInt(dec)+BigInt((f+"0".repeat(dec)).slice(0,dec)||"0")).toString(16)}
+$("sendBtn").onclick=async()=>{
+ const to=$("sendTo").value.trim(),amt=$("sendAmt").value.trim(),cid=$("sendChain").value,sym=$("sendTok").value;
+ if(!to||!(parseFloat(amt)>0))return toast("Enter recipient + amount");
+ const c=CHAINS.find(x=>x.id===cid);if(!c)return toast("Pick chain");
+ try{
+  if(cid==="solana"){
+   const provider=window.solana||window.phantom?.solana;if(!provider)return toast("Open in Phantom / Solana wallet browser");
+   await provider.connect();
+   if(!window.solanaWeb3){await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://unpkg.com/@solana/web3.js@1.98.0/lib/index.iife.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+   const W=window.solanaWeb3,conn=new W.Connection(c.rpc),from=provider.publicKey;
+   const tx=new W.Transaction();
+   if(sym==="SOL"){tx.add(W.SystemProgram.transfer({fromPubkey:from,toPubkey:new W.PublicKey(to),lamports:Math.round(parseFloat(amt)*1e9)}))}
+   else{const t=ASSETS.find(x=>x.chain==="solana"&&x.sym===sym);if(!t?.mint)return toast("Token not supported");
+    const mint=new W.PublicKey(t.mint),dest=new W.PublicKey(to);
+    const ata=async(owner)=>W.PublicKey.findProgramAddressSync([owner.toBuffer(),new W.PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA").toBuffer(),mint.toBuffer()],new W.PublicKey("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"))[0];
+    const src=await ata(from),dst=await ata(dest);
+    if(!(await conn.getAccountInfo(dst)))tx.add(new W.TransactionInstruction({programId:new W.PublicKey("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"),keys:[{pubkey:from,isSigner:true,isWritable:true},{pubkey:dst,isSigner:false,isWritable:true},{pubkey:dest,isSigner:false,isWritable:false},{pubkey:mint,isSigner:false,isWritable:false},{pubkey:W.SystemProgram.programId,isSigner:false,isWritable:false},{pubkey:new W.PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"),isSigner:false,isWritable:false}],data:Buffer.from([0])}));
+    const data=Buffer.alloc(9);data[0]=3;data.writeBigUInt64LE(BigInt(Math.round(parseFloat(amt)*10**(t.decimals??6))),1);
+    tx.add(new W.TransactionInstruction({programId:new W.PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"),keys:[{pubkey:src,isSigner:false,isWritable:true},{pubkey:dst,isSigner:false,isWritable:true},{pubkey:from,isSigner:true,isWritable:false}],data}));
+   }
+   tx.recentBlockhash=(await conn.getLatestBlockhash()).blockhash;tx.feePayer=from;
+   const sent=await provider.signAndSendTransaction(tx);toast("Sent · "+String(sent.signature||sent).slice(0,10)+"…");refreshWallet(true);return;
+  }
+  if(!window.ethereum)return toast("Open in MetaMask / EVM wallet browser");
+  const accts=await window.ethereum.request({method:"eth_requestAccounts"});
+  try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x"+Number(c.chainId).toString(16)}]})}
+  catch(e){if(e.code===4902)await window.ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:"0x"+Number(c.chainId).toString(16),chainName:c.name,rpcUrls:[c.rpc],nativeCurrency:{name:c.native||"ETH",symbol:c.native||"ETH",decimals:18},blockExplorerUrls:c.explorer?[c.explorer.replace(/\/tx\/$/,"")]:[]}]});else throw e}
+  const t=ASSETS.concat(customAssets).find(x=>x.chain===cid&&x.sym===sym);
+  let tx;
+  if(!t||t.native||sym===(c.native||"ETH"))tx={from:accts[0],to,value:"0x"+parseUnits(amt,18)};
+  else{const contract=t.contract||t.addr;if(!contract)return toast("Token contract unknown");
+   tx={from:accts[0],to:contract,data:"0xa9059cbb"+padAddr(to)+parseUnits(amt,t.decimals??18).padStart(64,"0")}}
+  const hash=await window.ethereum.request({method:"eth_sendTransaction",params:[tx]});
+  toast("Sent · "+hash.slice(0,10)+"…");refreshWallet(true);
+ }catch(e){toast(e.message?e.message.slice(0,80):"Send cancelled")}
+};
+
 let refreshing=false;
 async function refreshWallet(manual=false){
- if(refreshing)return;refreshing=true;const btn=$("refreshBtn");btn.classList.add("spin");
+ if(refreshing)return;refreshing=true;
  const aScroll=$("assets").scrollTop,actScroll=$("activity").scrollTop;
- try{
-  const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=ethereum,solana&vs_currencies=usd&include_24hr_change=true",{signal:AbortSignal.timeout(10000)});
-  if(!r.ok)throw new Error(r.status);
-  const j=await r.json();
-  const eth=parseFloat(j.ethereum?.usd),sol=parseFloat(j.solana?.usd);
-  const by={ETHUSDT:{priceChangePercent:j.ethereum?.usd_24h_change},SOLUSDT:{priceChangePercent:j.solana?.usd_24h_change}};
-  if(!(eth>0)||!(sol>0))throw new Error("price");
-  PRICES.ETH=eth;PRICES.SOL=sol;
-  ASSETS.forEach(a=>{
-   const qty=parseFloat(String(a.amt).replace(/,/g,""))||0;
-   if(a.sym==="ETH"){a.usd=qty*eth*(a.name.includes("wstETH")?1.068:1);a.chg=parseFloat(by.ETHUSDT.priceChangePercent)||a.chg;a.pts=[...a.pts.slice(-6),eth]}
-   if(a.sym==="SOL"){a.usd=qty*sol;a.chg=parseFloat(by.SOLUSDT.priceChangePercent)||a.chg;a.pts=[...a.pts.slice(-6),sol]}
-  });
-  render();quote();$("assets").scrollTop=aScroll;$("activity").scrollTop=actScroll;
-  if(manual)toast("Prices updated · live");
- }catch(e){if(manual)toast("Refresh failed · demo prices")}
- finally{refreshing=false;btn.classList.remove("spin")}
+ try{await refreshOnchain(manual);render();quote();$("assets").scrollTop=aScroll;$("activity").scrollTop=actScroll}catch(e){if(manual)toast("RPC refresh failed")}
+ finally{refreshing=false}
 }
-$("refreshBtn").onclick=()=>refreshWallet(true);
+
 setInterval(()=>{if($("home").classList.contains("on")&&!document.hidden)refreshWallet(false)},30000);
 let pullY=null;
 $("home").addEventListener("touchstart",e=>{if($("assets").scrollTop<=0&&$("activity").scrollTop<=0)pullY=e.touches[0].clientY},{passive:true});
 $("home").addEventListener("touchmove",e=>{if(pullY==null)return;const d=e.touches[0].clientY-pullY;$("pullHint").classList.toggle("show",d>55)},{passive:true});
 $("home").addEventListener("touchend",e=>{const show=$("pullHint").classList.contains("show");$("pullHint").classList.remove("show");pullY=null;if(show)refreshWallet(true)},{passive:true});
-const APP_VERSION="0.7.8",APP_CODE=39,UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";
+const APP_VERSION="0.7.9",APP_CODE=40,UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";
 let pendingUpdate=null;
 $("appVersion").textContent=APP_VERSION+" ("+APP_CODE+")";
 async function checkUpdate(manual=false){
