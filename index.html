@@ -182,6 +182,14 @@ body.no-anim .bg-art *{animation:none!important}
 body.hide-bal .bal,body.hide-bal .asset .amt{filter:none;color:transparent;text-shadow:0 0 0 var(--mut)}
 body.hide-bal .bal small{color:transparent}
 @media(max-width:640px){.gear{width:38px;height:38px}.setrow{align-items:flex-start}.setrow .ctl{max-width:46%}}
+
+/* Zerion-like system, TILAS branding */
+.acct{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.acct b{font-size:15px}.acct span{display:block;color:var(--mut);font-size:12px;font-weight:400}.acct button{border:2px solid #5b3423;background:#fffdf7;border-radius:999px;padding:7px 12px;font-weight:700;color:#5b3423}
+.chart{height:74px;margin:10px 0 4px;border-top:2px solid #ead9bd;border-bottom:2px solid #ead9bd;background:linear-gradient(180deg,rgba(200,16,46,.08),transparent)}.chart polyline{fill:none;stroke:#c8102e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.periods{display:flex;gap:6px;justify-content:flex-end}.periods button{border:0;background:transparent;font-weight:700;color:#8a6a52;padding:4px 7px}.periods button.on{background:#5b3423;color:#f7ead7;border-radius:999px}
+.subtabs{display:flex;gap:4px;overflow-x:auto;margin:16px 0 8px;padding-bottom:4px}.subtabs a{white-space:nowrap;text-decoration:none;color:#5b3423;font-weight:700;padding:8px 11px;border-radius:999px;border:2px solid transparent}.subtabs a.on{background:#5b3423;color:#f7ead7}.subtabs a:hover{border-color:#5b3423}
+.widgets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.widget{border:2px solid #5b3423;border-radius:18px;padding:12px;background:#fffdf7}.widget b{display:block;font-size:13px}.widget span{font-size:12px;color:var(--mut)}
+.actions{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.widgets{grid-template-columns:1fr}.actions{grid-template-columns:repeat(4,1fr)}.actions button{padding:11px 4px;font-size:13px}}
 </style></head><body><div class="bg-art" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
 <defs><filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs>
 <g filter="url(#crayon)" stroke-linecap="round" stroke-linejoin="round">
@@ -218,22 +226,21 @@ body.hide-bal .bal small{color:transparent}
 <main>
 <nav id="tabs" aria-label="TILAS"></nav>
 <section class="wallet" id="wallet">
-<div class="bal-label">PORTFOLIO · GIWA SEPOLIA</div>
+<div class="acct"><div><b>My Accounts</b><span>sanubari.up · GIWA Sepolia</span></div><button onclick="openTab('settings')">All accounts⌄</button></div><div class="bal-label">PORTFOLIO · GIWA SEPOLIA</div>
 <div class="bal" id="balMain"><small>₩</small>1,036,908</div>
-<div class="addr-line"><b>sanubari.up</b> · 0x8a0b…9fa27e · testnet</div>
+<svg class="chart" viewBox="0 0 320 74" preserveAspectRatio="none" aria-label="Portfolio chart demo"><polyline points="0,58 35,52 70,56 105,42 140,46 175,30 210,36 245,22 280,27 320,14"/></svg><div class="periods"><button>1H</button><button>1D</button><button class="on">1W</button><button>1M</button><button>ALL</button></div><div class="addr-line"><b>sanubari.up</b> · 0x8a0b…9fa27e · testnet</div>
 <div class="actions">
 <button onclick="openTab('send')">↑ Send</button>
 <button onclick="openTab('receive')">↓ Receive</button>
-<button class="primary" onclick="openTab('swap')">Swap</button>
-</div>
-<div class="assets">
+<button class="primary" onclick="openTab('swap')">Swap</button><button onclick="openTab('bridge')">Bridge</button>
+</div><div class="subtabs"><a class="on" href="#assets">Tokens</a><a href="#positions">Positions</a><a href="#history">Activity</a><a href="#collectibles">Collectibles</a><a href="#stats">Stats</a></div><div class="assets">
 <div class="asset"><div class="ic" style="font-size:11px;letter-spacing:.5px">ETH</div><div><div class="nm">ETH</div><div class="sm">GIWA Sepolia · gas</div></div><div class="amt">0.000675<div class="sm">≈ ₩908</div></div></div>
 <div class="asset"><div class="ic">₩</div><div><div class="nm">mKRW</div><div class="sm">Mock won · testnet</div></div><div class="amt">1,036,000<div class="sm">≈ ₩1,036,000</div></div></div>
 <div class="asset"><div class="ic" style="font-size:13px;letter-spacing:.5px">LP</div><div><div class="nm">TILAS LP</div><div class="sm">ETH/mKRW pool shares</div></div><div class="amt">1.183T<div class="sm">shares</div></div></div>
 </div>
 <div class="alloc" aria-label="Allocation"><i class="a-mkrw"></i><i class="a-eth"></i></div>
 <div class="legend"><span><b>● mKRW</b> 99.9%</span><span><b>● ETH</b> 0.1%</span><span>LP separate</span></div>
-<a class="sumrow" href="#positions">Positions <span>LP pool · limit open · escrow released →</span></a>
+<div class="widgets"><div class="widget"><b>Favorite Tokens</b><span>mKRW · ETH</span></div><div class="widget"><b>Activity</b><span>Escrow released ₩50,000</span></div><div class="widget"><b>Hot in Portfolio</b><span>TILAS LP · pool open</span></div></div><a class="sumrow" href="#positions">Positions <span>LP pool · limit open · escrow released →</span></a>
 <a class="sumrow" href="#history">History <span>verified testnet activity →</span></a>
 <a class="sumrow" href="#explore">Explore <span>features · contracts · FAQ →</span></a>
 <p class="wallet-note">MockKRW is not real money · pool 0.001020 ETH / 1,373 mKRW · tests 25/25</p>
@@ -313,6 +320,8 @@ body.hide-bal .bal small{color:transparent}
 <button class="btn ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('merchOut').textContent)">Copy link</button></section>
 
 
+<section class="card" id="collectibles"><h2>Collectibles</h2><p>No collectibles in this testnet wallet yet. Badge flag lives under Positions; official Dojang attestation is pending GIWA.</p><div class="quick"><a href="#positions">Positions<span>badge and pool</span></a><a href="#explore">Explore<span>all TILAS flows</span></a></div></section>
+<section class="card" id="stats"><h2>Stats</h2><p>Portfolio snapshot for sanubari.up on GIWA Sepolia. Demo values, MockKRW is not real money.</p><table><tr><td>Total balance</td><td>₩1,036,908</td></tr><tr><td>Allocation</td><td>mKRW 99.9% · ETH 0.1%</td></tr><tr><td>Positions</td><td>LP open · limit open · escrow released</td></tr><tr><td>Tests</td><td>25/25 pass</td></tr></table></section>
 <section class="card" id="settings"><h2>Settings</h2><p>Demo preferences saved on this device only. No keys, seed phrase or real funds are stored here.</p>
 <div class="setgroup">GENERAL</div>
 <div class="setrow"><div><div class="nm">Language</div><div class="sm">Interface language for TILAS Web</div></div><div class="ctl"><select data-set="language"><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="ko">한국어</option></select></div></div>
@@ -392,8 +401,8 @@ Pool <a id="fPool" target="_blank"></a> · Hub <a id="fHub" target="_blank"></a>
 const EXPL="https://sepolia-explorer.giwa.io/address/";
 const POOL="0x8778afd9e3c70dc721c70c22dfc0d1705e833f22",HUB="0x0d8a3cb1c861bee1cb60665ef7b8a46738102fb8",ESC="0xc1646247785544bdfe51f1295d5e27478eb23e57";
 let rE=0.001020110694074495,rT=1373.074475;
-const tabs=[["home","Portfolio","portfolio"],["assets","Assets","assets"],["positions","Positions","positions"],["history","History","history"],["swap","Swap","swap"],["bridge","Bridge","bridge"],["explore","Explore","explore"],["more","More","more"],["settings","Settings","settings"]];
-const routes={home:"home",wallet:"home",portfolio:"home",assets:"assets",positions:"positions",history:"history",market:"swap",swap:"swap",bridge:"bridge",explore:"explore",send:"send",receive:"receive",invoice:"invoice",escrow:"escrow",liquidity:"lp",lp:"lp",limit:"limit",more:"more",settings:"settings"};
+const tabs=[["home","Portfolio","portfolio"],["assets","Tokens","assets"],["positions","Positions","positions"],["history","Activity","history"],["swap","Swap","swap"],["bridge","Bridge","bridge"],["explore","Explore","explore"],["more","More","more"],["settings","Settings","settings"]];
+const routes={home:"home",wallet:"home",portfolio:"home",assets:"assets",positions:"positions",history:"history",market:"swap",swap:"swap",bridge:"bridge",explore:"explore",send:"send",receive:"receive",invoice:"invoice",escrow:"escrow",liquidity:"lp",lp:"lp",limit:"limit",more:"more",settings:"settings",collectibles:"collectibles",stats:"stats",tokens:"assets",activity:"history"};
 const nav=document.getElementById('tabs');
 function routeOf(id){const t=tabs.find(function(x){return x[0]===id});return t?t[2]:"home"}
 function render(){const raw=(location.hash||"").replace(/^#\/?/,"").toLowerCase();const id=routes[raw]||"home";
