@@ -15,7 +15,7 @@ main{max-width:460px;margin:0 auto;padding:12px 14px calc(14px + env(safe-area-i
 #home .activity.on{flex:1;display:flex;flex-direction:column}
 #home .act{flex:1}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-header img{height:30px;width:auto;display:block}.logobtn{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}.settingsbtn{display:flex;align-items:center;gap:6px;padding:7px 12px;font-size:13px}.settingsbtn svg{width:16px;height:16px;display:block}.chev{width:12px;height:12px;display:block}
+header img{height:30px;width:auto;display:block}.logobtn{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}.connectbtn{display:flex;align-items:center;gap:6px;padding:8px 13px;font-size:13px;background:var(--red);color:#fff}.connectbtn svg{width:16px;height:16px;display:block}.connectbtn.on{background:var(--brown);color:var(--cream)}body.dark .connectbtn.on{background:#f7ead7;color:#2b1a12}.wopt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:20px;margin-top:10px;font-size:15px}.wopt .wicon{width:38px;height:38px;flex:0 0 38px;border:2px solid var(--brown);border-radius:50%;display:grid;place-items:center;font-weight:950;background:var(--cream);color:#5b3423}.wopt small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}.wopt .grow{flex:1}.wopt.on{background:var(--brown);color:var(--cream)}body.dark .wopt.on{background:#f7ead7;color:#2b1a12}.chev{width:12px;height:12px;display:block}
 button{border:2px solid var(--brown);background:var(--paper);color:var(--brown);border-radius:999px;padding:13px 8px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--brown)}
 button:active{background:var(--cream)}.primary:active{background:#a50d26}
 .primary{background:var(--red);color:#fff}
@@ -103,7 +103,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 @media(min-width:760px){main{max-width:520px;padding-top:24px}.balance{font-size:44px}}
 </style></head><body>
 <main>
-<header><button class="logobtn" data-go="home" aria-label="TILAS home"><img id="brandLogo" src="assets/tilas-logo.png" data-dark-logo="assets/tilas-logo.png" data-light-logo="assets/tilas-logo-light.png" alt="TILAS"></button><button class="settingsbtn" data-go="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><b data-i18n="settings">Settings</b></button></header>
+<header><button class="logobtn" data-go="home" aria-label="TILAS home"><img id="brandLogo" src="assets/tilas-logo.png" data-dark-logo="assets/tilas-logo.png" data-light-logo="assets/tilas-logo-light.png" alt="TILAS"></button><button class="connectbtn" id="connectBtn" data-go="connect" aria-label="Connect Wallet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg><b id="connectLabel" data-i18n="connect">Connect Wallet</b></button></header>
 
 <section class="view on" id="home">
  <div class="card">
@@ -167,6 +167,12 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
  <div class="browsernote" id="browserNote">Demo browser. Some sites block in-app frames — use Open external if the page stays blank. Never enter a seed phrase.</div>
 </div></section>
 
+<section class="view" id="connect"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="connect">Connect Wallet</h1>
+ <div class="note" id="connectStatus" style="padding-top:0">Demo only — no real keys, no signing.</div>
+ <div id="walletOptions"></div>
+ <button class="wide" id="disconnectBtn" style="display:none">Disconnect</button>
+</div></section>
+
 <section class="view" id="settings"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="settings">Settings</h1>
 <details open><summary>General</summary><div class="setbody">
  <div class="row"><span>Language</span><select id="language"><option value="en">English</option><option value="id">Indonesia</option><option value="ko">한국어</option></select></div>
@@ -217,7 +223,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 <details><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>Version</span><b>0.5.5 demo</b></div>
+ <div class="row"><span>Version</span><b>0.5.6 demo</b></div>
 </div></details>
 </div></section>
 </main>
@@ -269,9 +275,11 @@ function render(){
   <button class="acctact" data-acct-action="add"><span>＋</span><b>Add account</b></button>
   <button class="acctact" data-acct-action="import"><span>↓</span><b>Import wallet</b></button>
   <button class="acctact" data-acct-action="watch"><span>◎</span><b>Watch address</b></button>
-  <button class="acctact" data-acct-action="manage"><span>⚙</span><b>Manage wallets</b></button>`;
+  <button class="acctact" data-acct-action="manage"><span>⚙</span><b>Manage wallets</b></button>
+  <div class="acctsep"></div>
+  <button class="acctact" data-acct-action="settings"><span>⚙</span><b data-i18n="settings">Settings</b></button>`;
  document.querySelectorAll("[data-account]").forEach(b=>b.onclick=()=>{account=b.dataset.account;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");saveSet();render()});
- document.querySelectorAll("[data-acct-action]").forEach(b=>b.onclick=()=>{const act=b.dataset.acctAction;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");go("settings");$("walletsDetails").open=true;if(act==="watch")setTimeout(()=>$("watchInput").focus(),80);toast(act==="add"?"Add account · demo":act==="import"?"Import wallet · demo":act==="watch"?"Watch address":"Manage wallets")});
+ document.querySelectorAll("[data-acct-action]").forEach(b=>b.onclick=()=>{const act=b.dataset.acctAction;$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false");go("settings");if(act!=="settings")$("walletsDetails").open=true;if(act==="watch")setTimeout(()=>$("watchInput").focus(),80);toast(act==="add"?"Add account · demo":act==="import"?"Import wallet · demo":act==="watch"?"Watch address":act==="settings"?"Settings":"Manage wallets")});
  $("chainBtn").innerHTML=`<span class="cicon">${CHAIN_ICONS[c.id]||CHAIN_ICONS.all}</span><span>${c.name}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`;
  $("chainMenu").innerHTML=CHAINS.map(x=>`<button class="chainopt ${x.id===chain?"on":""}" data-chain="${x.id}" aria-pressed="${x.id===chain}"><span class="cicon">${CHAIN_ICONS[x.id]||CHAIN_ICONS.all}</span><span>${x.name}</span></button>`).join("");
  $("recvAddr").textContent=chain==="solana"||account==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":"0x8a0b027d178129476fecc38f0293caf92c9fa27e";$("balance").textContent=money(c.bal*ac.scale);$("change").textContent=c.chg;
@@ -300,8 +308,8 @@ $("currency").value=currency;
 $("currency").onchange=e=>{currency=e.target.value;render();saveSet()};
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));$("assets").style.display=b.dataset.tab==="tokens"?"flex":"none";$("activity").classList.toggle("on",b.dataset.tab==="activity")});
 
-const I18N={en:{send:"Send",receive:"Receive",market:"Market",browser:"Browser",home:"Home",settings:"Settings"},id:{send:"Kirim",receive:"Terima",market:"Market",browser:"Browser",home:"Beranda",settings:"Pengaturan"},ko:{send:"보내기",receive:"받기",market:"마켓",browser:"브라우저",home:"홈",settings:"설정"}};
-function applyLang(v){document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=I18N[v][e.dataset.i18n]||e.textContent);saved.language=v;saveSet()}
+const I18N={en:{send:"Send",receive:"Receive",market:"Market",browser:"Browser",home:"Home",settings:"Settings",connect:"Connect Wallet"},id:{send:"Kirim",receive:"Terima",market:"Market",browser:"Browser",home:"Beranda",settings:"Pengaturan",connect:"Konek Wallet"},ko:{send:"보내기",receive:"받기",market:"마켓",browser:"브라우저",home:"홈",settings:"설정",connect:"지갑 연결"}};
+function applyLang(v){document.querySelectorAll("[data-i18n]").forEach(e=>{if(e.id==="connectLabel"&&saved.connectedWallet)return;e.textContent=I18N[v][e.dataset.i18n]||e.textContent});saved.language=v;saveSet()}
 $("language").value=saved.language||"en";applyLang($("language").value);$("language").onchange=e=>{applyLang(e.target.value);toast("Saved")};
 function applyTheme(v){const dark=v==="brown"||v==="dark";document.body.classList.toggle("dark",dark);const lg=$("brandLogo");if(lg)lg.src=dark?lg.dataset.lightLogo:lg.dataset.darkLogo}
 $("theme").value=saved.theme||"cream";applyTheme($("theme").value);
@@ -404,6 +412,28 @@ $("liveBtn").onclick=async()=>{const el=$("liveRead");el.textContent="Reading GI
   el.textContent=ethV.toFixed(6)+" ETH · "+Math.round(mV).toLocaleString("en-US")+" mKRW · block "+Number(BigInt(block)).toLocaleString("en-US");
   toast("Live read updated");
  }catch(e){el.textContent="RPC unavailable · demo data shown";toast("RPC unavailable")}};
+
+
+// Connect Wallet (demo options, no real keys/signing)
+const WALLETS=[
+ {id:"tilas",name:"TILAS Wallet",sub:"sanubari.up · 0x8a0b…9fa27e",icon:"T",label:"sanubari.up"},
+ {id:"metamask",name:"MetaMask",sub:"Browser extension · demo",icon:"M",label:"0x8a0b…9fa27e"},
+ {id:"walletconnect",name:"WalletConnect",sub:"Scan QR · demo",icon:"W",label:"0x8a0b…9fa27e"},
+ {id:"coinbase",name:"Coinbase Wallet",sub:"Smart wallet · demo",icon:"C",label:"0x8a0b…9fa27e"},
+ {id:"ledger",name:"Ledger",sub:"Hardware · demo",icon:"L",label:"0x8a0b…9fa27e"},
+ {id:"watch",name:"Watch address",sub:"Read-only · no signing",icon:"◎",label:"Watch only"}];
+function renderConnect(){
+ const cur=saved.connectedWallet||"",w=WALLETS.find(x=>x.id===cur);
+ $("connectBtn").classList.toggle("on",!!w);
+ $("connectLabel").textContent=w?w.label:(I18N[saved.language||"en"].connect||"Connect Wallet");
+ $("connectBtn").setAttribute("aria-label",w?"Connected "+w.name:"Connect Wallet");
+ $("connectStatus").textContent=w?"Connected · "+w.name+" · demo, no real keys.":"Demo only — no real keys, no signing.";
+ $("disconnectBtn").style.display=w?"block":"none";
+ $("walletOptions").innerHTML=WALLETS.map(x=>`<button class="wopt ${x.id===cur?"on":""}" data-wallet="${x.id}" aria-pressed="${x.id===cur}"><span class="wicon">${x.icon}</span><span class="grow"><b>${x.name}</b><small>${x.sub}</small></span>${x.id===cur?"<b>✓</b>":"<b>›</b>"}</button>`).join("");
+ document.querySelectorAll("[data-wallet]").forEach(b=>b.onclick=()=>{saved.connectedWallet=b.dataset.wallet;saveSet();renderConnect();toast("Connected · "+WALLETS.find(x=>x.id===b.dataset.wallet).name+" · demo");go("home")});
+}
+$("disconnectBtn").onclick=()=>{delete saved.connectedWallet;saveSet();renderConnect();toast("Disconnected")};
+renderConnect();
 
 render();quote();
 </script></body></html>
