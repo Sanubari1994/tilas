@@ -3,71 +3,69 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TILAS</title><link rel="icon" href="assets/favicon.png">
 <style>
-*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.balance,.change,.amt,.addr,input,select,#quote{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 :root{--cream:#f7ead7;--paper:#fff8ec;--brown:#5b3423;--red:#c8102e;--line:#e7d2b2}
 body{background:var(--cream);color:var(--brown);min-height:100vh;overflow-x:hidden}
-.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.sky i{position:absolute;font-style:normal;animation:float 6s ease-in-out infinite alternate}
-.sun{width:74px;height:74px;border:3px solid var(--brown);border-radius:50%;background:#ffd166;left:-18px;top:70px}
-.sun:before{content:"◠ ◠";position:absolute;left:16px;top:20px;font-size:18px;font-weight:900}
-.sun:after{content:"◡";position:absolute;left:29px;top:34px;font-size:22px;font-weight:900}
-.planet{width:58px;height:58px;border:3px solid var(--brown);border-radius:50%;background:#f4a261;right:18px;top:150px}
-.planet:after{content:"";position:absolute;left:-22px;right:-22px;top:24px;height:12px;border:3px solid var(--brown);border-radius:50%;transform:rotate(-14deg)}
-.star{color:var(--red);font-size:26px}.s1{right:12%;top:64px}.s2{left:8%;bottom:18%;font-size:20px}.s3{right:7%;bottom:30%}
-.moon{right:-8px;bottom:90px;width:52px;height:52px;border-radius:50%;box-shadow:-14px 6px 0 var(--brown);transform:rotate(-18deg)}
-@keyframes float{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-14px) rotate(3deg)}}
-@media(prefers-reduced-motion:reduce){.sky i{animation:none}}
-main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:18px 16px 96px}
+main{max-width:460px;margin:0 auto;padding:18px 16px 96px}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-header img{height:38px;width:auto;display:block}
-.gear{width:42px;height:42px;border-radius:50%;padding:0;font-size:20px}
-button{border:2px solid var(--brown);background:var(--paper);color:var(--brown);border-radius:16px;padding:13px 8px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--brown)}
-button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--brown)}
+header img{height:34px;width:auto;display:block}
+.gear{width:42px;height:42px;border-radius:0;padding:0;font-size:20px}
+button{border:2px solid var(--brown);background:var(--paper);color:var(--brown);border-radius:0;padding:13px 8px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:none}
+button:active{background:var(--cream)}.primary:active{background:#a50d26}
 .primary{background:var(--red);color:#fff}
 .chains{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 2px 12px}
-.chain{border-radius:999px;padding:8px 4px;font-size:13px;box-shadow:2px 2px 0 var(--brown)}
+.chain{border-radius:0;padding:8px 4px;font-size:13px;box-shadow:none}
 .chain.on{background:var(--brown);color:var(--cream)}
-.card{background:var(--paper);border:2px solid var(--brown);border-radius:24px;padding:22px;box-shadow:5px 5px 0 var(--brown)}
+.card{background:var(--paper);border:2px solid var(--brown);border-radius:0;padding:22px;box-shadow:none}
 .addr{font-size:13px;font-weight:800;opacity:.75}
-.balance{font-size:46px;line-height:1.05;font-weight:950;letter-spacing:-1px;margin:8px 0 4px}
+.balance{font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:8px 0 4px}
 .change{font-size:13px;font-weight:900;color:#178a4c}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
 .actions button{padding:15px 4px}.actions span{display:block;font-size:20px;margin-bottom:3px}
 h2{font-size:15px;letter-spacing:2px;margin:24px 2px 8px}
-.assets{background:var(--paper);border:2px solid var(--brown);border-radius:24px;padding:6px 18px;box-shadow:5px 5px 0 var(--brown)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:22px 0 10px}
+.tabs button{padding:11px 4px;font-size:14px}
+.tabs button+button{border-left:0}
+.tabs button.on{background:var(--brown);color:var(--cream)}
+.activity{display:none;background:var(--paper);border:2px solid var(--brown);padding:6px 18px}
+.activity.on{display:block}
+.act{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1.5px solid var(--line)}
+.act:last-child{border:0}.act .grow{flex:1}.act small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}
+.assets{background:var(--paper);border:2px solid var(--brown);border-radius:0;padding:6px 18px;box-shadow:none}
 .asset{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1.5px solid var(--line)}
 .asset:last-child{border:0}
-.coin{width:42px;height:42px;flex:0 0 42px;border:2px solid var(--brown);border-radius:50%;display:grid;place-items:center;font-weight:950;background:var(--cream)}
+.coin{width:42px;height:42px;flex:0 0 42px;border:2px solid var(--brown);border-radius:0;display:grid;place-items:center;font-weight:950;background:var(--cream)}
 .coin.red{background:var(--red);color:#fff}.coin.dark{background:var(--brown);color:var(--cream)}
 .asset .grow{flex:1;min-width:0}.asset b{font-size:16px}.asset small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}
 .amt{text-align:right}.amt b{display:block}.amt small{opacity:.7;font-weight:700}
 .view{display:none}.view.on{display:block}
-.panel{background:var(--paper);border:2px solid var(--brown);border-radius:24px;padding:20px;box-shadow:5px 5px 0 var(--brown)}
+.panel{background:var(--paper);border:2px solid var(--brown);border-radius:0;padding:20px;box-shadow:none}
 .panel h1{font-size:26px;margin-bottom:16px}
 label{font-size:12px;font-weight:900;letter-spacing:1.5px;display:block;margin:14px 0 7px}
-input,select{width:100%;border:2px solid var(--brown);border-radius:14px;background:#fff;padding:14px;font-size:16px;font-weight:800;color:var(--brown);outline:none}
+input,select{width:100%;border:2px solid var(--brown);border-radius:0;background:#fff;padding:14px;font-size:16px;font-weight:800;color:var(--brown);outline:none}
 .wide{width:100%;margin-top:20px;padding:16px}
-.qr{width:190px;height:190px;margin:8px auto 16px;border:3px solid var(--brown);border-radius:18px;background:
+.qr{width:190px;height:190px;margin:8px auto 16px;border:3px solid var(--brown);border-radius:0;background:
  conic-gradient(from 90deg at 20% 20%,var(--brown) 90deg,transparent 0) 0 0/46px 46px,
  conic-gradient(from 90deg at 80% 20%,var(--brown) 90deg,transparent 0) 100% 0/46px 46px,
  conic-gradient(from 90deg at 20% 80%,var(--brown) 90deg,transparent 0) 0 100%/46px 46px,
  repeating-conic-gradient(var(--brown) 0 25%,#fff 0 50%) 50%/24px 24px;background-color:#fff}
 .center{text-align:center;word-break:break-all;font-weight:800}
 .swapbox{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
-.flip{width:44px;height:44px;border-radius:50%;padding:0}
+.flip{width:44px;height:44px;border-radius:0;padding:0}
 .row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1.5px solid var(--line);font-weight:900}
 .row:last-child{border:0}
-.toggle{width:56px;height:32px;border-radius:999px;padding:3px;box-shadow:2px 2px 0 var(--brown)}
-.toggle i{display:block;width:22px;height:22px;border-radius:50%;background:var(--brown);transition:.2s}
+.toggle{width:56px;height:32px;border-radius:0;padding:3px;box-shadow:none}
+.toggle i{display:block;width:22px;height:22px;border-radius:0;background:var(--brown);transition:.2s}
 .toggle.on{background:var(--red)}.toggle.on i{transform:translateX(24px);background:#fff}
-nav{position:fixed;z-index:2;left:50%;transform:translateX(-50%);bottom:16px;width:min(430px,calc(100% - 32px));display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--paper);border:2px solid var(--brown);border-radius:20px;padding:8px;box-shadow:4px 4px 0 var(--brown)}
+nav{position:fixed;z-index:2;border-radius:0;left:50%;transform:translateX(-50%);bottom:16px;width:min(430px,calc(100% - 32px));display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--paper);border:2px solid var(--brown);border-radius:0;padding:8px;box-shadow:none}
 nav button{border:0;box-shadow:none;background:transparent;padding:9px 4px;font-size:13px}
 nav button.on{background:var(--brown);color:var(--cream)}
-.toast{position:fixed;z-index:3;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--brown);color:var(--cream);border-radius:999px;padding:10px 16px;font-weight:900;opacity:0;pointer-events:none;transition:.2s}
+.toast{position:fixed;z-index:3;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--brown);color:var(--cream);border-radius:0;padding:10px 16px;font-weight:900;opacity:0;pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:760px){main{max-width:520px;padding-top:34px}.balance{font-size:56px}}
 </style></head><body>
-<div class="sky"><i class="sun"></i><i class="planet"></i><i class="star s1">✦</i><i class="star s2">✦</i><i class="star s3">✦</i><i class="moon"></i></div>
 <main>
 <header><img src="assets/tilas-logo.png" alt="TILAS"><button class="gear" data-go="settings" aria-label="Settings">⚙</button></header>
 
@@ -83,8 +81,13 @@ nav button.on{background:var(--brown);color:var(--cream)}
    <button class="primary" data-go="swap"><span>⇄</span>Swap</button>
   </div>
  </div>
- <h2>ASSETS</h2>
+ <div class="tabs"><button class="on" data-tab="tokens">Tokens</button><button data-tab="activity">Activity</button></div>
  <div class="assets" id="assets"></div>
+ <div class="activity" id="activity">
+  <div class="act"><div class="coin red">⇄</div><div class="grow"><b>Swap</b><small>GIWA · today</small></div><div class="amt"><b>+1,036,000 mKRW</b></div></div>
+  <div class="act"><div class="coin">↓</div><div class="grow"><b>Receive</b><small>Solana · yesterday</small></div><div class="amt"><b>+2.80 SOL</b></div></div>
+  <div class="act"><div class="coin dark">↑</div><div class="grow"><b>Send</b><small>Base · yesterday</small></div><div class="amt"><b>-0.05 ETH</b></div></div>
+ </div>
 </section>
 
 <section class="view" id="send"><div class="panel"><h1>Send</h1>
@@ -130,6 +133,9 @@ const ASSETS=[
  {sym:"SOL",name:"Solana",chain:"solana",amt:"2.80 SOL",usd:421.00,icon:"◎",cls:"dark"},
  {sym:"mKRW",name:"GIWA",chain:"giwa",amt:"1,036,000 mKRW",usd:154.20,icon:"₩",cls:"red"}];
 let chain="all",hide=false,currency="USD";
+let saved={};try{saved=JSON.parse(localStorage.getItem("tilas")||"{}")}catch(e){}
+hide=!!saved.hide;currency=saved.currency||"USD";
+function saveSet(){try{const o={hide,currency};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
 const RATES={USD:["$",1],KRW:["₩",1380],IDR:["Rp",16200]};
 const $=id=>document.getElementById(id);
 function money(v){const[s,r]=RATES[currency];return hide?"••••••":s+Math.round(v*r).toLocaleString("en-US")}
@@ -157,7 +163,9 @@ const PRICES={ETH:2950,USDC:1,SOL:150,mKRW:0.00015};
 function quote(){const a=parseFloat($("swapAmt").value)||0;const out=a*PRICES[$("fromTok").value]/PRICES[$("toTok").value];$("quote").textContent=out?out.toLocaleString("en-US",{maximumFractionDigits:6})+" "+$("toTok").value:"—"}
 ["swapAmt","fromTok","toTok"].forEach(id=>$(id).addEventListener("input",quote));
 $("flip").onclick=()=>{const f=$("fromTok").value;$("fromTok").value=$("toTok").value;$("toTok").value=f;quote()};
-document.querySelectorAll(".toggle").forEach(t=>t.onclick=()=>{t.classList.toggle("on");if(t.dataset.set==="hide"){hide=t.classList.contains("on");render()}toast("Saved")});
-$("currency").onchange=e=>{currency=e.target.value;render()};
+document.querySelectorAll(".toggle").forEach(t=>{if(t.dataset.set in saved)t.classList.toggle("on",!!saved[t.dataset.set]);t.onclick=()=>{t.classList.toggle("on");if(t.dataset.set==="hide"){hide=t.classList.contains("on");render()}saveSet();toast("Saved")}});
+$("currency").value=currency;
+$("currency").onchange=e=>{currency=e.target.value;render();saveSet()};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));$("assets").style.display=b.dataset.tab==="tokens"?"block":"none";$("activity").classList.toggle("on",b.dataset.tab==="activity")});
 render();quote();
 </script></body></html>
