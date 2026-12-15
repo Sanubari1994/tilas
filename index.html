@@ -91,6 +91,28 @@ nav{margin:22px auto 14px}.card{padding:20px}
 .feat h3{font-size:16px;margin-bottom:5px}.feat p{font-size:13px;line-height:1.5}
 .cta{padding:32px 20px;margin-top:44px}
 @media(max-width:640px){h1{font-size:36px}main{padding:20px 14px 44px}.sub{font-size:14px}.stats{gap:12px 20px}.section{margin-top:36px}.grid{grid-template-columns:1fr 1fr}.feat{padding:14px}.feat p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+
+/* wallet-first interface */
+main{padding-top:22px}
+.wallet{max-width:520px;margin:0 auto;text-align:left;background:rgba(255,253,247,.96);border:1px solid var(--line);border-radius:30px;padding:24px;box-shadow:0 18px 50px rgba(74,47,35,.12)}
+.wallet .bal-label{font-size:12px;letter-spacing:1.2px;color:var(--mut);font-weight:700}
+.wallet .bal{font-family:Georgia,serif;font-size:44px;line-height:1.1;margin:6px 0 4px}
+.wallet .bal small{font-size:20px;color:var(--red)}
+.wallet .addr-line{color:var(--mut);font-size:13px}
+.wallet .addr-line b{color:var(--brown)}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:20px 0 6px}
+.actions button{border-radius:999px;padding:14px 6px;font-size:15px;font-weight:800;cursor:pointer;border:1px solid var(--line);background:var(--cream2);color:var(--brown)}
+.actions button.primary{background:var(--red);border-color:var(--red);color:#fff}
+.actions button:active{transform:scale(.98)}
+.assets{margin-top:14px;border-top:1px solid var(--line)}
+.asset{display:flex;align-items:center;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line)}
+.asset:last-child{border-bottom:0}
+.asset .ic{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:var(--cream);border:1px solid var(--line);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.asset .nm{font-weight:700}.asset .sm{color:var(--mut);font-size:12px;margin-top:2px}
+.asset .amt{margin-left:auto;text-align:right;font-weight:700;white-space:nowrap}
+.asset .amt .sm{font-weight:400}
+.wallet-note{color:var(--mut);font-size:12px;text-align:center;margin:14px 0 0}
+@media(max-width:640px){.wallet{padding:20px;border-radius:26px}.wallet .bal{font-size:38px}.actions button{padding:13px 4px;font-size:14px}}
 </style></head><body><div class="bg-art" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
 <defs><filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs>
 <g filter="url(#crayon)" stroke-linecap="round" stroke-linejoin="round">
@@ -125,10 +147,24 @@ nav{margin:22px auto 14px}.card{padding:20px}
 
 <header><div class="logo"><img src="assets/tilas-logo.png?v=3" alt="TILAS"></div><div style="display:flex;gap:10px;align-items:center"><div class="pill">GIWA Sepolia · 91342</div><button class="connect">Connect</button></div></header>
 <main>
-<h1>Won payments,<br><em>simply elegant.</em></h1>
-<p class="sub">Swap, invoice and escrow won on GIWA. Testnet demo, MockKRW is not real money.</p><div class="stats"><div><b>0.001020 ETH</b>pool reserve</div><div><b>1,373 mKRW</b>pool reserve</div><div><b>25/25</b>tests pass</div><div><b>₩50,000</b>escrow released</div></div>
+<section class="wallet" id="wallet">
+<div class="bal-label">TOTAL BALANCE · GIWA SEPOLIA</div>
+<div class="bal"><small>₩</small>1,036,908</div>
+<div class="addr-line"><b>sanubari.up</b> · 0x8a0b…9fa27e · testnet</div>
+<div class="actions">
+<button onclick="openTab('send')">↑ Send</button>
+<button onclick="openTab('receive')">↓ Receive</button>
+<button class="primary" onclick="openTab('swap')">⇄ Market</button>
+</div>
+<div class="assets">
+<div class="asset"><div class="ic">Ξ</div><div><div class="nm">ETH</div><div class="sm">GIWA Sepolia · gas</div></div><div class="amt">0.000675<div class="sm">≈ ₩908</div></div></div>
+<div class="asset"><div class="ic">₩</div><div><div class="nm">mKRW</div><div class="sm">Mock won · testnet</div></div><div class="amt">1,036,000<div class="sm">≈ ₩1,036,000</div></div></div>
+<div class="asset"><div class="ic">◐</div><div><div class="nm">TILAS LP</div><div class="sm">ETH/mKRW pool shares</div></div><div class="amt">1.183e12<div class="sm">shares</div></div></div>
+</div>
+<p class="wallet-note">MockKRW is not real money · pool 0.001020 ETH / 1,373 mKRW · tests 25/25</p>
+</section>
 <nav id="tabs"></nav>
-<section class="card" id="swap"><h2>Swap <span class="tag">LIVE POOL</span></h2>
+<section class="card" id="swap"><h2>Market <span class="tag">LIVE POOL</span></h2>
 <p>ETH ⇄ mKRW constant-product pool, 0.3% fee to LPs. Reserves verified onchain: 0.001020 ETH · 1,373 mKRW</p>
 <div class="row"><div><label>YOU PAY (ETH)</label><input id="swIn" type="number" step="any" value="0.0001"></div>
 <div><label>YOU RECEIVE (mKRW)</label><input id="swOut" readonly></div></div>
@@ -143,6 +179,10 @@ nav{margin:22px auto 14px}.card{padding:20px}
 <label>TO (UP ID / ADDRESS)</label><input id="sendTo" value="sanubari.up">
 <label>AMOUNT (mKRW)</label><input id="sendAmt" type="number" value="10000">
 <div class="out" id="sendOut"></div></section>
+<section class="card" id="receive"><h2>Receive</h2><p>Share your UP ID or address to receive mKRW on GIWA Sepolia.</p>
+<canvas id="qrRecv" width="210" height="210"></canvas>
+<div class="out" id="recvOut">sanubari.up<br>0x8a0b027d178129476fecc38f0293caf92c9fa27e</div>
+<button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('0x8a0b027d178129476fecc38f0293caf92c9fa27e')">Copy address</button></section>
 <section class="card" id="escrow"><h2>Milestone escrow <span class="tag">LIVE</span></h2>
 <p>Invoice #1: ₩50,000 to sanubari.up — locked, proof submitted, released onchain. Refund after deadline, arbiter only for disputes.</p>
 <table><tr><td>Escrow contract</td><td><a id="escLink" target="_blank">explorer ↗</a></td></tr>
@@ -155,10 +195,6 @@ nav{margin:22px auto 14px}.card{padding:20px}
 <div class="row"><div><label>SELL (mKRW)</label><input id="limAmt" type="number" value="14000"></div>
 <div><label>MIN RECEIVE (ETH)</label><input id="limEth" type="number" step="any" value="0.01"></div></div>
 <div class="out" id="limOut"></div></section>
-<section class="card" id="portfolio"><h2>Portfolio</h2><p>Wallet Agent on GIWA Sepolia, verified balances.</p>
-<table><tr><td>ETH</td><td>0.000675</td></tr><tr><td>mKRW</td><td>≈ 1,036,000</td></tr>
-<tr><td>LP shares (TILAS pool)</td><td>1.183e12</td></tr><tr><td>Open limit order</td><td>14,000 mKRW</td></tr>
-<tr><td>Referral points</td><td>10</td></tr></table></section>
 <section class="card" id="more"><h2>Streak · Badge · Bridge · Referral · Merchant</h2>
 <table>
 <tr><td>Daily streak</td><td>check-in live · GiwaStreak</td></tr>
@@ -211,11 +247,14 @@ Pool <a id="fPool" target="_blank"></a> · Hub <a id="fHub" target="_blank"></a>
 const EXPL="https://sepolia-explorer.giwa.io/address/";
 const POOL="0x8778afd9e3c70dc721c70c22dfc0d1705e833f22",HUB="0x0d8a3cb1c861bee1cb60665ef7b8a46738102fb8",ESC="0xc1646247785544bdfe51f1295d5e27478eb23e57";
 let rE=0.001020110694074495,rT=1373.074475;
-const tabs=[["swap","Swap"],["invoice","Invoice QR"],["send","Send"],["escrow","Escrow"],["lp","Liquidity"],["limit","Limit"],["portfolio","Portfolio"],["more","More"]];
+const tabs=[["swap","Market"],["send","Send"],["receive","Receive"],["invoice","Invoice QR"],["escrow","Escrow"],["lp","Liquidity"],["limit","Limit"],["more","More"]];
 const nav=document.getElementById('tabs');
-tabs.forEach(function(t,i){const b=document.createElement('button');b.textContent=t[1];if(!i)b.className='on';
-b.onclick=function(){document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'));document.getElementById(t[0]).classList.add('on')};nav.appendChild(b)});
+function openTab(id){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.id===id));
+document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'));const el=document.getElementById(id);el.classList.add('on');
+el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+tabs.forEach(function(t){const b=document.createElement('button');b.textContent=t[1];b.dataset.id=t[0];
+b.onclick=function(){openTab(t[0])};nav.appendChild(b)});
+document.querySelector('nav button').classList.add('on');
 document.getElementById('swap').classList.add('on');
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:6});
 function swap(){const x=parseFloat($('swIn').value)||0;const out=x*997*rT/(rE*1000+x*997);
@@ -236,6 +275,14 @@ $('swIn').oninput=swap;$('invUp').oninput=invoice;$('invAmt').oninput=invoice;
 $('sendTo').oninput=send;$('sendAmt').oninput=send;$('lpEth').oninput=lp;
 $('limAmt').oninput=limit;$('limEth').oninput=limit;$('merchAmt').oninput=merch;
 swap();invoice();send();lp();limit();merch();
+function receiveQr(){const p='tilas://receive?upid=sanubari.up&address=0x8a0b027d178129476fecc38f0293caf92c9fa27e';
+const c=$('qrRecv').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,210,210);
+let h=2166136261;for(const ch of p)h=((h^ch.charCodeAt(0))*16777619)>>>0;
+const rnd=function(){h^=h<<13;h^=h>>17;h^=h<<5;return(h>>>0)/4294967296};
+c.fillStyle='#4a2f23';for(let y=0;y<21;y++)for(let x=0;x<21;x++)if(rnd()>.52)c.fillRect(x*10,y*10,10,10);
+[[0,0],[14,0],[0,14]].forEach(function(o){c.fillStyle='#d92323';c.fillRect(o[0]*10,o[1]*10,70,70);
+c.fillStyle='#fff';c.fillRect(o[0]*10+10,o[1]*10+10,50,50);c.fillStyle='#4a2f23';c.fillRect(o[0]*10+20,o[1]*10+20,30,30)})}
+receiveQr();
 $('escLink').href=EXPL+ESC;
 [['fPool',POOL],['fHub',HUB],['fEsc',ESC]].forEach(function(t){$(t[0]).href=EXPL+t[1];$(t[0]).textContent=t[1].slice(0,10)+'…'});
 </script></body></html>
