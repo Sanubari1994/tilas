@@ -10,7 +10,7 @@ body{line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimize
 body{background:var(--cream);color:var(--brown);min-height:100vh;overflow-x:hidden}
 main{max-width:460px;margin:0 auto;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
 #home.on{display:flex;flex-direction:column;min-height:calc(100dvh - 60px)}
-#home .assets{display:flex;flex-direction:column}
+#home .assets{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 #home .asset{flex:0 0 auto}
 #home .activity.on{flex:1;display:flex;flex-direction:column}
 #home .act{flex:1}
@@ -42,26 +42,26 @@ button:active{background:var(--cream)}.primary:active{background:#a50d26}
 .chainmenu.open{display:block}
 .chainopt{width:100%;display:flex;align-items:center;gap:10px;border:0;box-shadow:none;background:transparent;text-align:left;padding:9px 10px;font-size:14px}
 .chainopt.on{background:var(--brown);color:var(--cream)}
-.card{position:relative;background:var(--paper);border:2px solid var(--brown);border-radius:22px;padding:11px 14px;box-shadow:0 4px 0 var(--brown)}
+.card{position:relative;background:var(--paper);border:2px solid var(--brown);border-radius:28px;padding:16px 18px;box-shadow:0 4px 0 var(--brown)}
 .addr{font-size:12px;font-weight:800;opacity:.75}
-.balance{font-size:30px;line-height:1.02;font-weight:800;letter-spacing:-1px;margin:3px 0 1px}
+.balance{font-size:36px;line-height:1.02;font-weight:800;letter-spacing:-1px;margin:3px 0 1px}
 .change{font-size:12px;font-weight:900;color:#178a4c}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
-.actions button{border-radius:16px;padding:8px 4px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px}.actions span{display:inline;font-size:15px;line-height:1;margin:0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.actions button{border-radius:20px;padding:13px 4px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}.actions span{display:inline;font-size:15px;line-height:1;margin:0}
 h2{font-size:15px;letter-spacing:2px;margin:24px 2px 8px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 7px}
-.tabs button{padding:7px 4px;font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}
+.tabs button{padding:11px 4px;font-size:14px}
 .tabs button.on{background:var(--brown);color:var(--cream)}
 .activity{display:none;background:var(--paper);border:2px solid var(--brown);border-radius:28px;padding:6px 18px;box-shadow:0 4px 0 var(--brown)}
 .activity.on{display:block}
 .act{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1.5px solid var(--line)}
 .act:last-child{border:0}.act .grow{flex:1}.act small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}
 .assets{background:var(--paper);border:2px solid var(--brown);border-radius:22px;padding:2px 14px;box-shadow:0 4px 0 var(--brown)}
-.asset{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1.5px solid var(--line)}
+.asset{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1.5px solid var(--line)}
 .asset:last-child{border:0}
 .coin{width:33px;height:33px;flex:0 0 33px;border:2px solid var(--brown);border-radius:50%;display:grid;place-items:center;font-weight:950;background:var(--cream)}
 .coin.red{background:var(--red);color:#fff}.coin.dark{background:var(--brown);color:var(--cream)}
-.coin.logo{overflow:hidden;padding:0;background:#fff}.coin.logo svg,.coin.logo img{width:100%;height:100%;display:block;object-fit:cover}
+.coin.logo{overflow:hidden;padding:0;background:#fff;position:relative}.coin.logo .trendinit{position:absolute;inset:0;display:grid;place-items:center;font-size:13px}.coin.logo img{position:absolute;inset:0}.coin.logo svg,.coin.logo img{width:100%;height:100%;display:block;object-fit:cover}
 .coinwrap{position:relative;flex:0 0 33px;width:33px;height:33px}
 .cbadge{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;overflow:hidden;border:1.5px solid var(--paper);background:#fff;display:block;box-shadow:0 1px 0 var(--brown)}
 .cbadge svg,.cbadge img{width:100%;height:100%;display:block;object-fit:cover}
@@ -106,6 +106,19 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 .trend .rank{font-size:11px;font-weight:950;opacity:.55;width:14px;text-align:center}
 .trend .grow{flex:1;min-width:0}.trend b{font-size:14px}.trend small{display:block;font-size:11px;opacity:.7;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .trend .amt b{font-size:13px}.up{color:#178a4c!important}.down{color:#c8102e!important}
+#swap .panel{padding:12px 14px 14px;border-radius:24px}
+.markethead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.markethead .back{margin:0;padding:7px 12px}
+.markethead h1{margin:0;font-size:23px}
+#swap label{margin:9px 0 5px}
+#swap input,#swap select{padding:11px 12px;border-radius:14px}
+#swap .row{padding:11px 0}
+#swap .wide{margin-top:12px;padding:13px}
+#swap .flip{width:40px;height:40px}
+#trendWrapMarket .trendhead{margin:11px 2px 6px}
+#swap.on{display:flex;flex-direction:column;min-height:calc(100dvh - 60px)}
+#trendWrapMarket{flex:1;display:flex;flex-direction:column}
+#trendingMarket{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 @media(min-width:760px){main{max-width:520px;padding-top:24px}.balance{font-size:44px}}
 </style></head><body>
 <main>
@@ -133,7 +146,6 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
   <div class="act"><div class="coin dark">↑</div><div class="grow"><b>Send</b><small>Base · yesterday</small></div><div class="amt"><b>-0.05 ETH</b></div></div>
   <div class="act"><div class="coin red">◎</div><div class="grow"><b>Live GIWA read</b><small id="liveRead">Wallet Agent · tap refresh</small></div><button class="mini" id="liveBtn">Refresh</button></div>
  </div>
- <div id="trendWrap"><div class="trendhead"><b id="trendTitle">🔥 TRENDING</b><span id="trendLive">LIVE</span></div><div class="trending" id="trending"></div></div>
 </section>
 
 <section class="view" id="send"><div class="panel"><button class="back" data-go="home">← Home</button><h1>Send</h1>
@@ -146,14 +158,15 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
  <div class="qr"></div><div class="center" id="recvAddr">0x8a0b027d178129476fecc38f0293caf92c9fa27e</div>
  <button class="wide primary" id="copy">Copy</button></div></section>
 
-<section class="view" id="swap"><div class="panel"><button class="back" data-go="home">← Home</button><h1>Market</h1>
+<section class="view" id="swap"><div class="panel"><div class="markethead"><button class="back" data-go="home">← Home</button><h1>Market</h1></div>
  <label>CHAIN</label><select id="swapChain"></select>
  <div class="swapbox"><div><label>FROM</label><select id="fromTok"><option>ETH</option><option>USDC</option><option>SOL</option><option>mKRW</option></select></div>
  <button class="flip" id="flip">↔</button>
  <div><label>TO</label><select id="toTok"><option>USDC</option><option>ETH</option><option>SOL</option><option>mKRW</option></select></div></div>
  <label>AMOUNT</label><input id="swapAmt" inputmode="decimal" value="0.01">
  <div class="row"><span>Receive</span><span id="quote">—</span></div>
- <button class="wide primary" data-toast="Demo only">Market</button></div></section>
+ <button class="wide primary" data-toast="Demo only">Market</button></div>
+ <div id="trendWrapMarket"><div class="trendhead"><b id="trendTitleMarket">🔥 TRENDING</b><span id="trendLiveMarket">LIVE</span></div><div class="trending" id="trendingMarket"></div></div></section>
 
 <section class="view" id="browser"><div class="panel"><button class="back" data-go="home">← Home</button><h1 data-i18n="browser">Browser</h1>
  <form class="browserbar" id="browserForm">
@@ -230,7 +243,7 @@ details{border:2px solid var(--brown);border-radius:20px;margin-top:10px;backgro
 <details><summary>About</summary><div class="setbody">
  <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>Version</span><b>0.5.7 demo</b></div>
+ <div class="row"><span>Version</span><b>0.5.8 demo</b></div>
 </div></details>
 </div></section>
 </main>
@@ -267,7 +280,7 @@ const ACCOUNTS=[
  {id:"wallet1",name:"Wallet 1",label:"0x8432…11ff",addr:"0x8432…11ff",initial:"1",scale:.42},
  {id:"wallet2",name:"Wallet 2",label:"0x3304…060a",addr:"0x3304…060a",initial:"2",scale:.18},
  {id:"solana",name:"Solana Wallet",label:"5GoU…ZE6NS",addr:"5GoU…ZE6NS",initial:"◎",scale:.15}];
-let chain="all",hide=false,currency="USD",account="tilas";
+let chain="all",marketChain="ethereum",hide=false,currency="USD",account="tilas";
 let saved={};try{saved=JSON.parse(localStorage.getItem("tilas")||"{}")}catch(e){}
 hide=!!saved.hide;currency=saved.currency||"USD";account=saved.account||"tilas";if(!ACCOUNTS.find(a=>a.id===account))account="tilas";
 function saveSet(){try{const o={...saved,hide,currency,account};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));saved=o;localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
@@ -292,9 +305,9 @@ function render(){
  $("recvAddr").textContent=chain==="solana"||account==="solana"?"5GoUJMsonW6uLp1NujSjTmF1NDf9TMXJ5BCvZSBZE6NS":"0x8a0b027d178129476fecc38f0293caf92c9fa27e";$("balance").textContent=money(c.bal*ac.scale);$("change").textContent=c.chg;
  $("change").style.color=c.chg.startsWith("▼")?"#c8102e":"#178a4c";
  const list=ASSETS.filter(a=>chain==="all"||a.chain===chain);
- $("assets").innerHTML=list.map(a=>`<div class="asset" data-asset="${a.sym}" role="button" tabindex="0" aria-label="Market ${a.sym} on ${a.name}"><div class="coinwrap"><div class="coin logo">${TOKEN_ICONS[a.sym]||""}</div><span class="cbadge" title="${a.name}">${CHAIN_ICONS[a.chain]||""}</span></div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div><div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd*ac.scale)}</small></div></div>`).join("");
- document.querySelectorAll("[data-asset]").forEach(el=>{const open=()=>{const sym=el.dataset.asset;if(PRICES[sym]){$("fromTok").value=sym;$("toTok").value=sym==="USDC"?"ETH":"USDC";quote()}go("swap")};el.onclick=open;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}});
- document.querySelectorAll("[data-chain]").forEach(b=>b.onclick=()=>{chain=b.dataset.chain;$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false");render()}); loadTrending();
+ $("assets").innerHTML=list.map(a=>`<div class="asset" data-asset="${a.sym}" data-asset-chain="${a.chain}" role="button" tabindex="0" aria-label="Market ${a.sym} on ${a.name}"><div class="coinwrap"><div class="coin logo">${TOKEN_ICONS[a.sym]||""}</div><span class="cbadge" title="${a.name}">${CHAIN_ICONS[a.chain]||""}</span></div><div class="grow"><b>${a.sym}</b><small>${a.name}</small></div><div class="amt"><b>${hide?"••••":a.amt}</b><small>${money(a.usd*ac.scale)}</small></div></div>`).join("");
+ document.querySelectorAll("[data-asset]").forEach(el=>{const open=()=>{const sym=el.dataset.asset;marketChain=el.dataset.assetChain||marketChain;if(PRICES[sym]){$("fromTok").value=sym;$("toTok").value=sym==="USDC"?"ETH":"USDC";quote()}go("swap")};el.onclick=open;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}});
+ document.querySelectorAll("[data-chain]").forEach(b=>b.onclick=()=>{chain=b.dataset.chain;$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false");render()});
 }
 
 // ---- Trending / hype coins per chain (GeckoTerminal live, snapshot fallback) ----
@@ -324,17 +337,19 @@ TREND_FALLBACK.all=[TREND_FALLBACK.ethereum[0],TREND_FALLBACK.base[0],TREND_FALL
 let trendCache={},trendAt={};
 function fmtPrice(v){if(!(v>0))return"—";if(v>=100)return"$"+v.toLocaleString("en-US",{maximumFractionDigits:2});if(v>=1)return"$"+v.toFixed(3);if(v>=0.01)return"$"+v.toFixed(4);if(v>=0.0001)return"$"+v.toFixed(6);return"$"+v.toFixed(8).replace(/0+$/,"").replace(/\.$/,"")}
 function fmtChg(v){const a=Math.abs(v);const t=a>=1000?Math.round(a).toLocaleString("en-US"):a.toFixed(1);return(v>=0?"▲ +":"▼ -")+t+"%"}
+function trendRowsHTML(rows){
+ return rows.length?rows.map((t,i)=>`<div class="trend" data-trend="${esc(t.sym)}" data-trend-chain="${esc(t.chain)}" role="button" tabindex="0" aria-label="Market ${esc(t.sym)}"><span class="rank">${i+1}</span><div class="coinwrap"><div class="coin logo">${t.icon?(TOKEN_ICONS[t.icon]||""):`<span class="trendinit">${esc(String(t.sym||"?").slice(0,2).toUpperCase())}</span><img src="${esc(t.img||"")}" alt="" loading="lazy" onerror="this.remove()">`}</div><span class="cbadge">${CHAIN_ICONS[t.chain]||""}</span></div><div class="grow"><b>${esc(t.sym)}</b><small>${esc(t.name||"")}</small></div><div class="amt"><b>${fmtPrice(t.price)}</b><small class="${t.chg>=0?"up":"down"}">${fmtChg(t.chg)} 24h</small></div></div>`).join(""):'<div class="trend"><div class="grow"><b>No trending data</b><small>Custom network</small></div></div>';
+}
 function renderTrending(){
- const c=CHAINS.find(x=>x.id===chain);
- $("trendTitle").textContent="🔥 TRENDING · "+c.name.toUpperCase();
- const rows=trendCache[chain]||TREND_FALLBACK[chain]||[];
- $("trendLive").textContent=trendCache[chain]?"LIVE":"SNAPSHOT";
- $("trending").innerHTML=rows.length?rows.map((t,i)=>`<div class="trend" data-trend="${esc(t.sym)}" role="button" tabindex="0" aria-label="Market ${esc(t.sym)}"><span class="rank">${i+1}</span><div class="coinwrap"><div class="coin logo">${t.icon?(TOKEN_ICONS[t.icon]||""):`<img src="${esc(t.img||"")}" alt="${esc(t.sym)}" loading="lazy" onerror="this.style.display='none'">`}</div><span class="cbadge">${CHAIN_ICONS[t.chain]||""}</span></div><div class="grow"><b>${esc(t.sym)}</b><small>${esc(t.name||"")}</small></div><div class="amt"><b>${fmtPrice(t.price)}</b><small class="${t.chg>=0?"up":"down"}">${fmtChg(t.chg)} 24h</small></div></div>`).join(""):'<div class="trend"><div class="grow"><b>No trending data</b><small>Custom network</small></div></div>';
- document.querySelectorAll("[data-trend]").forEach(el=>{const open=()=>{go("swap");toast(el.dataset.trend+" · Market")};el.onclick=open;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}});
+ const mc=CHAINS.find(x=>x.id===marketChain);
+ $("trendTitleMarket").textContent="🔥 TRENDING · "+mc.name.toUpperCase();
+ $("trendLiveMarket").textContent=trendCache[marketChain]?"LIVE":"SNAPSHOT";
+ $("trendingMarket").innerHTML=trendRowsHTML(trendCache[marketChain]||TREND_FALLBACK[marketChain]||[]);
+ document.querySelectorAll("[data-trend]").forEach(el=>{const open=()=>{marketChain=el.dataset.trendChain||marketChain;$("swapChain").value=marketChain;go("swap");renderTrending();loadTrending(marketChain);toast(el.dataset.trend+" · Market")};el.onclick=open;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}});
 }
 async function fetchTrendOne(chainId){
  const net=GT_NET[chainId];if(!net)return null;
- const r=await fetch("https://api.geckoterminal.com/api/v2/networks/"+net+"/trending_pools?include=base_token&page=1",{signal:AbortSignal.timeout(12000),headers:{accept:"application/json"}});
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);let r;try{r=await fetch("https://api.geckoterminal.com/api/v2/networks/"+net+"/trending_pools?include=base_token&page=1",{signal:ctl.signal,headers:{accept:"application/json"}})}finally{clearTimeout(tm)}
  if(!r.ok)throw new Error(r.status);
  const j=await r.json(),inc={};
  (j.included||[]).forEach(x=>inc[x.id]=x.attributes||{});
@@ -348,8 +363,7 @@ async function fetchTrendOne(chainId){
  }
  return out.length?out:null;
 }
-async function loadTrending(){
- const key=chain;
+async function loadTrending(key=chain){
  if(!TREND_FALLBACK[key]&&!GT_NET[key]){renderTrending();return}
  if(trendCache[key]&&Date.now()-(trendAt[key]||0)<120000){renderTrending();return}
  renderTrending();
@@ -360,20 +374,22 @@ async function loadTrending(){
    rows=parts.map(x=>x.status==="fulfilled"&&x.value?x.value[0]:null).filter(Boolean);
    if(rows.length<3)rows=null;
   }else rows=await fetchTrendOne(key);
-  if(rows&&rows.length){trendCache[key]=rows;trendAt[key]=Date.now();if(chain===key)renderTrending()}
+  if(rows&&rows.length){trendCache[key]=rows;trendAt[key]=Date.now();if(marketChain===key)renderTrending()}
  }catch(e){/* snapshot fallback stays */}
 }
 
 function go(id){
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));
  const isMarket=id==="swap";
+ if(isMarket){if(chain!=="all")marketChain=chain;$("swapChain").value=marketChain;renderTrending();loadTrending(marketChain)}
  $("connectBtn").style.display=isMarket?"flex":"none";
  $("settingsBtn").style.display=isMarket?"none":"flex";
  window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 const opts=CHAINS.slice(1).map(c=>`<option>${c.name}</option>`).join("");
-$("sendChain").innerHTML=opts;$("swapChain").innerHTML=opts;
+$("sendChain").innerHTML=opts;$("swapChain").innerHTML=CHAINS.slice(1).map(c=>`<option value="${c.id}">${c.name}</option>`).join("");$("swapChain").value=marketChain;
+$("swapChain").onchange=e=>{marketChain=e.target.value;renderTrending();loadTrending(marketChain)};
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1600)}
 document.querySelectorAll("[data-toast]").forEach(b=>b.onclick=()=>toast(b.dataset.toast));
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("recvAddr").textContent)}catch(e){}toast("Copied")};
