@@ -1,6 +1,6 @@
 {
-  "version": "0.9.23",
-  "versionCode": 74,
-  "apkUrl": "https://sanubari1994.github.io/tilas/tilas.apk",
-  "notes": "Genteng splash, biometric + simulation wallet, three-route local build."
+  "version": "0.9.98",
+  "versionCode": 149,
+  "apkUrl": "https://sanubari1994.github.io/tilas/tilas.apk?v=0998",
+  "notes": "LAS — All Chains, One LAS. Tampilan dipertajam clean, popup seragam paten, Add Chain auto-detect RPC, Add Token gated."
 }
