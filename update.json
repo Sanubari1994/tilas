@@ -1,6 +1,6 @@
 {
-  "version": "0.9.99",
-  "versionCode": 150,
-  "apkUrl": "https://sanubari1994.github.io/tilas/las.apk?v=0999",
-  "notes": "LAS — All Chains, One LAS. Icon LAS pas di home screen (ga kepotong), splash smooth."
+  "version": "0.9.100",
+  "versionCode": 151,
+  "apkUrl": "https://sanubari1994.github.io/tilas/las.apk?v=0100",
+  "notes": "LAS — All Chains, One LAS. Splash animasi native: logo spring-in, ring, tagline."
 }
