@@ -1,6 +1,6 @@
 {
-  "version": "0.9.100",
-  "versionCode": 151,
-  "apkUrl": "https://sanubari1994.github.io/tilas/las.apk?v=0100",
-  "notes": "LAS — All Chains, One LAS. Splash animasi native: logo spring-in, ring, tagline."
+  "version": "0.9.101",
+  "versionCode": 152,
+  "apkUrl": "https://sanubari1994.github.io/tilas/las.apk?v=0101",
+  "notes": "LAS — All Chains, One LAS. Semua transisi dihalusin, pull-to-refresh ga sensitif lagi."
 }

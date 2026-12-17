@@ -2899,7 +2899,7 @@ async function refreshWallet(manual=false){
 
 setInterval(()=>{if(!document.hidden&&document.querySelector("#home.on"))refreshWallet(false)},30000);
 
-const APP_VERSION="0.9.100",APP_CODE=151,UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";
+const APP_VERSION="0.9.101",APP_CODE=152,UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";
 let pendingUpdate=null;
 $("appVersion").textContent=APP_VERSION+" ("+APP_CODE+")";
 async function checkUpdate(manual=false){
@@ -4233,7 +4233,7 @@ $("balance").title="Tap to refresh";$("balance").onclick=()=>refreshWallet(true)
 // rAF-driven with opacity-only CSS transition (no transition fighting the rAF), and the
 // Release hint fades/slides away immediately on release or auto-fire.
 let pullStart=null,pullStartX=0,pullDist=0,pullFired=false,pullCur=0,pullTarget=0,pullRaf=0,pullLastT=0,pullDragging=false,pullHintOp=0,pullHintOpT=0;
-const PULL_THRESHOLD=42;
+const PULL_THRESHOLD=100;let pullCooldownUntil=0;
 const pullEls=()=>document.querySelectorAll("main>header,#home>.card,#home>.perf,#home>.actions,#home>#assets,#home>#activity");
 const pullReduced=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function pullPaint(t){const dt=pullLastT?Math.min(40,t-pullLastT):16.7;pullLastT=t;
@@ -4252,21 +4252,20 @@ function pullHideHint(){pullHintOpT=0;$("pullHint").classList.remove("show");pul
 const pullReset=()=>{pullStart=null;pullDist=0;pullFired=false;pullDragging=false;pullHideHint();pullTo(0)};
 $("home").addEventListener("touchstart",e=>{
  if(e.target.closest("button,select,input,.acctmenu,.chainmenu,.netmenu"))return;
- if($("assets").scrollTop<=0&&$("activity").scrollTop<=0){pullStart=e.touches[0].clientY;pullStartX=e.touches[0].clientX;pullDist=0;pullFired=false;pullDragging=true}
+ if(Date.now()>=pullCooldownUntil&&$("home").scrollTop<=0&&$("assets").scrollTop<=0&&$("activity").scrollTop<=0){pullStart=e.touches[0].clientY;pullStartX=e.touches[0].clientX;pullDist=0;pullFired=false;pullDragging=true}
 },{passive:true});
 $("home").addEventListener("touchmove",e=>{
  if(pullStart==null||pullFired)return;
  const dy=e.touches[0].clientY-pullStart,dx=Math.abs(e.touches[0].clientX-pullStartX);
- if(dx>40&&dx>Math.abs(dy)){pullReset();return}
+ if(dx>24&&dx>Math.abs(dy)*.6){pullReset();return}
  if(dy<=0){pullDist=0;pullHideHint();pullTo(0);return}
- pullDist=dy;if(dy>4&&e.cancelable)e.preventDefault();
- const h=$("pullHint");const resisted=64*(1-Math.exp(-dy/72));
+ pullDist=dy;if(dy>30&&e.cancelable)e.preventDefault();
+ const h=$("pullHint");const resisted=52*(1-Math.exp(-dy/110));
  h.textContent=pullDist>PULL_THRESHOLD?"\u2193 Release to refresh":"\u2193 Pull to refresh";
- pullHintOpT=Math.max(0,Math.min(1,(pullDist-6)/18));
+ pullHintOpT=Math.max(0,Math.min(1,(pullDist-30)/40));
  h.classList.toggle("show",pullHintOpT>0);pullTo(resisted);
- if(pullDist>110){pullFired=true;pullReset();refreshWallet(true)}
-},{passive:false});
-const pullEnd=()=>{if(pullStart==null)return;const goRefresh=!pullFired&&pullDist>PULL_THRESHOLD;pullReset();if(goRefresh)refreshWallet(true)};
+ },{passive:false});
+const pullEnd=()=>{if(pullStart==null)return;const goRefresh=!pullFired&&pullDist>PULL_THRESHOLD;pullReset();if(goRefresh){pullCooldownUntil=Date.now()+3000;refreshWallet(true)}};
 $("home").addEventListener("touchend",pullEnd,{passive:true});
 $("home").addEventListener("touchcancel",pullReset,{passive:true});
 document.documentElement.dataset.enhStage="// Rebuild chain";
@@ -4872,5 +4871,49 @@ $("extMgrSearch").oninput=e=>{extMgrQuery=e.target.value;extManageRender()};
  faq.addEventListener("click",function(e){if(e.target===faq)closeFaq});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeFaq()});
 })();
+</script>
+<style id="las-transitions-smooth-global">
+:root{--las-ease:cubic-bezier(.22,1,.36,1)}
+html,body{overscroll-behavior:none}
+*{-webkit-tap-highlight-color:transparent}
+button,a,[role=button]{touch-action:manipulation}
+body{background-attachment:scroll!important}
+/* static watermark: no infinite full-screen repaint */
+body::before{inset:0!important;animation:none!important;transform:none!important;
+ will-change:auto!important;contain:strict;opacity:.14}
+body:has(#home.on)::before{animation:none!important;opacity:.14}
+header .logobtn img{animation:none!important;transform:none!important;opacity:1!important}
+#browser::before,#browser::after{animation:none!important}
+/* panels: isolate layout/paint, GPU layer only while open/animating */
+.modal,.pickermodal{contain:layout paint}
+.modal .sheet,.pickermodal .pickercard,#acctMenu,#chainMenu,#netMenu,#browserMenu,
+#extAddMenu,#browserSuggest,.toast,#toast{backface-visibility:hidden;
+ -webkit-backface-visibility:hidden}
+body.las-animating .modal.open .sheet,body.las-animating .pickermodal.open .pickercard,
+body.las-animating #acctMenu,body.las-animating #chainMenu,body.las-animating #netMenu{
+ will-change:transform,opacity;transform:translate3d(0,0,0)}
+/* patent durations, transform+opacity only */
+.modal.open .sheet,.pickermodal.open .pickercard{animation-duration:.26s!important;
+ animation-timing-function:var(--las-ease)!important}
+.view.on{animation-duration:.22s!important;animation-timing-function:var(--las-ease)!important}
+#acctMenu,#chainMenu,#netMenu,#browserMenu,#extAddMenu{animation-duration:.2s!important;
+ animation-timing-function:var(--las-ease)!important}
+/* scroll containers: momentum + no chaining repaint */
+.view,.sheet,.pickercard,[class*=scroll]{-webkit-overflow-scrolling:touch;
+ overscroll-behavior:contain;scroll-behavior:auto!important}
+/* long lists: skip offscreen row paint */
+.assetrow,.tokenrow{content-visibility:auto;contain-intrinsic-size:auto 52px}
+img{decoding:async}
+/* pause decorative/price paint while a transition runs */
+body.las-animating .spark,body.las-animating canvas{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<script id="las-animating-guard">
+(function(){var t=0;function mark(){document.body.classList.add('las-animating');
+ clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('las-animating')},400)}
+ document.addEventListener('click',mark,true);
+ document.addEventListener('animationstart',mark,true);
+ document.addEventListener('transitionstart',mark,true);})();
 </script>
 </body></html>
