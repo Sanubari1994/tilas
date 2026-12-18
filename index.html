@@ -4916,4 +4916,203 @@ body.las-animating .spark,body.las-animating canvas{animation-play-state:paused!
  document.addEventListener('animationstart',mark,true);
  document.addEventListener('transitionstart',mark,true);})();
 </script>
+
+<style id="las-batch1-5bugs">
+/* bug2 splash lighter paint: solid patent cream, no arch dash repaint */
+#splash{background:#faf0de!important;background-image:none!important}
+#splash .splasharch{display:none!important}
+#splash.go .splashTile{animation:splashTileSpring 1s cubic-bezier(.22,1,.36,1) .04s both!important}
+#splash.go .splashRing{border-width:1.5px}
+#splash.done{transition:opacity .4s cubic-bezier(.22,1,.36,1),visibility .4s!important}
+/* bug5 netMenu straight + no flicker: margin-center, opacity only */
+.netwrap .netmenu{left:50%!important;margin-left:-77px;transform:none!important;
+ animation:lasNetFade .18s cubic-bezier(.22,1,.36,1)!important;will-change:opacity}
+@keyframes lasNetFade{from{opacity:0}to{opacity:1}}
+/* bug5 activity green while open */
+.bottombar .activitybtn.on{background-color:#178a4c!important;
+ background-image:linear-gradient(180deg,#1da35a,#147a42)!important;color:#f7ead7!important;
+ outline:none!important;transition:background-color .2s cubic-bezier(.22,1,.36,1)}
+.bottombar .activitybtn{transition:background-color .2s cubic-bezier(.22,1,.36,1)}
+/* bug3 delete confirm patent popup + deleted animation */
+#lasDelModal{position:fixed;inset:0;z-index:90;display:none;place-items:center;
+ background:rgba(46,28,18,.45)}
+#lasDelModal.open{display:grid}
+#lasDelCard{width:336px;max-width:calc(100vw - 54px);background:#faf0de;color:#3a2113;
+ border-radius:28px;padding:18px;position:relative;box-sizing:border-box;
+ animation:lasDelIn .26s cubic-bezier(.22,1,.36,1)}
+body.dark #lasDelCard{background:#2e1c12;color:#f7ead7}
+@keyframes lasDelIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.97)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+#lasDelCard h3{margin:2px 44px 10px;text-align:center;font-size:18px}
+#lasDelCard p{margin:0 2px 16px;font-size:13.5px;line-height:1.5;text-align:center;opacity:.85}
+#lasDelClose{position:absolute;top:14px;right:14px;width:38px;height:38px;border:0;
+ border-radius:50%;background:#e3c99f;color:#5b3423;font-size:18px;display:grid;place-items:center}
+#lasDelYes{width:100%;height:50px;border:0;border-radius:16px;color:#f7ead7;font-size:14px;
+ font-weight:800;background:linear-gradient(180deg,#b72a3b,#9f1d2c 55%,#841625)}
+#lasDelCancel{width:100%;height:44px;border:0;border-radius:16px;margin-top:8px;
+ background:#e3c99f;color:#5b3423;font-size:14px;font-weight:700}
+.mngGroup.lasDeleting{transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .38s;
+ transform:translate3d(-46px,0,0);opacity:0}
+#lasDeletedAnim{position:fixed;inset:0;z-index:91;display:none;place-items:center;
+ pointer-events:none}
+#lasDeletedAnim.open{display:grid}
+#lasDeletedAnim .box{background:#faf0de;border-radius:28px;padding:22px 30px;text-align:center;
+ color:#3a2113;animation:lasDelIn .3s cubic-bezier(.22,1,.36,1)}
+#lasDeletedAnim .ring{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;
+ background:linear-gradient(180deg,#b72a3b,#841625);display:grid;place-items:center;
+ animation:lasCheckPop .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes lasCheckPop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+#lasDeletedAnim svg{width:34px;height:34px;stroke:#f7ead7}
+#lasDeletedAnim b{font-size:15px}
+</style>
+<script id="las-batch1-5bugs-js">
+(function(){
+/* ---- bug5: netMenu debounce (touch double-toggle flicker) ---- */
+var netBtn=document.getElementById('netBtn'),lastNet=0;
+if(netBtn){var origNet=netBtn.onclick;
+ netBtn.onclick=function(e){var now=Date.now();
+  if(now-lastNet<350){e.stopPropagation();return} lastNet=now;
+  if(origNet)origNet.call(netBtn,e)}}
+/* ---- bug3+4: manage detail patent all types + real delete ---- */
+function removedSet(){try{return new Set((saved&&saved.removedAccounts)||[])}catch(e){return new Set()}}
+var _mngList=mngListHtml;
+mngListHtml=function(){
+ var lw=localWalletStatusSafe(),rm=removedSet(),h='';
+ if(lw&&lw.exists&&lw.kind!=='privkey'){
+  var lname=localStorage.getItem('tilasLocalWalletName')||'Wallet Group #1';
+  h+='<div class="mngSec">Wallets</div>'+mngGroupCard('__local',lname,'Ethereum wallets',
+   shortAddr(lw.address),mngDate(lw.createdAt)||(lw.unlocked?'Unlocked':'Locked'),
+   mngBalanceForAddress(lw.address),null,lw.address);
+ }else{
+  var rows=ACCOUNTS.filter(function(a){return !a.custom&&!rm.has(a.id)});
+  h+='<div class="mngSec">Wallets</div>'+(rows.length?rows.map(function(a){
+   return mngGroupCard(a.id,a.name,(a.kind==='solana'?'Solana':'Ethereum')+' wallets',
+    a.domain||a.label||shortAddr(a.full),a.id===account?'Active':'',
+    money(accountTotal(a)),null,a.full)}).join('')
+   :'<p class="mngNote">No wallets yet. Add account to create or import one.</p>');
+ }
+ var pkRows=[];
+ if(lw&&lw.exists&&lw.kind==='privkey'){
+  var pn=localStorage.getItem('tilasLocalWalletName')||'Local wallet';
+  pkRows.push(mngGroupCard('__local',pn,'Ethereum wallets',shortAddr(lw.address),
+   mngDate(lw.createdAt)||(lw.unlocked?'Unlocked':'Locked'),
+   mngBalanceForAddress(lw.address),'pk',lw.address));
+ }
+ ACCOUNTS.filter(function(a){return a.custom&&!rm.has(a.id)}).forEach(function(a){
+  pkRows.push(mngGroupCard(a.id,a.name,(a.kind==='solana'?'Solana':'Ethereum')+' wallets',
+   a.domain||a.label||shortAddr(a.full),a.id===account?'Active':'',
+   money(accountTotal(a)),'pk',a.full))});
+ if(pkRows.length)h+='<div class="mngSec">Imported by Private Key</div>'+pkRows.join('');
+ h+=manageEraseAsk
+  ?'<div class="mngLinks"><p class="mngNote">Erase all LAS data on this phone? Local wallet vault, custom wallets and settings are wiped. Assets stay onchain; you need your recovery phrase or private key to import again.</p><button type="button" class="mngLink" data-las-erase-all>Yes, erase all data</button><button type="button" class="mngLink" data-mng-erase-cancel>Cancel</button></div>'
+  :'<button type="button" class="mngErase" data-mng-erase-ask>Erase All Data</button>';
+ return h};
+mngDetailHtml=function(){
+ if(manageSel==='__local'){
+  var lw=localWalletStatusSafe()||{};
+  var lname=localStorage.getItem('tilasLocalWalletName')||'Wallet Group #1';
+  var isPk=lw.kind==='privkey';
+  var h=mngTitle(lname)+'<div class="mngUnifiedCard">'+mngNameField('__local',lname);
+  if(!isPk)h+='<button type="button" class="mngBackupRow" data-mng-reveal="phrase"><span class="grow"><b>Recovery Phrase</b><small>'+esc(mngDate(lw.createdAt)||'Passcode required')+'</small></span>'+MNG_CHEV+'</button>';
+  h+='<button type="button" class="mngBackupRow" data-mng-reveal="key"><span class="grow"><b>Private key</b><small>Export wallet · passcode required</small></span>'+MNG_CHEV+'</button></div>'
+   +'<button type="button" class="mngErase" style="margin-top:12px" data-las-del-ask="__local">Remove Group</button>';
+  return h}
+ var a=ACCOUNTS.find(function(x){return x.id===manageSel});
+ if(!a){manageSel=null;return mngListHtml()}
+ var h2=mngTitle(a.name)+'<div class="mngUnifiedCard">'+mngNameField(a.id,a.name)
+  +'<button type="button" class="mngBackupRow" data-las-secret="'+esc(a.id)+'" data-mode="phrase"><span class="grow"><b>Recovery Phrase</b><small>Backup · passcode required</small></span>'+MNG_CHEV+'</button>'
+  +'<button type="button" class="mngBackupRow" data-las-secret="'+esc(a.id)+'" data-mode="key"><span class="grow"><b>Private key</b><small>Export wallet · passcode required</small></span>'+MNG_CHEV+'</button></div>';
+ if(a.id!==account)h2+='<div class="mngCard" style="margin-top:12px"><button type="button" class="mngAct" data-mng-activate="'+esc(a.id)+'">'+mngIco('<path d="m5 12.5 4.5 4.5L19 7.5"/>')+'<b>Set as active</b>'+MNG_CHEV+'</button></div>';
+ h2+='<button type="button" class="mngErase" style="margin-top:12px" data-las-del-ask="'+esc(a.id)+'">Remove Group</button>';
+ return h2};
+/* confirm popup (patent template) */
+var del=document.createElement('div');del.id='lasDelModal';
+del.innerHTML='<div id="lasDelCard" role="dialog" aria-modal="true"><button type="button" id="lasDelClose" aria-label="Close">×</button><h3 id="lasDelTitle">Remove wallet?</h3><p id="lasDelMsg"></p><button type="button" id="lasDelYes">Remove</button><button type="button" id="lasDelCancel">Cancel</button></div>';
+document.body.appendChild(del);
+var anim=document.createElement('div');anim.id='lasDeletedAnim';
+anim.innerHTML='<div class="box"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><b>Wallet removed</b></div>';
+document.body.appendChild(anim);
+var pendingDel=null;
+function askDelete(id){
+ pendingDel=id;
+ var name=id==='__local'?(localStorage.getItem('tilasLocalWalletName')||'Wallet Group #1')
+  :((ACCOUNTS.find(function(x){return x.id===id})||{}).name||'Wallet');
+ document.getElementById('lasDelTitle').textContent='Remove '+name+'?';
+ document.getElementById('lasDelMsg').textContent=id==='__local'
+  ?'This wipes the encrypted vault and Keystore key on this phone. Without your recovery phrase the funds are gone forever.'
+  :'This removes the account from LAS on this phone. Assets stay onchain; import again with your recovery phrase or private key to get it back.';
+ document.getElementById('lasDelYes').textContent=id==='__local'?'Erase wallet':'Remove wallet';
+ del.classList.add('open')}
+function closeDel(){del.classList.remove('open');pendingDel=null}
+document.getElementById('lasDelClose').onclick=closeDel;
+document.getElementById('lasDelCancel').onclick=closeDel;
+del.addEventListener('click',function(e){if(e.target===del)closeDel()});
+function deletedAnim(done){
+ manageSel=null;renderManage();
+ var row=document.querySelector('#popManageList .mngGroup');
+ anim.classList.add('open');
+ setTimeout(function(){anim.classList.remove('open');if(done)done()},1150)}
+document.getElementById('lasDelYes').onclick=function(){
+ var id=pendingDel;closeDel();if(!id)return;
+ if(id==='__local'){
+  try{if(window.TILASNative&&window.TILASNative.localWalletEraseConfirmed)
+   window.TILASNative.localWalletEraseConfirmed();
+   else if(window.TILASNative&&window.TILASNative.localWalletErase)
+   window.TILASNative.localWalletErase()}catch(e){}
+  try{localStorage.removeItem('tilasLocalWalletName')}catch(e){}
+  setTimeout(function(){localWalletUI();deletedAnim();render();toast('Wallet removed')},350);
+  return}
+ /* row slide-out in list first, then persist removal */
+ manageSel=null;renderManage();
+ var btn=document.querySelector('[data-mng-open="'+id+'"],[data-mng-pk="'+id+'"]');
+ var finish=function(){
+  var rm=removedSet();rm.add(id);saved.removedAccounts=Array.from(rm);
+  customAccounts=customAccounts.filter(function(a){return a.id!==id});
+  var ix=ACCOUNTS.findIndex(function(a){return a.id===id});
+  if(ix>=0)ACCOUNTS.splice(ix,1);
+  if(account===id){var nxt=ACCOUNTS.find(function(a){return !rm.has(a.id)});
+   account=nxt?nxt.id:'tilas'}
+  saveAccounts();saveSet();deletedAnim();render();toast('Wallet removed')};
+ if(btn){btn.classList.add('lasDeleting');setTimeout(finish,390)}else finish()};
+document.addEventListener('click',function(e){
+ var ask=e.target.closest('[data-las-del-ask]');
+ if(ask){e.preventDefault();askDelete(ask.dataset.lasDelAsk);return}
+ var sec=e.target.closest('[data-las-secret]');
+ if(sec){openManageSecretPopup(sec.dataset.lasSecret,sec.dataset.mode);return}
+ var ea=e.target.closest('[data-las-erase-all]');
+ if(ea){
+  try{if(window.TILASNative&&window.TILASNative.localWalletEraseConfirmed)
+   window.TILASNative.localWalletEraseConfirmed()}catch(err){}
+  var rm=new Set(ACCOUNTS.map(function(a){return a.id}));
+  try{localStorage.removeItem('tilasLocalWalletName')}catch(err){}
+  customAccounts=[];for(var i=ACCOUNTS.length-1;i>=0;i--)
+   if(ACCOUNTS[i].custom)ACCOUNTS.splice(i,1);
+  saved={removedAccounts:Array.from(rm)};account='tilas';
+  manageSel=null;manageEraseAsk=false;saveSet();
+  deletedAnim();render();toast('All data erased')}} ,true);
+window.__lasAskDelete=askDelete;
+})();
+</script>
+
+<style id="las-symmetry-spacing">
+:root{--las-gutter:20px;--las-gap:16px}
+main{padding:calc(var(--las-gutter) + var(--tilas-safe-top,0px)) var(--las-gutter)
+ calc(var(--las-gutter) + var(--tilas-safe-bottom,0px))!important}
+header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:8px;
+ align-items:center!important;margin:0!important;min-height:50px}
+header .logobtn{justify-self:start!important;margin:0!important}
+.netwrap{justify-self:center!important;margin:0!important}
+#settingsBtn{justify-self:end!important;margin:0!important}
+.card{margin-top:var(--las-gap)!important;padding:18px!important}
+.perf{margin:14px 0 12px!important}
+.actions{gap:10px!important}
+#home .assets,#home .activity.on{margin-top:12px!important;padding:2px 10px 4px!important}
+.bottombar{padding-top:0!important}
+.bottombar .activitybtn{justify-self:end!important;margin:0!important}
+.bottombar .browserbtn{justify-self:center!important;margin:0!important}
+/* popups/menus: equal side gaps, dead-center */
+#lasDelCard{margin-left:auto!important;margin-right:auto!important}
+.modal .sheet,.pickermodal .pickercard{margin-left:auto!important;margin-right:auto!important}
+@media(max-width:370px){:root{--las-gutter:16px}}
+</style>
 </body></html>
