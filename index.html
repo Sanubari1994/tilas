@@ -2970,7 +2970,7 @@ async function refreshWallet(manual=false){
 
 setInterval(()=>{if(!document.hidden&&document.querySelector("#home.on"))refreshWallet(false)},30000);
 
-let APP_VERSION="0.9.105",APP_CODE=156;const UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";try{const _av=window.TILASNative&&TILASNative.appVersion?JSON.parse(TILASNative.appVersion()):null;if(_av&&_av.versionName){APP_VERSION=String(_av.versionName);APP_CODE=Number(_av.versionCode)||APP_CODE}}catch(e){}
+let APP_VERSION="0.9.106",APP_CODE=156;const UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";try{const _av=window.TILASNative&&TILASNative.appVersion?JSON.parse(TILASNative.appVersion()):null;if(_av&&_av.versionName){APP_VERSION=String(_av.versionName);APP_CODE=Number(_av.versionCode)||APP_CODE}}catch(e){}
 let pendingUpdate=null;
 $("appVersion").textContent=APP_VERSION+" ("+APP_CODE+")";
 async function checkUpdate(manual=false){
