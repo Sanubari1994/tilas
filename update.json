@@ -1,6 +1,1 @@
-{
-  "version": "0.9.102",
-  "versionCode": 153,
-  "apkUrl": "https://sanubari1994.github.io/tilas/las.apk?v=0102",
-  "notes": "LAS — All Chains, One LAS. Batch 5 bug: ikon lebih kecil, splash smooth native, hapus wallet beneran + animasi, Manage detail lengkap, popup Mainnet lurus + Activity hijau."
-}
+{"version":"0.9.103","code":154,"url":"las.apk?v=0103","notes":"Batch 2: splash clean smooth, create/import fix, version bridge, popup/rename/reveal, zero-account clean, gutter 14, scroll lembut"}

@@ -2239,7 +2239,7 @@ var img=s.querySelector(".splashword img");if(img&&img.decode)img.decode().catch
 <div class="pickermodal" id="pickerModal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div class="pickercard"><div class="lasPopHead"><span class="lasPopSpacer" aria-hidden="true"></span><h2 id="pickerTitle">Select</h2><button type="button" class="addAcctClose lasPopClose" id="pickerClose" aria-label="Close picker"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><div id="pickerOptions"></div></div></div><div class="toast" id="toast"></div>
 <script>
 const CHAINS=[
- {id:"all",net:"both",name:"All chains",addr:"sanubari.up · 0x8a0b…9fa27e",bal:2846.20,chg:"▲ 2.4% today"},
+ {id:"all",net:"both",name:"All chains",addr:"",bal:2846.20,chg:"▲ 2.4% today"},
  {id:"ethereum",net:"mainnet",name:"Ethereum",chainId:1,rpc:"https://ethereum-rpc.publicnode.com",rpcs:["https://cloudflare-eth.com","https://eth.drpc.org"],explorer:"https://etherscan.io/tx/",native:"ETH",chg:"▲ 1.8% today"},
  {id:"base",net:"mainnet",name:"Base",chainId:8453,rpc:"https://mainnet.base.org",rpcs:["https://mainnet.base.org","https://base.drpc.org"],explorer:"https://basescan.org/tx/",native:"ETH",chg:"▲ 3.1% today"},
  {id:"arbitrum",net:"mainnet",name:"Arbitrum",chainId:42161,rpc:"https://arb1.arbitrum.io/rpc",rpcs:["https://arb1.arbitrum.io/rpc","https://arbitrum.drpc.org"],explorer:"https://arbiscan.io/tx/",native:"ETH",chg:"▼ 0.6% today"},
@@ -2272,7 +2272,7 @@ const ACCOUNTS=[
 let chain="all",marketChain="ethereum",hide=false,currency="USD",account="tilas",networkMode="mainnet";
 window.__lasFirstRun=!localStorage.getItem("tilas")&&!localStorage.getItem("lasOnboardingDone");let saved={};try{saved=JSON.parse(localStorage.getItem("tilas")||"{}")}catch(e){}
 let customAssets=Array.isArray(saved.customAssets)?saved.customAssets:[];
-hide=!!saved.hide;currency=saved.currency||"USD";account=saved.account||"tilas";networkMode=saved.networkMode==="testnet"?"testnet":"mainnet";if(!ACCOUNTS.find(a=>a.id===account))account="tilas";
+hide=!!saved.hide;currency=saved.currency||"USD";account=saved.account||"";networkMode=saved.networkMode==="testnet"?"testnet":"mainnet";if(!ACCOUNTS.find(a=>a.id===account))account=ACCOUNTS.length?ACCOUNTS[0].id:"";
 function saveSet(){try{const o={...saved,hide,currency,account,networkMode,customAssets};document.querySelectorAll(".toggle").forEach(x=>o[x.dataset.set]=x.classList.contains("on"));o.hide=hide;saved=o;localStorage.setItem("tilas",JSON.stringify(o))}catch(e){}}
 const RATES={USD:["$",1],EUR:["€",0.92],GBP:["£",0.79],JPY:["¥",155],CNY:["¥",7.25],KRW:["₩",1380],IDR:["Rp",16200],SGD:["S$",1.34],MYR:["RM",4.7],THB:["฿",36],PHP:["₱",58],VND:["₫",25400],INR:["₹",84],AUD:["A$",1.52],CAD:["C$",1.36],CHF:["CHF",0.88],HKD:["HK$",7.8],TWD:["NT$",32],AED:["د.إ",3.67],SAR:["ر.س",3.75],TRY:["₺",34],BRL:["R$",5.1],MXN:["MX$",17],ZAR:["R",18]};
 function visibleChains(){const ac=ACCOUNTS.find(a=>a.id===account);return CHAINS.filter(c=>c.id==="all"||((c.net||"mainnet")===networkMode&&(!enabledChains||enabledChains.has(c.id))))}
@@ -2383,8 +2383,8 @@ function render(){
  renderEye();
  renderNet();
  if(!visibleChains().find(x=>x.id===chain))chain="all";
- const c=CHAINS.find(x=>x.id===chain),ac=ACCOUNTS.find(a=>a.id===account);
- setHTMLIfChanged($("acctBtn"),`<span class="avatar">${walletLogo(ac)}</span><span class="addr">${ac.label}</span>${addrCopyBtn(ac.full)}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`);
+ const c=CHAINS.find(x=>x.id===chain),ac=ACCOUNTS.find(a=>a.id===account)||{id:"",name:"+ add wallet",label:"+ add wallet",full:"",kind:"evm"};
+ setHTMLIfChanged($("acctBtn"),`<span class="avatar">${walletLogo(ac)}</span><span class="addr">${ac.label}</span>${ac.full?addrCopyBtn(ac.full):""}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>`);
  const _acctIco=(paths)=>`<span class="acctIco"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg></span>`;
  const _acctChev=`<svg class="acctChev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>`;
  const _acctMenuEl=$("acctMenu");const _acctChanged=(_acctMenuEl.classList.contains("open")&&_acctMenuEl.innerHTML)?false:setHTMLIfChanged(_acctMenuEl,`<h3><span>MY WALLETS</span><span class="acctCount">${ACCOUNTS.length}</span></h3>`+ACCOUNTS.map(a=>`<button class="acctopt ${a.id===account?"on":""}" data-account="${a.id}" aria-pressed="${a.id===account}"><span class="avatar">${walletLogo(a)}</span><span class="grow"><b>${a.name}</b><small class="addrLine"><span>${a.label}</span>${addrCopyBtn(a.full)}</small></span><span class="acctBal">${money(accountTotal(a))}</span><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>`).join("")+
@@ -2483,7 +2483,7 @@ $("activeNetwork").onchange=e=>{chain=e.target.value;saved.activeChain=chain;sav
 $("netAdd").onclick=()=>{const name=$("netName").value.trim().slice(0,32),rpc=$("netRpc").value.trim(),chainId=$("netChain").value.trim(),symbol=($("netSymbol").value.trim()||"ETH").toUpperCase().slice(0,10);if(!name||!/^\d+$/.test(chainId)||!/^https?:\/\//i.test(rpc))return toast("Fill name, chain ID, RPC URL");if(CHAINS.some(c=>(c.net||"mainnet")===networkMode&&String(c.chainId)===chainId))return toast("Chain ID already added");const n={id:"custom-"+Date.now(),name,rpc,chainId,symbol,net:networkMode,explorer:""};customNets.push(n);CHAINS.push({id:n.id,name,net:networkMode,explorer:"",rpc,chainId:Number(chainId),native:symbol,addr:symbol+" · chain "+chainId,bal:0,chg:"▲ 0% today"});ASSETS.push({sym:symbol,name,chain:n.id,net:networkMode,amt:"— "+symbol,usd:0,chg:0,pts:[1,1,1,1,1,1,1],native:true,decimals:18});if(enabledChains)enabledChains.add(n.id);saved.enabledChains=enabledChains?[...enabledChains]:saved.enabledChains;chain=n.id;saved.activeChain=chain;saved.customNets=customNets;saveSet();["netName","netRpc","netChain","netSymbol"].forEach(id=>$(id).value="");renderNets();render();toast(name+" added")};
 renderNets();render();
 $("chainBtn").onclick=e=>{e.stopPropagation();const m=$("chainMenu");m.classList.toggle("open");$("chainBtn").setAttribute("aria-expanded",m.classList.contains("open"));$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false")};
-$("acctBtn").onclick=e=>{e.stopPropagation();const m=$("acctMenu");m.classList.toggle("open");$("acctBtn").setAttribute("aria-expanded",m.classList.contains("open"));$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false")};
+$("acctBtn").onclick=e=>{e.stopPropagation();if(!ACCOUNTS.length){openAddAccountPopup();return}const m=$("acctMenu");m.classList.toggle("open");$("acctBtn").setAttribute("aria-expanded",m.classList.contains("open"));$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false")};
 $("netBtn").onclick=e=>{e.stopPropagation();const m=$("netMenu");m.classList.toggle("open");$("netBtn").setAttribute("aria-expanded",m.classList.contains("open"));$("chainMenu").classList.remove("open");$("acctMenu").classList.remove("open")};
 document.addEventListener("click",e=>{if(!$("netMenu").contains(e.target)){$("netMenu").classList.remove("open");$("netBtn").setAttribute("aria-expanded","false")}if(!$("chainMenu").contains(e.target)){$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false")}if(!$("acctMenu").contains(e.target)){$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false")}});
 let sites=saved.sites||["app.uniswap.org","opensea.io","giwa.io"];
@@ -2899,7 +2899,7 @@ async function refreshWallet(manual=false){
 
 setInterval(()=>{if(!document.hidden&&document.querySelector("#home.on"))refreshWallet(false)},30000);
 
-const APP_VERSION="0.9.101",APP_CODE=152,UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";
+let APP_VERSION="0.9.103",APP_CODE=154;const UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";try{const _av=window.TILASNative&&TILASNative.appVersion?JSON.parse(TILASNative.appVersion()):null;if(_av&&_av.versionName){APP_VERSION=String(_av.versionName);APP_CODE=Number(_av.versionCode)||APP_CODE}}catch(e){}
 let pendingUpdate=null;
 $("appVersion").textContent=APP_VERSION+" ("+APP_CODE+")";
 async function checkUpdate(manual=false){
@@ -3077,7 +3077,7 @@ setTimeout(()=>window.__hideSplash(true),Math.max(0,4000-(Date.now()-window.__sp
  const forced=/[?&]onboarding=1\b/.test(location.search)||location.hash==="#welcome";
  let done=false;try{done=localStorage.getItem("lasOnboardingDone")==="1"}catch(e){}
  let nativeExists=false;try{const st=window.TILASNative&&TILASNative.localWalletStatus?JSON.parse(TILASNative.localWalletStatus()):null;nativeExists=!!(st&&st.exists)}catch(e){}
- const existingInstall=!window.__lasFirstRun||(Array.isArray(customAccounts)&&customAccounts.length>0);
+ const existingInstall=Array.isArray(customAccounts)&&customAccounts.length>0;
  if(!forced&&(done||nativeExists||existingInstall)){try{localStorage.setItem("lasOnboardingDone","1")}catch(e){}return}
  el.classList.add("on");el.setAttribute("aria-hidden","false");
  const finish=()=>{try{localStorage.setItem("lasOnboardingDone","1")}catch(e){}el.classList.remove("on");el.setAttribute("aria-hidden","true")};
@@ -3327,13 +3327,13 @@ function renderManage(){
   try{if(window.TILASNative&&window.TILASNative.localWalletErase)window.TILASNative.localWalletErase()}catch(e){}
   try{localStorage.removeItem("tilas");localStorage.removeItem("tilasLocalWalletName")}catch(e){}
   customAccounts=[];for(let i=ACCOUNTS.length-1;i>=0;i--)if(ACCOUNTS[i].custom)ACCOUNTS.splice(i,1);
-  saved={};account="tilas";manageSel=null;manageEraseAsk=false;
+  saved={};account="";manageSel=null;manageEraseAsk=false;
   renderManage();render();toast("All data erased")});
  document.querySelectorAll("[data-mng-edit-name]").forEach(btn=>btn.onclick=()=>{
   const field=btn.closest(".mngNameField"),inp=field?.querySelector("[data-mng-rename-input]");if(!field||!inp)return;
   if(field.classList.contains("editing")){if(document.activeElement===inp){inp.blur()}else{field.classList.remove("editing");inp.readOnly=true;btn.setAttribute("aria-pressed","false");btn.setAttribute("aria-label","Edit wallet name");btn.innerHTML=MNG_PEN}return}
   field.classList.add("editing");btn.setAttribute("aria-pressed","true");btn.setAttribute("aria-label","Save wallet name");btn.innerHTML=MNG_DONE;
-  inp.readOnly=false;inp.setSelectionRange(inp.value.length,inp.value.length)});
+  inp.readOnly=false;inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)});
  document.querySelectorAll("[data-mng-rename-input]").forEach(inp=>{
   const save=()=>{const name=inp.value.trim();if(!name){toast("Name cannot be empty");renderManage();return}
    const id=inp.dataset.mngRenameInput;
@@ -5071,7 +5071,7 @@ document.getElementById('lasDelYes').onclick=function(){
   var ix=ACCOUNTS.findIndex(function(a){return a.id===id});
   if(ix>=0)ACCOUNTS.splice(ix,1);
   if(account===id){var nxt=ACCOUNTS.find(function(a){return !rm.has(a.id)});
-   account=nxt?nxt.id:'tilas'}
+   account=nxt?nxt.id:''}
   saveAccounts();saveSet();deletedAnim();render();toast('Wallet removed')};
  if(btn){btn.classList.add('lasDeleting');setTimeout(finish,390)}else finish()};
 document.addEventListener('click',function(e){
@@ -5087,7 +5087,7 @@ document.addEventListener('click',function(e){
   try{localStorage.removeItem('tilasLocalWalletName')}catch(err){}
   customAccounts=[];for(var i=ACCOUNTS.length-1;i>=0;i--)
    if(ACCOUNTS[i].custom)ACCOUNTS.splice(i,1);
-  saved={removedAccounts:Array.from(rm)};account='tilas';
+  saved={removedAccounts:Array.from(rm)};account='';try{localStorage.removeItem('lasOnboardingDone')}catch(e){}
   manageSel=null;manageEraseAsk=false;saveSet();
   deletedAnim();render();toast('All data erased')}} ,true);
 window.__lasAskDelete=askDelete;
@@ -5115,4 +5115,165 @@ header .logobtn{justify-self:start!important;margin:0!important}
 .modal .sheet,.pickermodal .pickercard{margin-left:auto!important;margin-right:auto!important}
 @media(max-width:370px){:root{--las-gutter:16px}}
 </style>
+
+<style id="las-batch2-5bugs">
+/* bug1 splash CLEAN: no arch/tile lines, no ring/circle lines */
+#splash{background:#faf0de!important;background-image:none!important}
+#splash .splasharch,#splash .splashRing,#splash .splashword{display:none!important;animation:none!important}
+#splash .splashTile{will-change:transform,opacity}
+#splash.go .splashTile{animation:lasTileSoft .9s cubic-bezier(.22,1,.36,1) .04s both!important}
+@keyframes lasTileSoft{0%{opacity:0;transform:translate3d(0,12px,0) scale(.86)}
+ 60%{opacity:1;transform:translate3d(0,0,0) scale(1.02)}
+ 100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+#splash .splashTag span{will-change:transform,opacity}
+#splash.go .splashTag span{animation:lasTagRise .6s cubic-bezier(.22,1,.36,1) both!important}
+#splash.go .splashTag span:nth-child(1){animation-delay:.38s!important}
+#splash.go .splashTag span:nth-child(2){animation-delay:.50s!important}
+#splash.go .splashTag span:nth-child(3){animation-delay:.62s!important}
+#splash.go .splashTag span:nth-child(4){animation-delay:.74s!important}
+@keyframes lasTagRise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:reduce){#splash.go .splashTile,#splash.go .splashTag span{animation:none!important}}
+/* native->web splash match: tile centered like system icon, no jump */
+#splash .splashTileWrap{top:50%!important}
+#splash .splashTag{top:calc(50% + 104px)!important}
+#splash .splashTile{opacity:1!important}
+@keyframes lasTileSoft{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+ 60%{opacity:1;transform:translate3d(0,0,0) scale(1.02)}
+ 100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+/* bug2 add account above welcome overlay */
+#addAccountModal{z-index:60!important}
+/* bug4 remove drag-handle line above every popup title */
+#browser .browserMenu:before,#extPanel:before,#browserSheet:before,
+.popupSheet:before,#settings details[open]:before,
+.acctSheetModal .sheet:before,.mngPkModal .sheet:before{display:none!important;content:none!important}
+/* bug4 eye below seed/PK column (JS mask popup) */
+#lasSecretEyeRow{display:flex;justify-content:center;margin:10px 0 2px}
+#lasSecretEye{width:48px;height:40px;border:0;border-radius:999px;background:#e3c99f;
+ color:#5b3423;display:grid;place-items:center;cursor:pointer}
+#lasSecretEye svg{width:24px;height:24px}
+/* gutter: side+bottom reduced, equal to top (14px + safe-area) */
+:root{--las-gutter:14px!important}
+main{padding:calc(14px + var(--tilas-safe-top,0px)) 14px calc(14px + var(--tilas-safe-bottom,0px))!important}
+.bottombar{align-items:end!important;flex-basis:auto!important;padding-bottom:0!important}
+.bottombar .browserbtn,.bottombar .activitybtn{margin-bottom:0!important}
+@media(max-width:370px){:root{--las-gutter:12px!important}
+ main{padding:calc(12px + var(--tilas-safe-top,0px)) 12px calc(12px + var(--tilas-safe-bottom,0px))!important}}
+/* scroll lembut: momentum, contain, no repaint rows */
+html,body{overscroll-behavior:none}
+#home,#assets,#activity,.sheet,#popManageList,#popFamilyList,.acctmenu,.chainmenu{
+ -webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:auto;
+ transform:translateZ(0);contain:layout paint}
+.assetrow,.mngGroup,.familyRow,.acctrow{content-visibility:auto;contain-intrinsic-size:auto 56px}
+body.las-scrolling .spark,body.las-scrolling .splashTile{animation-play-state:paused!important}
+/* bug5 add-wallet chip */
+#acctBtn.lasAddWallet .addr{font-weight:800}
+</style>
+<script id="las-batch2-5bugs-js">
+(function(){
+var LEGACY={tilas:1,wallet1:1,wallet2:1,solana:1};
+function nativeStatus(){try{return window.TILASNative&&TILASNative.localWalletStatus?
+ JSON.parse(TILASNative.localWalletStatus()):null}catch(e){return null}}
+function syncAccounts(){
+ for(var i=ACCOUNTS.length-1;i>=0;i--)if(LEGACY[ACCOUNTS[i].id])ACCOUNTS.splice(i,1);
+ var rm=new Set((saved&&saved.removedAccounts)||[]);
+ for(var j=ACCOUNTS.length-1;j>=0;j--)
+  if(ACCOUNTS[j].id!=="__local"&&rm.has(ACCOUNTS[j].id))ACCOUNTS.splice(j,1);
+ var lw=nativeStatus(),ix=ACCOUNTS.findIndex(function(a){return a.id==="__local"});
+ if(lw&&lw.exists&&lw.address){
+  var name=localStorage.getItem('tilasLocalWalletName')||
+   (lw.kind==='privkey'?'Local wallet':'Wallet Group #1');
+  var obj={id:"__local",name:name,label:shortAddr(lw.address),full:lw.address,
+   initial:"L",kind:"evm",scale:1,local:true,addresses:{evm:lw.address}};
+  if(ix>=0)ACCOUNTS[ix]=obj;else ACCOUNTS.unshift(obj);
+ }else if(ix>=0)ACCOUNTS.splice(ix,1);
+ if(!ACCOUNTS.find(function(a){return a.id===account}))
+  account=ACCOUNTS.length?ACCOUNTS[0].id:"";
+ return lw}
+window.__lasSyncAccounts=syncAccounts;
+/* bug5 chip/menu empty state after every render */
+var _render=render;
+render=function(){syncAccounts();_render();
+ var btn=document.getElementById('acctBtn');
+ if(btn)btn.classList.toggle('lasAddWallet',!ACCOUNTS.length);
+ var manage=document.querySelector('#acctMenu [data-acct-action="manage"]');
+ if(manage)manage.style.display=ACCOUNTS.length?"":"none";
+ var cnt=document.querySelector('#acctMenu .acctCount');
+ if(cnt)cnt.textContent=String(ACCOUNTS.length)};
+/* bug5 connect panel guard zero-account */
+var _rc=renderConnect;
+renderConnect=function(){
+ if(!ACCOUNTS.length){
+  var l=document.getElementById('connectLabel'),s=document.getElementById('connectStatus'),
+      o=document.getElementById('walletOptions'),b=document.getElementById('connectBtn');
+  if(b)b.classList.remove('on');if(l)l.textContent='+ add wallet';
+  if(s)s.textContent='No wallet yet · create or import';
+  if(o){o.innerHTML='<button class="wopt" data-las-add-wallet="1"><span class="grow"><b>+ add wallet</b><small>Create or import wallet</small></span><b>›</b></button>';
+   var ab=o.querySelector('[data-las-add-wallet]');
+   if(ab)ab.onclick=function(){openAddAccountPopup()}}
+  return}
+ _rc()};
+/* bug2 reset non-ready family so Create never silently stalls */
+var _openAdd=openAddAccountPopup;
+openAddAccountPopup=function(mode){
+ try{var f=localStorage.getItem('tilasCreateFamily');
+  var fam=CREATE_FAMILIES.find(function(x){return x.id===f});
+  if(!fam||!fam.ready)localStorage.setItem('tilasCreateFamily','multichain')}catch(e){}
+ _openAdd(mode);
+ document.querySelectorAll('#popFamilyList .familyRow').forEach(function(row){
+  var fam=CREATE_FAMILIES.find(function(x){return x.id===row.dataset.family});
+  if(fam&&!fam.ready){row.style.opacity='.55';row.title=fam.name+' derivation next'}})};
+/* bug4 rename: autofocus + keyboard, no blur race on check */
+document.addEventListener('pointerdown',function(e){
+ var btn=e.target.closest&&e.target.closest('[data-mng-edit-name]');
+ if(!btn)return;var field=btn.closest('.mngNameField');
+ e.preventDefault();/* pen tap: keep focus off button so input can take it */
+},true);
+document.addEventListener('click',function(e){
+ var btn=e.target.closest&&e.target.closest('[data-mng-edit-name]');
+ var inp=e.target.closest&&e.target.closest('[data-mng-rename-input]');
+ if(inp&&inp.readOnly){var f=inp.closest('.mngNameField');
+  var pen=f&&f.querySelector('[data-mng-edit-name]');if(pen)pen.click();return}
+ if(!btn)return;var field=btn.closest('.mngNameField');
+ var input=field&&field.querySelector('[data-mng-rename-input]');
+ if(input&&field.classList.contains('editing')&&!input.readOnly){
+  btn.blur();input.click();input.focus({preventScroll:true});[90,250,500,900,1400].forEach(function(ms){setTimeout(function(){if(field.classList.contains('editing')&&document.activeElement!==input)input.focus({preventScroll:true})},ms)});/* refocus if editing */requestAnimationFrame(function(){input.focus();
+   try{input.setSelectionRange(input.value.length,input.value.length)}catch(err){}})}
+},false);
+/* bug4 eye below seed/PK column in JS mask popup */
+var EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+var _openSecret=openManageSecretPopup;
+openManageSecretPopup=function(id,mode){_openSecret(id,mode);
+ var warn=document.getElementById('managePkWarn');
+ if(!warn||document.getElementById('lasSecretEyeRow'))return;
+ var row=document.createElement('div');row.id='lasSecretEyeRow';
+ row.innerHTML='<button type="button" id="lasSecretEye" aria-label="Show or hide" aria-pressed="false">'+EYE+'</button>';
+ warn.parentNode.insertBefore(row,warn);
+ var shown=true;
+ row.querySelector('#lasSecretEye').onclick=function(){
+  shown=!shown;this.setAttribute('aria-pressed',String(!shown));
+  this.style.opacity=shown?'1':'.45';
+  ['managePkMask','manageSeedWords'].forEach(function(mid){
+   var el=document.getElementById(mid);if(!el)return;
+   if(el.style.display!=='none'||mid==='managePkMask')
+    el.style.visibility=shown?'visible':'hidden'})}};
+/* bug4 PK row opens detail (Name/Recovery/PK/Remove), not secret directly */
+document.addEventListener('click',function(e){
+ var pk=e.target.closest&&e.target.closest('[data-mng-pk]');
+ if(!pk)return;e.preventDefault();e.stopPropagation();
+ manageSel=pk.dataset.mngPk;renderManage();
+ var sc=document.getElementById('popManageList');if(sc)sc.scrollTop=0},true);
+/* sync when vault appears/disappears (create/import/erase) */
+var lastSig='';
+setInterval(function(){var lw=nativeStatus();
+ var sig=lw?(lw.exists+':'+(lw.address||'')):'none';
+ if(sig!==lastSig){lastSig=sig;syncAccounts();render();
+  if(window.renderConnect)renderConnect()}},1000);
+/* scroll: passive, pause sparkline/price paint while scrolling */
+(function(){var t=0;document.addEventListener('scroll',function(){
+ document.body.classList.add('las-scrolling');window.__lasScrolling=true;
+ clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('las-scrolling');
+ window.__lasScrolling=false},140)},{passive:true,capture:true})})();
+syncAccounts();render();if(window.renderConnect)renderConnect();
+})();
+</script>
 </body></html>
