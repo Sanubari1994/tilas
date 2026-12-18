@@ -2271,7 +2271,7 @@ html{background:#faf0de}
  <div class="row"><span>Panduan &amp; FAQ</span><button class="mini" id="settingsFaqBtn">Open</button></div>
   <div class="row"><span>Support</span><button class="mini" data-demo="Demo support">Open</button></div>
  <div class="row"><span>Privacy / Terms</span><button class="mini" data-demo="Demo only">View</button></div>
- <div class="row"><span>APK Version</span><b id="appVersion">0.9.46</b></div>
+ <div class="row"><span>APK Version</span><b id="appVersion">—</b></div>
  <div class="row"><span>Auto update</span><button class="toggle on" data-set="autoUpdate" aria-label="Auto update"><i></i></button></div>
  <button class="wide primary" id="checkUpdate">Check for update</button>
  <div class="note" id="updateStatus">Auto-check on open · GitHub Pages</div>
@@ -2283,7 +2283,7 @@ html{background:#faf0de}
 <button class="wide primary" id="updateDownload">Download &amp; install APK</button>
 </div></div>
 <div class="modal" id="scanModal" role="dialog" aria-modal="true" aria-label="Scan QR"><div class="scanPage">
-<video id="scanVideo" playsinline muted></video><div class="scanShade"></div>
+<video id="scanVideo" autoplay muted playsinline autoplay muted playsinline playsinline muted></video><div class="scanShade"></div>
 <div class="scanTop"><button class="scanX" id="scanCancel" type="button" aria-label="Close scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Scan QR</h2><span style="width:40px"></span></div>
 <div class="scanFrame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="scanBottom"><div id="scanNote">Arahkan kamera ke QR alamat / payment</div>
@@ -2541,7 +2541,7 @@ async function detectQrMulti(det,src,w,h){let codes=await det.detect(src);if(cod
   x.translate(scanCanvas.width/2,scanCanvas.height/2);x.rotate(deg*Math.PI/180);x.drawImage(src,-w/2,-h/2,w,h);
   codes=await det.detect(scanCanvas);if(codes[0]?.rawValue)return codes[0].rawValue}
  return ""}
-async function startScanCamera(){try{if(scanStream)return;if(!navigator.mediaDevices?.getUserMedia)throw new Error("Camera unavailable");scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1920},frameRate:{ideal:30},focusMode:{ideal:"continuous"},exposureMode:{ideal:"continuous"},whiteBalanceMode:{ideal:"continuous"}},audio:false});const v=$("scanVideo");v.srcObject=scanStream;v.classList.add("on");await v.play();if(!("BarcodeDetector" in window)){$("scanNote").textContent="Kamera nyala, QR detector belum support di perangkat ini. Ambil QR dari Galeri.";return}const det=new BarcodeDetector({formats:["qr_code"]});let frame=0,busy=false;
+async function startScanCamera(){try{if(scanStream)return;if(!navigator.mediaDevices?.getUserMedia)throw new Error("Camera unavailable");$("scanNote").textContent="Meminta izin kamera…";scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:1280},frameRate:{ideal:30},focusMode:{ideal:"continuous"},exposureMode:{ideal:"continuous"},whiteBalanceMode:{ideal:"continuous"}},audio:false});const v=$("scanVideo");v.srcObject=scanStream;v.classList.add("on");try{await v.play()}catch(e){await new Promise(r=>{v.onloadedmetadata=r;setTimeout(r,600)});await v.play()}if(!("BarcodeDetector" in window)){$("scanNote").textContent="Kamera nyala, QR detector belum support di perangkat ini. Ambil QR dari Galeri.";return}const det=new BarcodeDetector({formats:["qr_code"]});let frame=0,busy=false;
  const tick=async()=>{if(!scanStream)return;if(!busy&&v.videoWidth){busy=true;try{frame++;
    let raw="";if(frame%3===0){const s=Math.min(v.videoWidth,v.videoHeight)*0.72;
      scanCanvas.width=960;scanCanvas.height=960;const x=scanCanvas.getContext("2d",{willReadFrequently:true});
@@ -2575,7 +2575,7 @@ $("chainBtn").onclick=e=>{e.stopPropagation();const m=$("chainMenu");m.classList
 $("acctBtn").onclick=e=>{e.stopPropagation();if(!ACCOUNTS.length){openAddAccountPopup();return}const m=$("acctMenu");m.classList.toggle("open");$("acctBtn").setAttribute("aria-expanded",m.classList.contains("open"));$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false")};
 $("netBtn").onclick=e=>{e.stopPropagation();const m=$("netMenu");m.classList.toggle("open");$("netBtn").setAttribute("aria-expanded",m.classList.contains("open"));$("chainMenu").classList.remove("open");$("acctMenu").classList.remove("open")};
 document.addEventListener("click",e=>{if(!$("netMenu").contains(e.target)){$("netMenu").classList.remove("open");$("netBtn").setAttribute("aria-expanded","false")}if(!$("chainMenu").contains(e.target)){$("chainMenu").classList.remove("open");$("chainBtn").setAttribute("aria-expanded","false")}if(!$("acctMenu").contains(e.target)){$("acctMenu").classList.remove("open");$("acctBtn").setAttribute("aria-expanded","false")}});
-let sites=saved.sites||["app.uniswap.org","opensea.io","giwa.io"];
+let sites=saved.sites||[];
 // Brave-style default wallet + per-origin permissions (v0.9.43)
 const DEFAULT_WALLET_LABELS={"las-fallback":"LAS (fallback)","las-only":"LAS only","extension-only":"Extension only","none":"None"};
 function defaultWallet(){return DEFAULT_WALLET_LABELS[saved.defaultWallet]?saved.defaultWallet:"las-fallback"}
@@ -2988,7 +2988,7 @@ async function refreshWallet(manual=false){
 
 setInterval(()=>{if(!document.hidden&&document.querySelector("#home.on"))refreshWallet(false)},30000);
 
-let APP_VERSION="0.9.107",APP_CODE=158;const UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";try{const _av=window.TILASNative&&TILASNative.appVersion?JSON.parse(TILASNative.appVersion()):null;if(_av&&_av.versionName){APP_VERSION=String(_av.versionName);APP_CODE=Number(_av.versionCode)||APP_CODE}}catch(e){}
+let APP_VERSION="0.9.108",APP_CODE=159;const UPDATE_URL="https://sanubari1994.github.io/tilas/update.json";try{const _av=window.TILASNative&&TILASNative.appVersion?JSON.parse(TILASNative.appVersion()):null;if(_av&&_av.versionName){APP_VERSION=String(_av.versionName);APP_CODE=Number(_av.versionCode)||APP_CODE}}catch(e){}
 let pendingUpdate=null;
 $("appVersion").textContent=APP_VERSION+" ("+APP_CODE+")";
 async function checkUpdate(manual=false){
@@ -3245,7 +3245,12 @@ $("popManageAdd").onclick=()=>{closeManagePopup();openAddAccountPopup()};$("mana
 $("manageModal").addEventListener("click",e=>{if(e.target.id==="manageModal")closeManagePopup()});
 $("impAcctSave").onclick=()=>addCustomAccount($("impAcctKind").value,$("impAcctName").value,$("impAcctAddr").value);
 function localWalletUI(){const el=$("localWalletStatus");if(!el)return;let s=null;try{s=window.TILASNative&&TILASNative.localWalletStatus?JSON.parse(TILASNative.localWalletStatus()):null}catch(e){}
- {const _lc=$("localWalletCopy");if(_lc){_lc.dataset.copyAddr=(s&&s.exists&&s.address)||"";_lc.style.display=(s&&s.exists&&s.address)?"inline-grid":"none"}}el.textContent=s?(s.exists?(((localStorage.getItem("tilasLocalWalletName")||"Local wallet"))+" "+s.address+" · "+(s.unlocked?"unlocked":"locked")+" · auto-lock "+s.autoLockMinutes+" min"):"No local wallet yet"):"Local wallet: APK only";}
+ {const _lc=$("localWalletCopy");if(_lc){_lc.dataset.copyAddr=(s&&s.exists&&s.address)||"";_lc.style.display=(s&&s.exists&&s.address)?"inline-grid":"none"}}/*lasWalletsMatrix*/{const ex=!!(s&&s.exists),un=!!(s&&s.unlocked);
+ const set=(id,on)=>{const b=$(id);if(b){b.disabled=!on;b.setAttribute("aria-disabled",String(!on));b.style.opacity=on?"":"0.45";b.style.pointerEvents=on?"":"none"}};
+ set("localCreate",true);set("localImport",true);set("localImportPk",true);
+ set("localUnlock",ex&&!un);set("localLock",ex&&un);set("localErase",ex);
+ const wn=$("walletName");if(wn)wn.disabled=!ex;}
+ el.textContent=s?(s.exists?(((localStorage.getItem("tilasLocalWalletName")||"Local wallet"))+" "+s.address+" · "+(s.unlocked?"unlocked":"locked")+" · auto-lock "+s.autoLockMinutes+" min"):"No local wallet yet"):"Local wallet: APK only";}
 ["localCreate","localImport","localImportPk","localUnlock","localLock","localErase"].forEach(id=>{const b=$(id);if(b)b.onclick=()=>{try{const fn={localCreate:"localWalletCreate",localImport:"localWalletImport",localImportPk:"localWalletImportPrivateKey",localUnlock:"localWalletUnlock",localLock:"localWalletLock",localErase:"localWalletErase"}[id];if(window.TILASNative&&TILASNative[fn])TILASNative[fn]();else toast("APK only")}catch(e){toast("APK only")}setTimeout(localWalletUI,600)}});
 localWalletUI();
 let manageSel=null,manageConfirmRemove=false;
@@ -3605,7 +3610,7 @@ window.__tilasBack=function(){
  if($("browserReader")?.classList.contains("open")){$("readerClose").click();return true}
  if($("browserMenu")?.classList.contains("open")){$("browserMenu").classList.remove("open");syncNativeBounds();return true}
  const _openSettings=document.querySelector("#settings details[open]");if(_openSettings){_openSettings.open=false;return true}
- if(currentView==="browser"&&bIx>0){$("browserBack").click();return true}
+ if(currentView==="browser"){if(bIx>0){bIx--;bUrl=bHist[bIx];syncTab();loadFrame()}else go("home");return true}
  if(currentView!=="home"){history.back();return true}
  return false;
 };
@@ -6949,6 +6954,112 @@ body.las-activity-on #activity.on{display:block!important;flex:1!important;min-h
   });
  });
  window.__lasVideoFix={syncActivity:syncActivity};document.documentElement.dataset.lasVideoFix="1";
+})();
+</script>
+
+
+<style id="las-video-fix-v108">
+/* menus: no double transition ghost, backdrop dim restored via shadow on open only */
+.acctmenu,.chainmenu,.netmenu,.browserMenu{transition:none!important;animation:none!important}
+.acctmenu.open,.chainmenu.open,.netmenu.open,.browserMenu.open{animation:lasFadeOnly .12s ease!important;box-shadow:0 0 0 100vmax rgba(43,26,18,.38)!important}
+.acctmenu h3{position:static!important}
+#settingsBackdrop{transition:none!important}
+.popupSheet,#extPanel,#browserSheet{transition:opacity .14s ease!important;transform:none!important}
+/* first paint: no fade-from-blank */
+html.las-home-first .view.on,html.las-welcome-first .view.on{animation:none!important}
+/* manage double title */
+#manageModal.detail .addAcctHead{display:none!important}
+.mngTitleRow{grid-template-columns:38px 1fr 38px!important}
+.mngTitleRow h3{padding:0!important}
+.mngGroup,.mngUnifiedCard,.mngErase{background:#e3c99f!important;border-radius:16px!important}
+.mngSec{display:none!important}
+/* settings shell sticky header, row label flex, notes left */
+html body #settings details[open]{display:flex!important;flex-direction:column!important}
+html body #settings details[open] summary{position:sticky!important;top:0!important;background:#faf0de!important;z-index:3!important;flex:none!important;padding-bottom:8px!important}
+html body #settings details[open] .setbody{overflow-y:auto!important;min-height:0!important}
+html body #settings details[open] .setbody .row>span:first-child{flex:1!important;min-width:0!important}
+html body #settings details[open] .setbody .note{text-align:left!important}
+body.dark #settings details[open]{background:#3a2110!important}
+body.dark #settings details[open] summary{background:#3a2110!important}
+/* picker */
+#pickerTitle{padding:0!important}
+#pickerOptions .pickeropt{margin:0!important}
+.pickerbtn{width:auto!important;min-width:104px!important}
+/* networks catalog template, single scroller */
+#chainCatalog{max-height:none!important;overflow:visible!important}
+.catalogrow{background:#e3c99f!important;border:0!important;border-radius:16px!important;padding:10px 12px!important;margin:0 0 8px!important}
+.chaingroup{font-size:11px!important;font-weight:700!important;letter-spacing:.06em!important;color:#5b3423!important;margin:10px 2px 6px!important}
+html body .catalogbtn.added,html body button.catalogbtn.added{background:linear-gradient(180deg,#b72a3b,#841625)!important;color:#faf0de!important;border-radius:999px!important}
+.cicon{background:#faf0de!important;border:0!important}
+/* security dead badge rows plain, not pill */
+#settings .row .mini:only-child{cursor:default}
+/* market quote readable, slippage full width */
+.uniQuote{font-size:20px!important;white-space:nowrap!important;overflow:visible!important}
+#quote{font-size:20px!important}
+.slipGrid,.slippageGrid{grid-template-columns:1fr!important}
+/* send/receive fill height, button bottom */
+#send.on,#receive.on{display:flex!important;flex-direction:column!important}
+#send .panel,#receive .panel{flex:1!important;display:flex!important;flex-direction:column!important;min-height:100%!important}
+#send button.wide,#receive button.wide,#send .primary,#receive .primary{margin-top:auto!important}
+#receive .qrWrap,#receive canvas,#receive img{margin-block:auto!important}
+/* activity tabs stay visible (state owner JS), panels exclusive */
+body.las-activity-on .homeTabs{display:flex!important}
+#nftPanel.on{display:flex!important;flex-direction:column!important}
+.toggle:not(.on) i{transform:translateX(0)!important}
+/* scan loading state not pure black */
+#scanModal .sheet,#scanModal{background:#2a1608!important}
+#scanVideo{background:#2a1608!important}
+</style>
+<script id="las-video-fix-v108-js">
+(function(){
+ /* chain menu render guard: don't rebuild while open (scroll/flicker) */
+ var cm=document.getElementById('chainMenu');
+ if(cm){new MutationObserver(function(){cm.dataset.open=cm.classList.contains('open')?'1':''}).observe(cm,{attributes:true,attributeFilter:['class']})}
+ /* activity: restore last tab, tabs clickable to close */
+ var lastTab='tokens';
+ ['tabTokens','tabNfts'].forEach(function(id){var t=document.getElementById(id);if(t)t.addEventListener('click',function(){lastTab=id==='tabNfts'?'nfts':'tokens'})});
+ var ab=document.getElementById('activityBtn');
+ if(ab)ab.addEventListener('click',function(){setTimeout(function(){
+   var act=document.getElementById('activity');
+   if(act&&!act.classList.contains('on')){
+     var t=document.getElementById(lastTab==='nfts'?'tabNfts':'tabTokens');
+     if(t&&!t.classList.contains('on'))t.click();
+   }},30)});
+ /* manage detail class (double title) */
+ var mm=document.getElementById('manageModal');
+ if(mm){new MutationObserver(function(){
+   var detail=!!mm.querySelector('.mngTitleRow');
+   mm.classList.toggle('detail',detail);
+ }).observe(mm,{childList:true,subtree:true})}
+ /* picker: scroll selected into view */
+ var pm=document.getElementById('pickerModal');
+ if(pm){new MutationObserver(function(){
+   if(pm.classList.contains('open')){var sel=pm.querySelector('.pickeropt.on');
+     if(sel)setTimeout(function(){sel.scrollIntoView({block:'center'})},60)}
+ }).observe(pm,{attributes:true,attributeFilter:['class']})}
+ /* fake toggles: mark honestly disabled title (persist kept, no fake promise) */
+ ['phishing','notify','notifyPositions','notifyWatch','browserInApp'].forEach(function(k){
+   var t=document.querySelector('[data-set="'+k+'"]');
+   if(t)t.title='Tersimpan, efek menyusul'});
+ /* simulation locked always */
+ var sim=document.querySelector('[data-set="simulation"]');
+ if(sim){sim.classList.add('on');sim.style.pointerEvents='none';sim.title='Always on'}
+ document.documentElement.dataset.lasVideoFix108='1';
+})();
+</script>
+
+<style id="las-splash-hold-v108">
+html.las-welcome-first:has(#lasWelcome.on) main{visibility:hidden!important}
+</style>
+<script id="las-splash-hold-v108-js">
+(function(){
+ var fin=window.__lasWelcomeFinish;
+ if(fin&&!fin.__wrapped){var w=function(){document.documentElement.classList.add('las-ready');return fin.apply(this,arguments)};
+  w.__wrapped=true;window.__lasWelcomeFinish=w}
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  try{window.TILASNative&&TILASNative.appReady&&TILASNative.appReady()}catch(e){}
+  document.documentElement.dataset.lasSplashReady='1';
+ })});
 })();
 </script>
 </body></html>

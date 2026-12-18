@@ -1,1 +1,1 @@
-{"version": "0.9.107", "versionCode": 158, "code": 158, "apkUrl": "https://sanubari1994.github.io/tilas/las.apk?v=0107", "url": "las.apk?v=0107", "notes": "Fix biometric: system prompt auto-start, stepwise Keystore bio key, stale wrap cleared, passcode fallback"}
+{"version": "0.9.108", "versionCode": 159, "code": 159, "apkUrl": "https://sanubari1994.github.io/tilas/las.apk?v=0108", "url": "las.apk?v=0108", "notes": "Video re-analysis: scan camera, browser back, activity, manage, settings, market, send/receive, ghost transitions"}
